@@ -87,8 +87,10 @@ if __name__ == '__main__':
                                          f'{r.norm}_{r.condition}_{r.initial_reputation}.npy'))
                 row = dict(norm=r.norm, condition=r.condition, k1=r.k1, k2=r.k2, initial_reputation=r.initial_reputation,
                            b_over_c=5.0, e1=E1, e2=scan.E2, sample='halton2026')
-                row.update(analysis.summarize_outcomes((1 - E1) * a[:, 6]))
-                row.update(max_steps=r.max_steps, n_step_cap=r.n_step_cap,
+                row.update(analysis.summarize_outcomes((1 - E1) * a[:, 7]))   # window-averaged cooperation
+                row.update(averaging_time=r.averaging_time, mean_cooperation_endpoint=r.mean_cooperation_endpoint,
+                           n_oscillating=r.n_oscillating, max_cooperation_range=r.max_cooperation_range,
+                           max_steps=r.max_steps, n_step_cap=r.n_step_cap,
                            max_final_strategy_residual=r.max_final_strategy_residual)
                 rows.append(row)
             out = os.path.join(ROOT, 'figure3_ed2-ed5_ed9', 'data', 'extended_data_figure2',

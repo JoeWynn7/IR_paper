@@ -11,7 +11,8 @@ _lib = ctypes.CDLL(_LIB)
 _D = ctypes.POINTER(ctypes.c_double)
 _lib.api_reputations.argtypes = [_D, ctypes.c_int, _D, _D, ctypes.c_double, _D, _D]
 _lib.api_run.argtypes = [_D, ctypes.c_double, ctypes.c_int, ctypes.c_double, ctypes.c_double, ctypes.c_int, _D, ctypes.c_int,
-                         _D, ctypes.c_double, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_double, _D, _D]
+                         _D, ctypes.c_double, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_double, ctypes.c_long,
+                         _D, _D]
 
 NORMS = {'SC': (1., 0.), 'SH': (0., 0.), 'SJ': (0., 1.), 'SS': (1., 1.)}
 SELECTED_DEPTHS = {'SC': (2, 0), 'SH': (3, 0), 'SJ': (4, 3), 'SS': (1, 2)}
@@ -36,17 +37,21 @@ def reputations(p, F, r0=None, tol=1e-12):
     return R, res
 
 def run(p, F0, bs=(5.0,), r_init=1.0, M=120, thr=0.02, tol=1e-11, dt=0.2, chunk=500, max_chunks=400, checks=3,
-        rho_tol=1e-7):
+        rho_tol=1e-7, avg_steps=0):
     """Integrate replicator dynamics from initial compositions F0 for each benefit b in bs (c = p[10]).
     At every evaluation of the replicator field the reputations are relaxed afresh from the state
     (r_init, r_init, r_init): r_init=1 (all good) is the main model, r_init=0 (all bad) the ED2e robustness analysis.
-    Returns array (len(bs), n, 9): final f (3), r (3), intended cooperation, steps, final max|f_dot|;
-    and info: max lattice residual, flagged cells, exact evaluations, total cells."""
+    If avg_steps > 0, integration continues for avg_steps steps after the stopping rule and the intended cooperation
+    is averaged over that window (used for ED2e, where some trajectories oscillate); main-model scans use 0.
+    Returns array (len(bs), n, 12): final f (3), r (3), intended cooperation, steps (before the window),
+    final max|f_dot|, window-averaged intended cooperation, window minimum, window maximum (the last three equal
+    the final value when avg_steps = 0); and info: max lattice residual, flagged cells, exact evaluations,
+    total cells."""
     F0 = np.ascontiguousarray(np.atleast_2d(F0), float); n = len(F0)
     bs = np.ascontiguousarray(np.atleast_1d(bs), float)
-    out = np.zeros((len(bs), n, 9)); info = np.zeros(4)
+    out = np.zeros((len(bs), n, 12)); info = np.zeros(4)
     _lib.api_run(_ptr(np.ascontiguousarray(p, float)), float(r_init), M, thr, tol, len(bs), _ptr(bs), n, _ptr(F0), dt, chunk,
-                 max_chunks, checks, rho_tol, _ptr(out), _ptr(info))
+                 max_chunks, checks, rho_tol, int(avg_steps), _ptr(out), _ptr(info))
     return out, info
 
 def halton_shifted(n=512, seed=2026):

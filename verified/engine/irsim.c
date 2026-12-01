@@ -181,29 +181,38 @@ static double coop_int(const double *f, const double *r) {
     return f[0] + f[2]*g;
 }
 
+/* one explicit-midpoint step of the replicator dynamics (f in/out) */
+static void midpoint_step(double *f, const Model *m, Lattice *L, double dt) {
+    double r[3], k[3], fm[3], rm[3];
+    rep_eval(f, r, m, L); replicator(f, r, k, m);
+    for (int i = 0; i < 3; i++) fm[i] = f[i] + 0.5*dt*k[i];
+    normalize(fm);
+    rep_eval(fm, rm, m, L); replicator(fm, rm, k, m);
+    for (int i = 0; i < 3; i++) f[i] += dt*k[i];
+    normalize(f);
+}
+
 /*
  * Integrate n trajectories (midpoint rule, step dt) under the reputation map relaxed from r_init.
  * A trajectory stops when its intended cooperation changes by at most rho_tol over each of
  * `checks` consecutive chunks of `chunk` steps, or after max_chunks chunks.
- * Output per trajectory (9 values): f[3], r[3], intended cooperation, steps, max|replicator|.
+ * If avg_steps > 0, integration then continues for avg_steps further steps and the intended
+ * cooperation is averaged over that window (and its minimum and maximum recorded); this gives a
+ * well-defined long-run value also for trajectories that keep oscillating. With avg_steps = 0 the
+ * window is skipped and the average, minimum and maximum equal the final value.
+ * Output per trajectory (12 values): f[3], r[3], intended cooperation, steps (before the window),
+ * max|replicator|, window-averaged intended cooperation, window minimum, window maximum.
  */
 long integrate(const Model *m, Lattice *L, int n, const double *F0, double dt, int chunk,
-               int max_chunks, int checks, double rho_tol, double *out) {
+               int max_chunks, int checks, double rho_tol, long avg_steps, double *out) {
     long total_exact0 = L->n_exact;
     for (int t = 0; t < n; t++) {
         double f[3] = {F0[3*t], F0[3*t+1], F0[3*t+2]}; normalize(f);
-        double r[3], k[3], fm[3], rm[3];
+        double r[3], k[3];
         rep_eval(f, r, m, L);
         double prev = coop_int(f, r); int stable = 0; long steps = 0;
         for (int ch = 0; ch < max_chunks; ch++) {
-            for (int s = 0; s < chunk; s++) {
-                rep_eval(f, r, m, L); replicator(f, r, k, m);
-                for (int i = 0; i < 3; i++) fm[i] = f[i] + 0.5*dt*k[i];
-                normalize(fm);
-                rep_eval(fm, rm, m, L); replicator(fm, rm, k, m);
-                for (int i = 0; i < 3; i++) f[i] += dt*k[i];
-                normalize(f);
-            }
+            for (int s = 0; s < chunk; s++) midpoint_step(f, m, L, dt);
             steps += chunk;
             rep_eval(f, r, m, L);
             double cur = coop_int(f, r);
@@ -211,10 +220,21 @@ long integrate(const Model *m, Lattice *L, int n, const double *F0, double dt, i
             prev = cur;
             if (stable >= checks) break;
         }
+        double sum = 0, lo = 0, hi = 0;
+        for (long s = 0; s < avg_steps; s++) {
+            rep_eval(f, r, m, L);
+            double cur = coop_int(f, r);
+            sum += cur;
+            if (s == 0 || cur < lo) lo = cur;
+            if (s == 0 || cur > hi) hi = cur;
+            midpoint_step(f, m, L, dt);
+        }
         rep_eval(f, r, m, L); replicator(f, r, k, m);
-        double *o = out + 9*t;
+        double *o = out + 12*t;
         o[0]=f[0]; o[1]=f[1]; o[2]=f[2]; o[3]=r[0]; o[4]=r[1]; o[5]=r[2];
         o[6]=coop_int(f, r); o[7]=(double)steps; o[8]=maxabs3(k);
+        if (avg_steps > 0) { o[9]=sum/(double)avg_steps; o[10]=lo; o[11]=hi; }
+        else { o[9]=o[10]=o[11]=o[6]; }
     }
     return L->n_exact - total_exact0;
 }
@@ -239,9 +259,10 @@ void api_reputations(const double *p, int n, const double *F, const double *r0, 
 
 /* full run: build lattice once, then integrate several (b, start-set) jobs.
    p: model params (b is overwritten per job); r_init: initial state of every reputation relaxation
-   (1 = all good, main model; 0 = all bad); bs[nb]; F0[n*3]; out[nb*n*9]; info[4]. */
+   (1 = all good, main model; 0 = all bad); bs[nb]; F0[n*3]; avg_steps: averaging window after the stopping
+   rule (0 = none, main model); out[nb*n*12]; info[4]. */
 void api_run(const double *p, double r_init, int M, double thr, double tol, int nb, const double *bs, int n,
-             const double *F0, double dt, int chunk, int max_chunks, int checks, double rho_tol,
+             const double *F0, double dt, int chunk, int max_chunks, int checks, double rho_tol, long avg_steps,
              double *out, double *info) {
     Model m; set_model(&m, p); m.r_init = r_init;
     Lattice L; double mres;
@@ -250,7 +271,7 @@ void api_run(const double *p, double r_init, int M, double thr, double tol, int 
     long nex = 0;
     for (int q = 0; q < nb; q++) {
         m.b = bs[q];
-        nex += integrate(&m, &L, n, F0, dt, chunk, max_chunks, checks, rho_tol, out + (long)9*n*q);
+        nex += integrate(&m, &L, n, F0, dt, chunk, max_chunks, checks, rho_tol, avg_steps, out + (long)12*n*q);
     }
     info[0] = mres; info[1] = (double)flagged; info[2] = (double)nex; info[3] = (double)M*M;
     lattice_free(&L);
