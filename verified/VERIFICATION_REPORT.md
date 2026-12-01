@@ -128,6 +128,19 @@ With all-good initialization the tracking protocol reproduces the main-conventio
 
 **Conclusion changed?** No. The supporting statement holds as worded, provided the small SJ multi-step difference (+0.008, in favour of all-bad initialization) is mentioned.
 
+**Revision (reset protocol).** The tracking protocol above carried each step's reputation equilibrium forward as the starting value of the next relaxation. It was replaced by the main-model procedure: at every evaluation of the replicator field the relaxation is restarted from the same fixed state, all-good ($r=1$) or all-bad ($r=0$) (`irsim.run(..., r_init=...)`; the tracking code was removed). Long-run cooperation is the realized cooperation averaged over $2\times10^4$ time units after the stopping rule, which equals the final value for converged trajectories. The all-good case is the main model itself (identical to Figure 4 to $6\times10^{-17}$).
+
+| Norm | Inertia | All-good | All-bad (tracking → reset) |
+|---|---|---:|---:|
+| SC | none / one-step / multi (2,0) | 0.610 / 0.591 / 0.865 | 0.610 / **0.591 → 0.495** / 0.865 |
+| SH | none / one-step / multi (3,0) | 0 / 0.076 / 0.691 | 0 / 0 / 0.691 |
+| SJ | none / one-step / multi (4,3) | 0 / 0.225 / 0.699 | 0 / 0 / 0.706 |
+| SS | none / one-step / multi (1,2) | 0.543 / 0.696 / 0.741 | 0.543 / 0.696 / 0.741 |
+
+Only SC one-step from all-bad changes. Its 310 cooperative trajectories do not converge: above $f_{\rm DISC}\approx0.87$ (ALLC–DISC edge) relaxation from all-bad gives DISC a low reputation ($\approx0.06$–$0.1$), ALLC gains, $f_{\rm DISC}$ falls back below the fold, DISC regains a high reputation, and the cycle repeats; realized cooperation oscillates between 0.23 and 0.98 and every one of these trajectories reaches the integration cap. Their time average is $\approx0.81$, giving $\bar\rho=0.495$ (the endpoint value, 0.49–0.52 depending on where the cap falls, is not used). Doubling the window from $10^4$ to $2\times10^4$ time units changes the mean of a 32-trajectory sample by 0.003. Superseded tracking results are in `engine/results/previous_version/` and `figure3_ed2-ed5_ed9/data/extended_data_figure2/previous_version/`.
+
+**Conclusion changed?** For the selected architectures, no: SC, SH and SS are identical from all-good and all-bad, and SJ differs only slightly (0.699 versus 0.706). For one-step inertia, the history dependence is now stronger: in addition to SH and SJ, one-step SC loses about 0.10 of mean cooperation when reputations are relaxed from all-bad.
+
 ### 3.7 ED3 cooperation plane — [N]
 
 **What was wrong.** The previous 41×41 table (generator not identified) used a resolution-23 interpolated field. Under SC it reported zero cooperation in a wedge of low tolerance strength ($\alpha\le0.175$; 167 cells), e.g. $(\alpha,\beta)=(0.025,0.2)$ and the whole column $\alpha=0$, $\beta>0$.
