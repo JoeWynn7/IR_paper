@@ -2,12 +2,15 @@
  * irsim.c -- numerical core for the strategy dynamics of indirect reciprocity with
  * direct-reset reputation inertia (private assessment, conditional-independence closure).
  *
- * Reputation convention (main model): at every strategy composition f the reputations
+ * Reputation convention: at every strategy composition f -- i.e. at every evaluation of the
+ * replicator field, including the midpoint of each integration step -- the reputations
  * (r_ALLC, r_ALLD, r_DISC) are obtained by relaxing the auxiliary flow
  *     dr_I/dtau = R(phi_I(r, f)) - r_I
- * from the all-good state r = (1, 1, 1).
+ * from the same fixed initial state r = (r_init, r_init, r_init). Nothing is carried over from
+ * the previous step. Main model: r_init = 1 (all good). Robustness analysis (Extended Data
+ * Fig. 2e): r_init = 0 (all bad), with the identical procedure.
  *
- * Evaluation of this all-good reputation map is exact at lattice nodes and, inside lattice
+ * Evaluation of this reputation map is exact at lattice nodes and, inside lattice
  * cells, linearly interpolated only where the map is smooth. In every cell whose node values
  * differ by more than a threshold (cells cut by a fold of the reputation branch, or by a steep
  * transition), the map is evaluated exactly at the requested composition. The replicator
@@ -24,6 +27,7 @@ typedef struct {
     int k1, k2;           /* warning and recovery depths */
     double alpha, beta;   /* readout parameters */
     double e1, b, c;      /* implementation error, benefit, cost */
+    double r_init;        /* initial state of every relaxation: 1 = all good (main model), 0 = all bad */
 } Model;
 
 static double clip01(double x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
@@ -78,9 +82,9 @@ double relax(const double *f, double *r, const Model *m, double tol, long maxste
     return maxabs3(k1);
 }
 
-/* all-good reputation map evaluated exactly at f */
+/* reputation map evaluated exactly at f: relaxation from (r_init, r_init, r_init) */
 static double exact_rep(const double *f, double *r, const Model *m, double tol) {
-    r[0] = r[1] = r[2] = 1.0;
+    r[0] = r[1] = r[2] = m->r_init;
     double res = relax(f, r, m, tol, 400000, 0.25, NULL);
     if (res > tol) res = relax(f, r, m, tol, 2000000, 0.1, NULL);
     return res;
@@ -178,7 +182,7 @@ static double coop_int(const double *f, const double *r) {
 }
 
 /*
- * Integrate n trajectories (midpoint rule, step dt) under the all-good reputation map.
+ * Integrate n trajectories (midpoint rule, step dt) under the reputation map relaxed from r_init.
  * A trajectory stops when its intended cooperation changes by at most rho_tol over each of
  * `checks` consecutive chunks of `chunk` steps, or after max_chunks chunks.
  * Output per trajectory (9 values): f[3], r[3], intended cooperation, steps, max|replicator|.
@@ -215,48 +219,11 @@ long integrate(const Model *m, Lattice *L, int n, const double *F0, double dt, i
     return L->n_exact - total_exact0;
 }
 
-/*
- * Robustness protocol (alternative initial reputations): reputations are initialized once, at
- * t = 0, to r0 and relaxed at the initial composition; thereafter they follow the fast reputation
- * dynamics quasi-statically (relaxation warm-started from the current reputations at every
- * evaluation), so that a branch is left only where it ceases to exist (fold).
- */
-long integrate_track(const Model *m, int n, const double *F0, const double *R0, double dt, int chunk,
-                     int max_chunks, int checks, double rho_tol, double tol, double *out) {
-    for (int t = 0; t < n; t++) {
-        double f[3] = {F0[3*t], F0[3*t+1], F0[3*t+2]}; normalize(f);
-        double r[3] = {R0[3*t], R0[3*t+1], R0[3*t+2]}, k[3], fm[3], rm[3];
-        relax(f, r, m, tol, 4000000, 0.25, NULL);
-        double prev = coop_int(f, r); int stable = 0; long steps = 0;
-        for (int ch = 0; ch < max_chunks; ch++) {
-            for (int s = 0; s < chunk; s++) {
-                relax(f, r, m, tol, 4000000, 0.25, NULL); replicator(f, r, k, m);
-                for (int i = 0; i < 3; i++) fm[i] = f[i] + 0.5*dt*k[i];
-                normalize(fm);
-                rm[0]=r[0]; rm[1]=r[1]; rm[2]=r[2];
-                relax(fm, rm, m, tol, 4000000, 0.25, NULL); replicator(fm, rm, k, m);
-                for (int i = 0; i < 3; i++) f[i] += dt*k[i];
-                normalize(f);
-            }
-            steps += chunk;
-            relax(f, r, m, tol, 4000000, 0.25, NULL);
-            double cur = coop_int(f, r);
-            if (fabs(cur - prev) <= rho_tol) stable++; else stable = 0;
-            prev = cur;
-            if (stable >= checks) break;
-        }
-        replicator(f, r, k, m);
-        double *o = out + 9*t;
-        o[0]=f[0]; o[1]=f[1]; o[2]=f[2]; o[3]=r[0]; o[4]=r[1]; o[5]=r[2];
-        o[6]=coop_int(f, r); o[7]=(double)steps; o[8]=maxabs3(k);
-    }
-    return 0;
-}
-
 /* ---------- flat API for ctypes ---------- */
 static void set_model(Model *m, const double *p) {
     m->A[0]=p[0]; m->A[1]=p[1]; m->A[2]=p[2]; m->A[3]=p[3];
     m->k1=(int)p[4]; m->k2=(int)p[5]; m->alpha=p[6]; m->beta=p[7]; m->e1=p[8]; m->b=p[9]; m->c=p[10];
+    m->r_init = 1.0;
 }
 
 /* reputations at arbitrary compositions, exact all-good relaxation (or from r0 if r0 != NULL) */
@@ -271,11 +238,12 @@ void api_reputations(const double *p, int n, const double *F, const double *r0, 
 }
 
 /* full run: build lattice once, then integrate several (b, start-set) jobs.
-   p: model params (b is overwritten per job); bs[nb]; F0[n*3]; out[nb*n*9]; info[4]. */
-void api_run(const double *p, int M, double thr, double tol, int nb, const double *bs, int n,
+   p: model params (b is overwritten per job); r_init: initial state of every reputation relaxation
+   (1 = all good, main model; 0 = all bad); bs[nb]; F0[n*3]; out[nb*n*9]; info[4]. */
+void api_run(const double *p, double r_init, int M, double thr, double tol, int nb, const double *bs, int n,
              const double *F0, double dt, int chunk, int max_chunks, int checks, double rho_tol,
              double *out, double *info) {
-    Model m; set_model(&m, p);
+    Model m; set_model(&m, p); m.r_init = r_init;
     Lattice L; double mres;
     lattice_build(&L, &m, M, thr, tol, &mres);
     long flagged = 0; for (long q = 0; q < 2L*M*M; q++) flagged += L.flag[q];
@@ -286,10 +254,4 @@ void api_run(const double *p, int M, double thr, double tol, int nb, const doubl
     }
     info[0] = mres; info[1] = (double)flagged; info[2] = (double)nex; info[3] = (double)M*M;
     lattice_free(&L);
-}
-
-void api_track(const double *p, int n, const double *F0, const double *R0, double dt, int chunk, int max_chunks,
-               int checks, double rho_tol, double tol, double *out) {
-    Model m; set_model(&m, p);
-    integrate_track(&m, n, F0, R0, dt, chunk, max_chunks, checks, rho_tol, tol, out);
 }

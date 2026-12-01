@@ -10,7 +10,7 @@ if not os.path.exists(_LIB) or os.path.getmtime(_LIB) < os.path.getmtime(os.path
 _lib = ctypes.CDLL(_LIB)
 _D = ctypes.POINTER(ctypes.c_double)
 _lib.api_reputations.argtypes = [_D, ctypes.c_int, _D, _D, ctypes.c_double, _D, _D]
-_lib.api_run.argtypes = [_D, ctypes.c_int, ctypes.c_double, ctypes.c_double, ctypes.c_int, _D, ctypes.c_int,
+_lib.api_run.argtypes = [_D, ctypes.c_double, ctypes.c_int, ctypes.c_double, ctypes.c_double, ctypes.c_int, _D, ctypes.c_int,
                          _D, ctypes.c_double, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_double, _D, _D]
 
 NORMS = {'SC': (1., 0.), 'SH': (0., 0.), 'SJ': (0., 1.), 'SS': (1., 1.)}
@@ -25,9 +25,6 @@ def assessment(norm, e1, e2):
 def params(norm, k1, k2, alpha, beta, e1=0.02, e2=0.02, b=5.0, c=1.0):
     return np.array([*assessment(norm, e1, e2), k1, k2, alpha, beta, e1, b, c], float)
 
-_lib.api_track.argtypes = [_D, ctypes.c_int, _D, _D, ctypes.c_double, ctypes.c_int, ctypes.c_int, ctypes.c_int,
-                           ctypes.c_double, ctypes.c_double, _D]
-
 def _ptr(a): return a.ctypes.data_as(_D)
 
 def reputations(p, F, r0=None, tol=1e-12):
@@ -38,14 +35,17 @@ def reputations(p, F, r0=None, tol=1e-12):
     _lib.api_reputations(_ptr(np.ascontiguousarray(p, float)), n, _ptr(F), r0p, tol, _ptr(R), _ptr(res))
     return R, res
 
-def run(p, F0, bs=(5.0,), M=120, thr=0.02, tol=1e-11, dt=0.2, chunk=500, max_chunks=400, checks=3, rho_tol=1e-7):
+def run(p, F0, bs=(5.0,), r_init=1.0, M=120, thr=0.02, tol=1e-11, dt=0.2, chunk=500, max_chunks=400, checks=3,
+        rho_tol=1e-7):
     """Integrate replicator dynamics from initial compositions F0 for each benefit b in bs (c = p[10]).
+    At every evaluation of the replicator field the reputations are relaxed afresh from the state
+    (r_init, r_init, r_init): r_init=1 (all good) is the main model, r_init=0 (all bad) the ED2e robustness analysis.
     Returns array (len(bs), n, 9): final f (3), r (3), intended cooperation, steps, final max|f_dot|;
     and info: max lattice residual, flagged cells, exact evaluations, total cells."""
     F0 = np.ascontiguousarray(np.atleast_2d(F0), float); n = len(F0)
     bs = np.ascontiguousarray(np.atleast_1d(bs), float)
     out = np.zeros((len(bs), n, 9)); info = np.zeros(4)
-    _lib.api_run(_ptr(np.ascontiguousarray(p, float)), M, thr, tol, len(bs), _ptr(bs), n, _ptr(F0), dt, chunk,
+    _lib.api_run(_ptr(np.ascontiguousarray(p, float)), float(r_init), M, thr, tol, len(bs), _ptr(bs), n, _ptr(F0), dt, chunk,
                  max_chunks, checks, rho_tol, _ptr(out), _ptr(info))
     return out, info
 
@@ -68,13 +68,3 @@ def sobol_scrambled(n=512, seed=2026):
     uv = qmc.Sobol(2, scramble=True, seed=int(seed)).random_base2(int(np.log2(n)))
     refl = uv.sum(1) > 1; uv[refl] = 1 - uv[refl]
     return np.column_stack((uv, 1 - uv.sum(1)))
-
-def run_tracking(p, F0, r0=1.0, dt=0.2, chunk=500, max_chunks=400, checks=3, rho_tol=1e-7, tol=1e-11):
-    """Robustness protocol: reputations initialized once (all-good r0=1 or all-bad r0=0) at t = 0 and then
-    followed quasi-statically along the trajectory. Returns array (n, 9) as in run()."""
-    F0 = np.ascontiguousarray(np.atleast_2d(F0), float); n = len(F0)
-    R0 = np.ascontiguousarray(np.broadcast_to(np.asarray(r0, float), (n, 3)), float)
-    out = np.zeros((n, 9))
-    _lib.api_track(_ptr(np.ascontiguousarray(p, float)), n, _ptr(F0), _ptr(R0), dt, chunk, max_chunks, checks,
-                   rho_tol, tol, _ptr(out))
-    return out
