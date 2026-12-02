@@ -1,0 +1,4 @@
+__pycache__/
+*.so
+# raw per-trajectory arrays written by the scans; archived as compressed .npz by postprocess
+data/engine/states_*/

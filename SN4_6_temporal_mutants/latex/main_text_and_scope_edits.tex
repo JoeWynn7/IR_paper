@@ -1,0 +1,58 @@
+% =============================================================================
+% Suggested edits that accompany Supplementary Note 4.6
+% (Manuscript_revised_2.tex). Each block states where it goes and what it
+% replaces. Nothing here changes a verified number of the current manuscript.
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% (1) SI, end of Supplementary Section 4.5: REPLACE the paragraph
+%     "\paragraph{Scope of the invasion analysis.} The stationary response ...
+%      We do not use the present invasion criterion to make such a claim."
+%     BY:
+% -----------------------------------------------------------------------------
+\paragraph{Scope of the invasion analysis.} The stationary response $\Rmap(u)$ is derived for independent assessment inputs, and Lemma~\ref{lem:mutant} assumes that a mutant's intentions are independent across interactions. Mutants with the same mean intended cooperation but different temporal patterns need not have the same reputation. Supplementary Section~\ref{si:temporal} shows that, under solitary observation in large populations, temporal correlations on the time scale of a mutant's own interactions are invisible to individual observers. Alternating or otherwise temporally correlated unconditional mutants are then equivalent to independent mutants with the same mean, and hence to O-DISC or generous discriminators. Persistence on the reputational time scale and dense observation are treated separately there.
+
+% -----------------------------------------------------------------------------
+% (2) SI, end of Supplementary Section 4.5: REPLACE the last sentence of
+%     "In short, ... These results concern the specified mutant families and
+%      should not be interpreted as evolutionary stability against arbitrary
+%      strategies."
+%     BY:
+% -----------------------------------------------------------------------------
+These results concern the specified mutant families, extended to temporally correlated unconditional mutants in Supplementary Section~\ref{si:temporal}, and should not be interpreted as evolutionary stability against arbitrary strategies.
+
+% -----------------------------------------------------------------------------
+% (3) Main text, Results ("Balancing reputational stability and resistance to
+%     opportunism"), paragraph beginning "Resistance to O-DISC should be
+%     distinguished ...". REPLACE its second sentence
+%     "Our analysis concerns decisions to withhold cooperation that are
+%      independent across interactions."
+%     BY:
+% -----------------------------------------------------------------------------
+Our analysis concerns decisions to withhold cooperation that are independent across interactions. Because each observer witnesses only a small fraction of another individual's interactions, the same conclusions hold for unconditional mutants that alternate, or otherwise correlate, cooperation and defection across successive interactions: individual observers cannot see this structure, and such mutants are equivalent to independent mutants with the same mean (Supplementary Note~\ref{si:temporal}). Temporal structure matters only if behaviour changes on the time scale of reputation formation, where it links resistance to that against ALLC and ALLD, or if observers see most of an individual's actions.
+
+% -----------------------------------------------------------------------------
+% (4) Main text, Discussion, last paragraph. REPLACE
+%     "Finally, our invasion analysis is restricted to particular classes of
+%      behavioural deviations and does not account for temporally correlated
+%      or more general history-dependent strategies."
+%     BY:
+% -----------------------------------------------------------------------------
+Finally, our invasion analysis is restricted to particular classes of behavioural deviations. Under solitary observation, temporal correlations in an individual's behaviour are largely invisible to observers, so that they confer no advantage in large populations (Supplementary Note~\ref{si:temporal}). Where observers witness a substantial fraction of an individual's actions, however, spacing defections apart can exploit the reset of warning paths. Resistance to such strategies, and to history-dependent strategies more generally, remains to be examined.
+
+% -----------------------------------------------------------------------------
+% (5) Methods, "Invasion analysis", append after the paragraph on generous
+%     mutants:
+% -----------------------------------------------------------------------------
+For unconditional mutants whose intentions follow a two-state Markov chain with stationary cooperation probability $\chi$ and lag-one correlation $\lambda$, a given observer samples each interaction with probability $\theta=1/n_{\mathrm{obs}}$, so that the observed actions have correlation $\lambda_\theta=\theta\lambda/[1-(1-\theta)\lambda]$. The mutant's reputation follows from the stationary distribution of a Markov chain on the observed action and the latent record. As $\theta\to0$ it converges to $\Rmap(\PhiDs+\chi\dPhi)$, the reputation of an independent mutant with the same mean (Supplementary Note~\ref{si:temporal}).
+
+% -----------------------------------------------------------------------------
+% (6) Notation table (Supplementary Table "Symbols"), add under "Invasion":
+% -----------------------------------------------------------------------------
+% $\chi$, $\lambda$ & Stationary intended cooperation and lag-one correlation of a Markov mutant's intentions.\\
+% $\theta$, $n_{\mathrm{obs}}$ & Probability that a given observer assesses a given donation of the mutant, $\theta=1/n_{\mathrm{obs}}$ under solitary observation.\\
+% $\lambda_\theta$, $\tilde\lambda$ & Correlation of the actions observed by one observer.\\
+% $\rho(\chi,\tilde\lambda)$ & Stationary reputation of a temporally correlated mutant (augmented chain).\\
+% $D_\pm$ & Sub-stochastic matrices of observed transitions followed by a positive or negative assessment.\\
+% $\zeta$ & Behavioural correlation time in units of assessments per record, $1-\lambda=\theta/\zeta$.\\
+% $g$ & Chord gap $\Rmap(\uR)-[\rR\Rmap(\PhiCs)+(1-\rR)\Rmap(\PhiDs)]$.\\
