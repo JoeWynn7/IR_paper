@@ -1,0 +1,494 @@
+{
+ "SJ43_alpha1.0": {
+  "r_R": 0.9999996064356,
+  "rows": [
+   {
+    "mutant": "O-DISC delta=0.5",
+    "observation": "any",
+    "chi": 0.4999998032178,
+    "lam_t": 0.0,
+    "r_X": 0.6418762502993085,
+    "Lambda": -1.2906169774636576,
+    "bc_star": 1.3961664176617243
+   },
+   {
+    "mutant": "iid unconditional chi=0.5 (= O-DISC delta_eq=0.4999998)",
+    "observation": "any",
+    "chi": 0.5,
+    "lam_t": 0.0,
+    "r_X": 0.6418768808460776,
+    "Lambda": -1.290614021512012,
+    "bc_star": 1.3961683264096896
+   },
+   {
+    "mutant": "alternator",
+    "observation": "solitary, N -> infinity (theta -> 0)",
+    "chi": 0.5,
+    "lam_t": 0.0,
+    "r_X": 0.6418768808460776,
+    "Lambda": -1.290614021512012,
+    "bc_star": 1.3961683264096896
+   },
+   {
+    "mutant": "alternator",
+    "observation": "solitary, 25 observers (theta=1/25)",
+    "chi": 0.5,
+    "lam_t": -0.0204081632653061,
+    "r_X": 0.6446863399404951,
+    "Lambda": -1.2765667260399247,
+    "bc_star": 1.407207817956576
+   },
+   {
+    "mutant": "alternator",
+    "observation": "solitary, 100 observers (theta=1/100)",
+    "chi": 0.5,
+    "lam_t": -0.0050251256281407,
+    "r_X": 0.6425695314925786,
+    "Lambda": -1.2871507682795074,
+    "bc_star": 1.3988739098558112
+   },
+   {
+    "mutant": "alternator",
+    "observation": "complete observation (theta=1, reference model)",
+    "chi": 0.5,
+    "lam_t": -1.0,
+    "r_X": 0.2130250828423433,
+    "Lambda": -3.434873011530684,
+    "bc_star": 0.635344082236164
+   },
+   {
+    "mutant": "maximally anti-correlated, chi = r_R/2",
+    "observation": "complete observation (theta=1, reference model)",
+    "chi": 0.4999998032178,
+    "lam_t": -0.9999992128715098,
+    "r_X": 0.2130251908890586,
+    "Lambda": -3.4348722745149067,
+    "bc_star": 0.6353444195140169
+   },
+   {
+    "mutant": "persistent chi=0.5, lam_t=0.5",
+    "observation": "any theta, persistence scaled with N",
+    "chi": 0.5,
+    "lam_t": 0.5,
+    "r_X": 0.574512976542987,
+    "Lambda": -1.627433543027465,
+    "bc_star": 1.1751241315427303
+   },
+   {
+    "mutant": "persistent chi=0.5, lam_t=0.9",
+    "observation": "any theta, persistence scaled with N",
+    "chi": 0.5,
+    "lam_t": 0.9,
+    "r_X": 0.5189526316619942,
+    "Lambda": -1.905235267432429,
+    "bc_star": 1.039398712923855
+   },
+   {
+    "mutant": "persistent chi=0.5, lam_t -> 1",
+    "observation": "any theta, persistence scaled with N",
+    "chi": 0.5,
+    "lam_t": 1.0,
+    "r_X": 0.500000219921896,
+    "Lambda": -1.99999732613292,
+    "bc_star": 1.0000004398443316
+   }
+  ]
+ },
+ "SJ43_alpha0.8": {
+  "r_R": 0.9865090650309,
+  "rows": [
+   {
+    "mutant": "O-DISC delta=0.5",
+    "observation": "any",
+    "chi": 0.49325453251545,
+    "lam_t": 0.0,
+    "r_X": 0.5254641737957076,
+    "Lambda": -1.811969923660512,
+    "bc_star": 1.0698622669778737
+   },
+   {
+    "mutant": "iid unconditional chi=0.5 (= O-DISC delta_eq=0.4931623)",
+    "observation": "any",
+    "chi": 0.5,
+    "lam_t": 0.0,
+    "r_X": 0.5449570126770705,
+    "Lambda": -1.7212511967382471,
+    "bc_star": 1.1018158843049497
+   },
+   {
+    "mutant": "alternator",
+    "observation": "solitary, N -> infinity (theta -> 0)",
+    "chi": 0.5,
+    "lam_t": 0.0,
+    "r_X": 0.5449570126770705,
+    "Lambda": -1.7212511967382471,
+    "bc_star": 1.1018158843049497
+   },
+   {
+    "mutant": "alternator",
+    "observation": "solitary, 25 observers (theta=1/25)",
+    "chi": 0.5,
+    "lam_t": -0.0204081632653061,
+    "r_X": 0.5476347379562873,
+    "Lambda": -1.7078625703421637,
+    "bc_star": 1.108538447153663
+   },
+   {
+    "mutant": "alternator",
+    "observation": "solitary, 100 observers (theta=1/100)",
+    "chi": 0.5,
+    "lam_t": -0.0050251256281407,
+    "r_X": 0.5456154805958435,
+    "Lambda": -1.717958857144382,
+    "bc_star": 1.1034614297105123
+   },
+   {
+    "mutant": "alternator",
+    "observation": "complete observation (theta=1, reference model)",
+    "chi": 0.5,
+    "lam_t": -1.0,
+    "r_X": 0.2688098984611153,
+    "Lambda": -3.101986767818023,
+    "bc_star": 0.6778732478625428
+   },
+   {
+    "mutant": "maximally anti-correlated, chi = r_R/2",
+    "observation": "complete observation (theta=1, reference model)",
+    "chi": 0.49325453251545,
+    "lam_t": -0.9733772952404132,
+    "r_X": 0.2644119236452574,
+    "Lambda": -3.1172311744127628,
+    "bc_star": 0.6830861171516852
+   },
+   {
+    "mutant": "persistent chi=0.5, lam_t=0.5",
+    "observation": "any theta, persistence scaled with N",
+    "chi": 0.5,
+    "lam_t": 0.5,
+    "r_X": 0.4897947293783435,
+    "Lambda": -1.9970626132318816,
+    "bc_star": 0.9794544471758616
+   },
+   {
+    "mutant": "persistent chi=0.5, lam_t=0.9",
+    "observation": "any theta, persistence scaled with N",
+    "chi": 0.5,
+    "lam_t": 0.9,
+    "r_X": 0.4820378438363956,
+    "Lambda": -2.0358470409416216,
+    "bc_star": 0.9643940914586306
+   },
+   {
+    "mutant": "persistent chi=0.5, lam_t -> 1",
+    "observation": "any theta, persistence scaled with N",
+    "chi": 0.5,
+    "lam_t": 1.0,
+    "r_X": 0.4946156935233813,
+    "Lambda": -1.9729577925066928,
+    "bc_star": 0.9890539153635732
+   }
+  ]
+ },
+ "SS12_chord_alpha": 0.15921873206737364,
+ "SS12_chord_rR": 0.6691979699132,
+ "security_SC": {
+  "iid_points": 81,
+  "persistent_points": 81,
+  "identical": true,
+  "complete_secure": [
+   0.0
+  ],
+  "drho_dlam_alpha08": -0.0019916307159029
+ },
+ "security_SH": {
+  "iid_points": 21,
+  "persistent_points": 21,
+  "identical": true,
+  "complete_secure": [],
+  "drho_dlam_alpha08": -0.0021230435021113
+ },
+ "security_SJ": {
+  "iid_points": 24,
+  "persistent_points": 24,
+  "identical": true,
+  "complete_secure": [],
+  "drho_dlam_alpha08": -0.002024671980072
+ },
+ "security_SS": {
+  "iid_points": 101,
+  "persistent_points": 85,
+  "identical": false,
+  "complete_secure": [],
+  "drho_dlam_alpha08": -0.0507934018567635
+ },
+ "band_SJ43_alpha1.0": {
+  "odisc": 1.3961664176617243,
+  "alt_sparse": 1.3961683264096896,
+  "alt_complete": 0.635344082236164
+ },
+ "band_SJ43_alpha0.8": {
+  "odisc": 1.0698622669778737,
+  "alt_sparse": 1.1018158843049497,
+  "alt_complete": 0.6778732478625428
+ },
+ "band_SC20_alpha1.0": {
+  "odisc": 3.7790380426068486,
+  "alt_sparse": 3.779442811484119,
+  "alt_complete": 25.616517509254862
+ },
+ "band_SC20_alpha0.8": {
+  "odisc": 2.228057127707346,
+  "alt_sparse": 2.247226151249306,
+  "alt_complete": 4.437338572333919
+ },
+ "band_SH30_alpha0.8": {
+  "odisc": 2.5842595102613504,
+  "alt_sparse": 2.6141277573982773,
+  "alt_complete": 4.749009106224137
+ },
+ "band_SS12_alpha0.8": {
+  "odisc": 0.6864358620635418,
+  "alt_sparse": 0.6867361430715229,
+  "alt_complete": 0.8884312330799945
+ },
+ "depth_alt_complete_positive_alpha1": [
+  [
+   1,
+   0,
+   0.307
+  ],
+  [
+   2,
+   0,
+   0.402
+  ],
+  [
+   3,
+   0,
+   0.493
+  ],
+  [
+   3,
+   1,
+   0.164
+  ],
+  [
+   3,
+   2,
+   0.13
+  ],
+  [
+   4,
+   0,
+   0.496
+  ],
+  [
+   4,
+   1,
+   0.174
+  ],
+  [
+   4,
+   2,
+   0.146
+  ],
+  [
+   5,
+   0,
+   0.5
+  ],
+  [
+   5,
+   1,
+   0.486
+  ],
+  [
+   5,
+   2,
+   0.485
+  ]
+ ],
+ "depth_alt_complete_positive_alpha08": [],
+ "depth_scan_highroot_count": {
+  "alpha1": 27,
+  "alpha08": 25
+ },
+ "alternator_theta_SJ_alpha1.0": {
+  "max_Lambda": -1.022271144721637,
+  "theta_at_max": 0.707945784384138,
+  "Lambda_iid": -1.290614021512012,
+  "Lambda_odisc05": -1.2906169774636576,
+  "first_order_coeff": 0.3447195620620569
+ },
+ "alternator_theta_SJ_alpha0.8": {
+  "max_Lambda": -1.4062615783824732,
+  "theta_at_max": 0.7943282347242814,
+  "Lambda_iid": -1.7212511967382471,
+  "Lambda_odisc05": -1.811969923660512,
+  "first_order_coeff": 0.3274280212239855
+ },
+ "alternator_theta_SC_alpha1.0": {
+  "max_Lambda": 0.4023580282171993,
+  "theta_at_max": 1.0,
+  "Lambda_iid": -0.1614536274628005,
+  "Lambda_odisc05": -0.1615342418605559,
+  "theta_zero_crossing": 0.2687370822383211,
+  "first_order_coeff": 0.5638116552797445
+ },
+ "validation": {
+  "groups": 94,
+  "max_abs_diff": 0.0066417889244344,
+  "median_abs_diff": 0.0004380749633405,
+  "frac_z2": 0.9468085106382979,
+  "frac_z3": 0.9787234042553191,
+  "payoff_max_abs": 0.033567329868371604,
+  "payoff_median_abs": 0.002135696432493228
+ },
+ "V2_example": {
+  "r_X": 0.9279423862404658,
+  "se": 0.0007097443601473285,
+  "rho_EMP": 0.9273833118280406,
+  "rho_MF": 0.9273388867042138,
+  "rho_iid": 0.9997888768832566,
+  "L_sim": -0.260923793893048,
+  "L_iid": 0.09894595867388267
+ },
+ "V7": {
+  "chi": 0.6122,
+  "r_R_sim": 0.6407428091024372,
+  "gain": 0.016864689049462755,
+  "gain_se": 0.0006466691203487185,
+  "gain_pred": 0.015035802732280612
+ },
+ "V3": {
+  "long": {
+   "r_X": 0.493184630412444,
+   "rho_EMP": 0.4865428414880095,
+   "rho_MF": 0.487200975783941
+  },
+  "short_start_D": 0.3471028967499993,
+  "short_start_C": 0.6270509806442304,
+  "short_extreme_frac": 0.171875
+ },
+ "V3b": {
+  "diffs": [
+   -0.0034844126724060676,
+   -0.0013552737608964471,
+   0.0020183146993373313,
+   0.002586035543579168,
+   0.010929630737861407,
+   -0.005989481943820096,
+   -0.0024835827919866826,
+   -0.003307228943436713
+  ],
+  "mean": -0.00013574989147101257,
+  "sd": 0.005305365440797362
+ },
+ "V1_resident": [
+  {
+   "alpha": 0.8,
+   "n_res": 25,
+   "r_R_sim": 0.9504154121763175
+  },
+  {
+   "alpha": 0.8,
+   "n_res": 50,
+   "r_R_sim": 0.968222526627665
+  },
+  {
+   "alpha": 0.8,
+   "n_res": 100,
+   "r_R_sim": 0.9771262994564812
+  },
+  {
+   "alpha": 0.8,
+   "n_res": 200,
+   "r_R_sim": 0.9817414464678821
+  },
+  {
+   "alpha": 1.0,
+   "n_res": 25,
+   "r_R_sim": 0.9997117573006107
+  },
+  {
+   "alpha": 1.0,
+   "n_res": 50,
+   "r_R_sim": 0.9999675789557335
+  },
+  {
+   "alpha": 1.0,
+   "n_res": 100,
+   "r_R_sim": 0.9999941793289762
+  },
+  {
+   "alpha": 1.0,
+   "n_res": 200,
+   "r_R_sim": 0.9999982732740199
+  }
+ ],
+ "V5": [
+  {
+   "mode": 0,
+   "theta": 0.0098039215686274,
+   "label": "alternator",
+   "Lambda_sim": -0.15586029477609603,
+   "Lambda_MF": -0.1559125145857467
+  },
+  {
+   "mode": 0,
+   "theta": 0.0098039215686274,
+   "label": "iid_chi0.5",
+   "Lambda_sim": -0.16067268625239875,
+   "Lambda_MF": -0.1614536274628005
+  },
+  {
+   "mode": 0,
+   "theta": 0.0098039215686274,
+   "label": "odisc_0.5",
+   "Lambda_sim": -0.1704150550047635,
+   "Lambda_MF": -0.1615342418605559
+  },
+  {
+   "mode": 1,
+   "theta": 0.1,
+   "label": "alternator",
+   "Lambda_sim": -0.1037482553596153,
+   "Lambda_MF": -0.1036668372684503
+  },
+  {
+   "mode": 1,
+   "theta": 0.1,
+   "label": "iid_chi0.5",
+   "Lambda_sim": -0.16550063680103816,
+   "Lambda_MF": -0.1614536274628005
+  },
+  {
+   "mode": 1,
+   "theta": 0.3,
+   "label": "alternator",
+   "Lambda_sim": 0.020251574322803452,
+   "Lambda_MF": 0.0199805731539468
+  },
+  {
+   "mode": 1,
+   "theta": 0.3,
+   "label": "iid_chi0.5",
+   "Lambda_sim": -0.16330930813116215,
+   "Lambda_MF": -0.1614536274628005
+  },
+  {
+   "mode": 1,
+   "theta": 1.0,
+   "label": "alternator",
+   "Lambda_sim": 0.4023039971955126,
+   "Lambda_MF": 0.4023580282171999
+  },
+  {
+   "mode": 1,
+   "theta": 1.0,
+   "label": "iid_chi0.5",
+   "Lambda_sim": -0.15383545488023295,
+   "Lambda_MF": -0.1614536274628005
+  }
+ ]
+}
