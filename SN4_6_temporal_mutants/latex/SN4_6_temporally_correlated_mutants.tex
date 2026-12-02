@@ -1,0 +1,434 @@
+% =============================================================================
+% Supplementary Note 4.6. Invasion by temporally correlated mutants
+% Insert after Supplementary Section 4.5 ("Deviations towards more cooperation",
+% label si:generous) and replace the paragraph "Scope of the invasion analysis"
+% at the end of 4.5 by the revised paragraph in main_text_and_scope_edits.tex.
+% Uses only the macros and theorem environments of Manuscript_revised_2.tex.
+% Figures: SN46_Fig_sampling, SN46_Fig_landscape, SN46_Fig_security,
+% SN46_Fig_validation (PDF in SN4_6_temporal_mutants/figures/).
+% Tables are generated from the data by code/make_tables.py.
+% =============================================================================
+\subsection{Invasion by temporally correlated mutants}
+\label{si:temporal}
+
+Lemma~\ref{lem:mutant} assumes that a mutant decides independently in every interaction whether to help. Under this assumption its reputation depends only on how often it intends to help, $\chi_{\mathrm X}$. The inertial record, however, responds to runs of assessments rather than to their frequency alone. A mutant could therefore try to exploit the record by arranging cooperation and defection in time, for example by never defecting twice in a row, without changing how often it cooperates. We ask when such temporal structure changes the reputation and invasion payoff of a rare mutant, and whether the tolerance strengths that exclude every O-DISC mutant (Supplementary Section~\ref{si:secure}) also exclude temporally correlated mutants. As in the rest of this note, the resident is the selected root $\rR$ of a homogeneous DISC population, all statements concern rare mutants at that root, and $e_1=e_2=0.02$, $\beta=1$ and $b/c=5$ unless stated otherwise.
+
+The answer depends on how much of a mutant's behaviour a single observer sees. The main results are as follows.
+\begin{enumerate}
+\item[(i)] Under solitary observation, a given observer assesses each donation of the mutant with probability $\theta=1/n_{\mathrm{obs}}$, where $n_{\mathrm{obs}}$ is the number of potential observers. The observed actions form a Markov chain whose correlation vanishes as $\theta\to0$ (Lemma~\ref{lem:tc-sampled}). In the infinite-population limit of the original model, a mutant with any fixed temporal correlation therefore has exactly the reputation and invasion payoff of an independent mutant with the same mean (Proposition~\ref{prop:tc-limit}). In particular, strict alternation is equivalent to O-DISC with $\delta_{\mathrm{eq}}=1-1/(2\rR)$ (Corollary~\ref{cor:tc-alternator}).
+\item[(ii)] Positive correlation (persistence) survives sparse observation if the mutant's behavioural spells last as long as the interval between successive observations by the same observer. In the fully persistent limit the invasion payoff interpolates linearly between those of ALLD and ALLC (Proposition~\ref{prop:tc-persistent}). Numerically, at every high-reputation resident we computed, persistence did not create invasion by mutants that cooperate less than residents, although it raises the payoffs of mutants that cooperate rarely. The secure intervals of Supplementary Table~\ref{tab:si-secure} remain secure, except for Simple Standing $(1,2)$ with $\alpha<0.159$, where the chord condition of Proposition~\ref{prop:chord} fails and ALLC already invades.
+\item[(iii)] Negative correlation (spacing defections apart) raises the reputation of a mutant in good standing (Corollary~\ref{cor:tc-goodstanding}), but it can be observed only if observers see a substantial fraction of the mutant's actions. Under complete observation, a reference model distinct from ours, no tolerance strength of the selected architectures is strictly secure (Proposition~\ref{prop:tc-dense}), apart from the degenerate case $\alpha=0$ under Scoring $(2,0)$, where the reputation map is linear. The available advantage is small near the high-reputation resident, but strict alternation pays substantially when the recovery path is short and tolerance is full.
+\item[(iv)] Without errors, $\alpha\leq1-c/b$ excludes every temporally structured mutant for every observation probability (Proposition~\ref{prop:tc-errorfree}).
+\end{enumerate}
+
+\paragraph{The mutant family.} Let $A_t\in\{\st C,\st D\}$ be the action that a rare mutant X intends at its $t$-th donation opportunity. We consider unconditional mutants, whose intentions do not depend on their own or anybody else's images, and assume that $(A_t)$ is a stationary Markov chain with transition matrix
+\begin{equation}
+P=\begin{pmatrix}1-a&a\\ b&1-b\end{pmatrix}
+=\Pi+\lambda\,(\mathbf I-\Pi),\qquad
+\Pi=\begin{pmatrix}\chi&1-\chi\\ \chi&1-\chi\end{pmatrix},
+\label{eq:s-tc-P}
+\end{equation}
+in the state order (C, D). Here $\chi=b/(a+b)$ is the stationary probability of intended cooperation and $\lambda=1-a-b$ is the correlation between successive intentions, $\mathrm{Corr}(\mathbf 1_{A_t=\st C},\mathbf 1_{A_{t+k}=\st C})=\lambda^k$. The two parameters vary independently, subject to $a=(1-\chi)(1-\lambda)\leq1$ and $b=\chi(1-\lambda)\leq1$, that is,
+\begin{equation}
+\lambda_{\min}(\chi)=-\frac{\min\{\chi,1-\chi\}}{\max\{\chi,1-\chi\}}\leq\lambda\leq1.
+\label{eq:s-tc-feasible}
+\end{equation}
+The family contains independent unconditional mutants ($\lambda=0$), strict alternation ($\chi=1/2$, $\lambda=-1$), clustered cooperation and defection ($\lambda>0$, with mean run lengths $1/a$ and $1/b$) and, as $\lambda\to1$, mutants frozen in their initial action. By Lemma~\ref{lem:mutant}, an independent unconditional mutant with $\chi\leq\rR$ is equivalent to O-DISC with $\delta=1-\chi/\rR$, and one with $\chi\geq\rR$ is equivalent to the generous discriminator of Supplementary Section~\ref{si:generous} with $\gamma=(\chi-\rR)/(1-\rR)$. The O-DISC mutant with $\delta=1/2$ intends to help with probability $\rR/2$, whereas the alternator intends to help with probability $1/2$. A direct comparison of the two therefore changes both the mean and the temporal structure of cooperation, and we separate the two effects below.
+
+\paragraph{Solitary observation and the observed sequence.} In the event algorithm (Supplementary Section~\ref{si:simulations}), the donor is drawn uniformly from the population and the observer uniformly from the $n_{\mathrm{obs}}$ discriminators, independently of the donor, the recipient and all records. A fixed resident $i$ therefore assesses each donation opportunity of X with probability $\theta=1/n_{\mathrm{obs}}$, independently across opportunities and independently of X's actions. The numbers of opportunities between successive assessments by $i$, $G_1,G_2,\ldots$, are independent and geometrically distributed, $\Pr(G=g)=\theta(1-\theta)^{g-1}$. This is an exact property of the model, not an approximation. We distinguish the action sequence $(A_t)$, indexed by X's donation opportunities, from the sequence $\tilde A_n=A_{T_n}$ observed by $i$, where $T_n$ is the opportunity of $i$'s $n$-th assessment. The infinite-population limit of the original model corresponds to $\theta\to0$; on the reputational time scale $t'$ of Supplementary Section~\ref{si:reputation-dynamics}, each record about X still receives assessments at unit rate. As a separate reference case we also consider complete observation, $\theta=1$, in which every resident assesses every donation of X, each with its own image of the recipient and its own assessment error. Intermediate values of $\theta$ describe a reference model in which each resident observes each donation independently with probability $\theta$. Under \hyperref[ass:inputs]{(A2)} the records of residents receive independent inputs for every $\theta$, so the resident root and the probabilities $\PhiCs$ and $\PhiDs$ are the same in all these models; only the input sequence of a temporally correlated mutant changes.
+
+\begin{lemma}[Observed behaviour]\label{lem:tc-sampled}
+The observed sequence $(\tilde A_n)$ is a stationary Markov chain with transition matrix
+\begin{equation}
+P_\theta=\sum_{g\geq1}\theta(1-\theta)^{g-1}P^g=\theta P\bigl[\mathbf I-(1-\theta)P\bigr]^{-1}=\Pi+\lambda_\theta(\mathbf I-\Pi),
+\qquad
+\lambda_\theta=\frac{\theta\lambda}{1-(1-\theta)\lambda}.
+\label{eq:s-tc-lambdatheta}
+\end{equation}
+It has the same stationary probability $\chi$ of cooperation, and
+\begin{enumerate}
+\item[(a)] $\lambda_\theta$ has the sign of $\lambda$, $|\lambda_\theta|\leq|\lambda|$, and $|\lambda_\theta|$ increases with $\theta$;
+\item[(b)] if $\lambda<0$, then $\lambda_\theta\geq-\theta/(2-\theta)$, with equality for alternation;
+\item[(c)] for fixed $\lambda<1$, $\lambda_\theta=\theta\lambda/(1-\lambda)+O(\theta^2)\to0$ as $\theta\to0$;
+\item[(d)] if $1-\lambda=\theta/\zeta$ for a constant $\zeta>0$, then $\lambda_\theta\to\zeta/(1+\zeta)$ as $\theta\to0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Because $\Pi^2=\Pi$ and $\Pi(\mathbf I-\Pi)=0$, $P^g=\Pi+\lambda^g(\mathbf I-\Pi)$. Conditional on $\tilde A_1,\ldots,\tilde A_n$ and on $T_1,\ldots,T_n$, the next observed action is distributed according to row $\tilde A_n$ of $P^{G_n}$, and $G_n$ is independent of the past. Averaging over $G_n$ shows that $(\tilde A_n)$ is Markov with transition matrix $P_\theta$, and the geometric series $\sum_g\theta(1-\theta)^{g-1}\lambda^g$ gives $\lambda_\theta$. The row vector $(\chi,1-\chi)$ is stationary for $\Pi$ and for $\mathbf I-\Pi$, hence for $P_\theta$. Properties (a)--(d) follow from the explicit form of $\lambda_\theta$; for (b), $\lambda_\theta$ is increasing in $\lambda$ on $[-1,0]$, and $\lambda=-1$ gives $-\theta/(2-\theta)$.
+\end{proof}
+
+Sparse observation thus thins out temporal structure. For an alternator observed with probability $\theta$, two successive observed actions differ with probability $(1-\lambda_\theta)/2=1/(2-\theta)$, compared with 1 for the action sequence itself and $1/2$ for an independent mutant. Negative correlations are bounded by $\theta/(2-\theta)$ and cannot survive in large populations, however the behaviour is chosen. Positive correlations survive only if the behavioural spells last a number of opportunities comparable to $1/\theta=n_{\mathrm{obs}}$ (Supplementary Fig.~\ref{fig:tc-sampling}a).
+
+\paragraph{The augmented chain.} Because X is unconditional, the observer's image of the resident recipient is independent of X's action. As in the proof of Lemma~\ref{lem:mutant}, the assessments entering $i$'s record of X are therefore independent conditional on the observed actions, and an observed action $a\in\{\st C,\st D\}$ is assessed positively with probability $\Phi^*_a$. Let $L_n$ be $i$'s record of X immediately after its $n$-th assessment, and define the $2\times2$ matrices
+\begin{equation}
+D_+=P_\theta\,\mathrm{diag}\bigl(\PhiCs,\PhiDs\bigr),\qquad
+D_-=P_\theta\,\mathrm{diag}\bigl(1-\PhiCs,1-\PhiDs\bigr),
+\label{eq:s-tc-D}
+\end{equation}
+whose rows and columns refer to the previous and the next observed action. Their sum is $P_\theta$.
+
+\begin{proposition}[Stationary reputation of a temporally correlated mutant]\label{prop:tc-chain}
+Let $0<\chi<1$, $\lambda_\theta<1$ and $0<\PhiDs,\PhiCs<1$. The pair $(\tilde A_n,L_n)$ is an irreducible Markov chain on $\{\st C,\st D\}\times\Lspace$ with transition probabilities
+\begin{equation}
+\Pr\bigl[(a,\ell)\to(a',\ell')\bigr]=[P_\theta]_{aa'}\Bigl(\Phi^*_{a'}\,[T^+]_{\ell\ell'}+\bigl(1-\Phi^*_{a'}\bigr)[T^-]_{\ell\ell'}\Bigr).
+\label{eq:s-tc-kernel}
+\end{equation}
+Let $\bm x_\ell\in\mathbb R^{1\times2}$ collect the stationary probabilities of the states $(\st C,\ell)$ and $(\st D,\ell)$. Then
+\begin{equation}
+\begin{aligned}
+\bm x_{\st W_m}&=\bm x_{\st G}D_-^{\,m},\qquad
+\bm x_{\st S_n}=\bm x_{\st B}D_+^{\,n},\\
+\bm x_{\st G}&=\bm x_{\st G}\sum_{m=0}^{k_1}D_-^{\,m}D_++\bm x_{\st B}D_+^{\,k_2+1},\qquad
+\bm x_{\st B}=\bm x_{\st B}\sum_{n=0}^{k_2}D_+^{\,n}D_-+\bm x_{\st G}D_-^{\,k_1+1},
+\end{aligned}
+\label{eq:s-tc-blocks}
+\end{equation}
+which, with normalization, determine the stationary distribution uniquely. The stationary probability that $i$ regards X as good is
+\begin{equation}
+\rho(\chi,\lambda_\theta)=\bm x_{\st G}\sum_{m=0}^{k_1}\alpha^mD_-^{\,m}\,\mathbf 1+\bm x_{\st B}\sum_{n=1}^{k_2}\bigl(1-\beta^n\bigr)D_+^{\,n}\,\mathbf 1.
+\label{eq:s-tc-rho}
+\end{equation}
+For $\lambda_\theta=0$, $\rho(\chi,0)=\Rmap(\PhiDs+\chi\dPhi)$, the reputation of an independent mutant (Lemma~\ref{lem:mutant}).
+\end{proposition}
+\begin{proof}
+The Markov property and Eq.~\eqref{eq:s-tc-kernel} follow from Lemma~\ref{lem:tc-sampled}, the conditional independence of assessments and the transition rules of Supplementary Table~\ref{tab:si-transitions}. The observed actions form an irreducible chain, and since $0<\Phi^*_a<1$ every finite sequence of assessments has positive probability whatever the observed actions. The record can therefore be driven from any state to any other, and the chain is irreducible with a unique stationary distribution. The equations follow as in Steps~2 and~3 of Proposition~\ref{prop:stationary}, with scalars replaced by matrices. A warning state $\st W_m$ is entered only from $\st W_{m-1}$ ($\st W_0\equiv\st G$) by a negative assessment, so $\bm x_{\st W_m}=\bm x_{\st W_{m-1}}D_-$. Likewise $\bm x_{\st S_n}=\bm x_{\st S_{n-1}}D_+$. The state G is entered by a positive assessment from G, from a warning state or from $\st S_{k_2}$ (B if $k_2=0$), and B by a negative assessment from B, from a recovery state or from $\st W_{k_1}$ (G if $k_1=0$). For $\lambda_\theta=0$, $P_\theta=\Pi$ has identical rows, so $D_\pm=\mathbf 1\bm w_\pm$ with $\bm w_+\mathbf 1=u$ and $\bm w_-\mathbf 1=v$, where $u=\chi\PhiCs+(1-\chi)\PhiDs$. Then $\bm x_\ell\mathbf 1$ satisfies the scalar equations of Proposition~\ref{prop:stationary} with this $u$, and Eq.~\eqref{eq:s-tc-rho} reduces to Eq.~\eqref{eq:s-map}.
+\end{proof}
+
+\begin{lemma}[Images consulted by donors]\label{lem:tc-time}
+The long-run fraction of time during which $i$'s record of X yields a good image equals $\rho(\chi,\lambda_\theta)$, whether time is measured in X's donation opportunities or in population events. The same holds for the image consulted by a random resident donor when X is a recipient.
+\end{lemma}
+\begin{proof}
+The record changes only at $i$'s assessments. The holding time after the $n$-th assessment, $G_n$ (or its counterpart in population events), is independent of $(\tilde A_k,L_k)_{k\leq n}$. By the renewal-reward theorem, the time-average image is $\mathbb E[G\,\sigma(L)]/\mathbb E[G]=\mathbb E[\sigma(L)]$ under the stationary distribution, which is Eq.~\eqref{eq:s-tc-rho}. Events in which X is a recipient, and the identity of the donor, are drawn independently of X's records.
+\end{proof}
+
+\begin{proposition}[Invasion payoff]\label{prop:tc-payoff}
+The normalized payoff advantage of a rare mutant with parameters $(\chi,\lambda)$, observed with probability $\theta$, is
+\begin{equation}
+\Lambda_{\mathrm X}=\rR-\chi+\frac bc\bigl[\rho(\chi,\lambda_\theta)-\rR\bigr].
+\label{eq:s-tc-payoff}
+\end{equation}
+The behaviour and the observation process enter only through $\chi$ and the single number $\lambda_\theta$.
+\end{proposition}
+\begin{proof}
+By ergodicity, X intends to help at a fraction $\chi$ of its opportunities, and its cost per unit time is $c(1-e_1)\chi$. By Lemma~\ref{lem:tc-time}, residents regard X as good with long-run probability $\rho$, so that its benefit per unit time is $b(1-e_1)\rho$. Because all observers see the same behaviour, the records of different residents about X are correlated, but expected payoffs depend only on the single-record probability. The resident payoff and the normalization are those of Lemma~\ref{lem:mutant}.
+\end{proof}
+
+\begin{corollary}[Temporal structure acts through inertia]\label{cor:tc-noinertia}
+If every image is determined by the latest recorded assessment, that is, for $k_1=k_2=0$ or for $\alpha=\beta=0$ at any depths, then $\rho(\chi,\tilde\lambda)=\PhiDs+\chi\dPhi$ for every feasible $\tilde\lambda$, and temporal structure does not affect invasion payoffs.
+\end{corollary}
+\begin{proof}
+In both cases a state reached by a positive assessment yields a good image and a state reached by a negative assessment yields a bad image (Supplementary Section~\ref{si:map-cases}). The stationary image probability is therefore the stationary probability that an assessment is positive, $\chi\PhiCs+(1-\chi)\PhiDs$.
+\end{proof}
+
+We compute $\rho$ by solving the $2(K+2)$ linear equations of the augmented chain. The block form of Eq.~\eqref{eq:s-tc-blocks}, the augmented chain and a chain that advances at every donation opportunity, with an update by $i$ with probability $\theta$, agree to $10^{-12}$ in all cases tested (validation script in the code package).
+
+\paragraph{The infinite-population limit of solitary observation.}
+
+\begin{proposition}[Equivalence to independent mutants]\label{prop:tc-limit}
+Fix $\chi\in(0,1)$ and $\lambda\in[\lambda_{\min}(\chi),1)$. As $\theta\to0$,
+\begin{equation}
+\Lambda_{\mathrm X}(\theta)=\Lambda_{\mathrm{ind}}(\chi)+\frac bc\,\frac{\theta\lambda}{1-\lambda}\,\frac{\partial\rho}{\partial\tilde\lambda}(\chi,0)+O(\theta^2),
+\qquad
+\Lambda_{\mathrm{ind}}(\chi)=\rR-\chi+\frac bc\bigl[\Rmap(\PhiDs+\chi\dPhi)-\rR\bigr].
+\label{eq:s-tc-limit}
+\end{equation}
+In particular $\Lambda_{\mathrm X}(\theta)\to\Lambda_{\mathrm{ind}}(\chi)$. For $\chi\leq\rR$ the limit is the invasion payoff $\Lambda(\delta)$ of O-DISC with $\delta=1-\chi/\rR$, and for $\chi\geq\rR$ that of the generous discriminator with $\gamma=(\chi-\rR)/(1-\rR)$.
+\end{proposition}
+\begin{proof}
+The stationary distribution of an irreducible finite Markov chain is a rational function of its transition probabilities whose denominator does not vanish (Markov chain tree theorem). By Proposition~\ref{prop:tc-chain} the chain of Eq.~\eqref{eq:s-tc-kernel} is irreducible for all $\lambda_\theta$ in a neighbourhood of 0, and its transition probabilities are affine in $\lambda_\theta$, so $\rho(\chi,\cdot)$ is smooth at 0. Lemma~\ref{lem:tc-sampled}(c) gives $\lambda_\theta=\theta\lambda/(1-\lambda)+O(\theta^2)$, and Proposition~\ref{prop:tc-chain} gives $\rho(\chi,0)=\Rmap(\PhiDs+\chi\dPhi)$. The identification with O-DISC and generous discriminators follows from Lemma~\ref{lem:mutant}, because these mutants have the same $\chi_{\mathrm X}$.
+\end{proof}
+
+\begin{remark}[Other temporally structured behaviour]\label{rem:tc-general}
+The conclusion of Proposition~\ref{prop:tc-limit} holds for any unconditional behaviour generated by a finite irreducible Markov chain of internal states $s$, in which state $s$ intends to help with probability $c_s$. Sampling at geometric gaps replaces the transition matrix $Q$ of the internal states by $\theta Q[\mathbf I-(1-\theta)Q]^{-1}$. The eigenvalue 1 of $Q$ is simple, and every other eigenvalue $\mu$ satisfies $|\mu|\leq1$ and $\mu\neq1$. Its image $\theta\mu/[1-(1-\theta)\mu]$, and the derivatives that enter Jordan blocks, tend to 0, so the sampled internal states become independent and the assessments become independent with probability $\sum_s\pi_s[c_s\PhiCs+(1-c_s)\PhiDs]$. This includes periodic patterns of any period. It also includes discriminators that switch by a Markov chain between DISC and opportunistic defection, for which the emission probability in the discriminating state is $\uR$ instead of $\PhiCs$, because their images are independent of the observer's by \hyperref[ass:images]{(A1)}.
+\end{remark}
+
+\begin{corollary}[Strict alternation]\label{cor:tc-alternator}
+Let $\rR\geq1/2$. In the solitary-observation model with $n_{\mathrm{obs}}\to\infty$, the alternator ($\chi=1/2$, $\lambda=-1$) has the reputation and invasion payoff of O-DISC with
+\begin{equation}
+\delta_{\mathrm{eq}}=1-\frac{1}{2\rR}\leq\frac12 .
+\label{eq:s-tc-deq}
+\end{equation}
+Hence it is excluded if and only if $\Lambda(\delta_{\mathrm{eq}})\leq0$, and in particular whenever the resident excludes the whole O-DISC family ($\Hmin\geq c/b$). Both $\Lambda(1/2)$ and the payoff of the alternator are affine in $b/c$ and decrease with it whenever the mutant's reputation is below $\rR$. Writing $u_\chi=\PhiDs+\chi\dPhi$, exclusion of O-DISC with $\delta=1/2$ fails to imply exclusion of the alternator exactly for
+\begin{equation}
+\frac{\rR/2}{\rR-\Rmap(u_{\rR/2})}\leq\frac bc<\frac{\rR-1/2}{\rR-\Rmap(u_{1/2})}.
+\label{eq:s-tc-band}
+\end{equation}
+\end{corollary}
+\begin{proof}
+By Proposition~\ref{prop:tc-limit} with $\chi=1/2\leq\rR$. The two bounds in Eq.~\eqref{eq:s-tc-band} are the benefit-to-cost ratios at which the payoffs of Eq.~\eqref{eq:s-mutant} vanish for $\chi_{\mathrm X}=\rR/2$ and $\chi_{\mathrm X}=1/2$.
+\end{proof}
+
+Because $1/2-\delta_{\mathrm{eq}}=(1-\rR)/(2\rR)$, the band of Eq.~\eqref{eq:s-tc-band} has width of order $1-\rR$. For Stern Judging $(4,3)$ it is $[1.396166,\,1.396168)$ at $\alpha=1$ and $[1.0699,\,1.1018)$ at $\alpha=0.8$, far below $b/c=5$ (Supplementary Table~\ref{tab:tc-christian}). In finite populations the alternator's sampled correlation is $\lambda_\theta=-\theta/(2-\theta)$. The leading correction in Eq.~\eqref{eq:s-tc-limit} raises its payoff by $0.33\,\theta$ ($\alpha=0.8$) or $0.34\,\theta$ ($\alpha=1$), that is, by about $0.003$ for 100 observers. The independent mutant with $\chi=1/2$ fares better than O-DISC with $\delta=1/2$ (by 0.091 at $\alpha=0.8$), because it cooperates more and the reputation map is steep at $u_{1/2}$. This difference is due to the mean, not to the temporal structure.
+
+\paragraph{Order of limits and persistence.} Three orders of limits lead to different conclusions.
+\begin{enumerate}
+\item[(1)] \textit{$n_{\mathrm{obs}}\to\infty$ at fixed behaviour.} This is Proposition~\ref{prop:tc-limit}: every finite correlation time, measured in donation opportunities, becomes invisible.
+\item[(2)] \textit{$\lambda\to1$ at fixed $n_{\mathrm{obs}}$.} The mutant freezes in its initial action. Its long-run payoff is that of ALLC or of ALLD, not that of a mixed strategy, and the stationary description of Proposition~\ref{prop:tc-chain} applies only on time scales much longer than its spells. Finite-time averages over shorter periods are not informative (Supplementary Fig.~\ref{fig:tc-validation}d).
+\item[(3)] \textit{Joint limit with $1-\lambda=\theta/\zeta$.} Spells last a number of opportunities proportional to $n_{\mathrm{obs}}$, which is of order one on the reputational time scale $t'$. The mutant then switches from C to D and from D to C at rates $(1-\chi)/\zeta$ and $\chi/\zeta$ per assessment of a given record. By Lemma~\ref{lem:tc-sampled}(d), the observed sequence has correlation $\tilde\lambda=\zeta/(1+\zeta)\in(0,1)$, the value obtained for Poisson observation of the corresponding continuous-time chain.
+\end{enumerate}
+By Lemma~\ref{lem:tc-sampled}(b), no scaling of behaviour makes anti-correlation visible under solitary observation in large populations. The temporally correlated mutants that remain relevant in the original model are therefore those with $\tilde\lambda\in[0,1)$, which we call the persistent class.
+
+\begin{proposition}[Fully persistent limit]\label{prop:tc-persistent}
+As $\tilde\lambda\to1$,
+\begin{equation}
+\rho(\chi,\tilde\lambda)\to\chi\,\Rmap(\PhiCs)+(1-\chi)\,\Rmap(\PhiDs),
+\qquad
+\Lambda_{\mathrm X}\to(1-\chi)\,\Lambda_{\ALLD}+\chi\,\Lambda_{\ALLC},
+\label{eq:s-tc-persistent}
+\end{equation}
+where $\Lambda_{\ALLD}$ and $\Lambda_{\ALLC}$ are the normalized payoffs of rare ALLD and ALLC. Consequently:
+\begin{enumerate}
+\item[(a)] if rare ALLC and ALLD are both strictly excluded, then so is every sufficiently persistent mutant;
+\item[(b)] let $g=\Rmap(\uR)-\bigl[\rR\Rmap(\PhiCs)+(1-\rR)\Rmap(\PhiDs)\bigr]$ be the gap in the chord condition of Proposition~\ref{prop:chord}. In the limit, the reputation lost per unit of withheld cooperation of a mutant with $\chi<\rR$ is
+\begin{equation}
+H_\infty(\chi)=\bigl[\Rmap(\PhiCs)-\Rmap(\PhiDs)\bigr]+\frac{g}{\rR-\chi}.
+\label{eq:s-tc-Hinf}
+\end{equation}
+If $g\geq0$, its infimum over $\chi\in[0,\rR)$ is $H_{\ALLD}$, attained at $\chi=0$. If $g<0$, $H_\infty\to-\infty$ as $\chi\to\rR$, and persistent mutants that cooperate slightly less than residents invade for every $b/c$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For $\tilde\lambda$ close to 1 the observed action stays constant for about $1/(1-\tilde\lambda)$ assessments. With a constant action $a$, the record is the irreducible chain of Proposition~\ref{prop:stationary} with independent input $\Phi^*_a$, which relaxes to $\bm\pi(\Phi^*_a)$ in a number of assessments that does not depend on $\tilde\lambda$. The chain of Eq.~\eqref{eq:s-tc-kernel} is nearly completely decomposable, and its stationary distribution converges to $\sum_a\pi_a\,\bm e_a\otimes\bm\pi(\Phi^*_a)$, with $\pi_{\st C}=\chi$, by the standard aggregation result for such chains (Simon--Ando). This gives the first limit, and the second follows from Eq.~\eqref{eq:s-tc-payoff} with $\Lambda_{\ALLC}=\rR-1+(b/c)[\Rmap(\PhiCs)-\rR]$ and $\Lambda_{\ALLD}=\rR-(b/c)[\rR-\Rmap(\PhiDs)]$. Part (a) holds because an affine function of $\chi$ is negative on $[0,1]$ if it is negative at both ends. For (b), self-consistency $\rR=\Rmap(\uR)$ gives $\rR-\chi\Rmap(\PhiCs)-(1-\chi)\Rmap(\PhiDs)=g+(\rR-\chi)[\Rmap(\PhiCs)-\Rmap(\PhiDs)]$. Dividing by $\rR-\chi$ gives Eq.~\eqref{eq:s-tc-Hinf}. For $g\geq0$ it is non-decreasing in $\chi$, and $H_\infty(0)=(\rR-\Rmap(\PhiDs))/\rR=H_{\ALLD}$.
+\end{proof}
+
+A fully persistent mutant obtains, phase by phase, the reputations of ALLC and ALLD, so its reputation lies on the chord of $\Rmap$ between $\PhiDs$ and $\PhiCs$. Persistence therefore helps a mutant where the reputation map lies below this chord, which is typically the case at low assessment probabilities when $k_2\geq1$, and hurts it where the map lies above the chord, as it does near a high-reputation resident whenever the window of Proposition~\ref{prop:window} is open. If $g<0$, the window is empty, so that at every $b/c$ ALLD or ALLC invades. Whenever ALLD is excluded, persistent exploiters therefore invade only where ALLC invades as well.
+
+\paragraph{Markov assessment sequences: retention against recovery.} The direction in which temporal correlation acts follows from a closed form for Markov inputs. Suppose that the assessments entering a record form a stationary Markov chain with $\Pr(+\mid+)=s$ and $\Pr(-\mid-)=q$. This is the case for the Markov mutant without errors, with $s=1-a$ and $q=1-b$.
+
+\begin{proposition}[Reputation map for Markov inputs]\label{prop:tc-markovmap}
+For $0<s,q<1$, the stationary probability of a good image is
+\begin{equation}
+\Rmap(s,q)=\frac{(1-q)\Bigl[s^{k_2}\Bigl(1+(1-s)\sum_{m=1}^{k_1}\alpha^mq^{m-1}\Bigr)+(1-s)\,q^{k_1}\sum_{n=1}^{k_2}\bigl(1-\beta^n\bigr)s^{n-1}\Bigr]}{(2-s-q)\bigl(s^{k_2}+q^{k_1}-s^{k_2}q^{k_1}\bigr)}.
+\label{eq:s-tc-markovmap}
+\end{equation}
+It reduces to Eq.~\eqref{eq:s-map} for independent inputs, $s=1-q=u$, and satisfies $1-\Rmap(s,q;\alpha,\beta,k_1,k_2)=\Rmap(q,s;\beta,\alpha,k_2,k_1)$.
+\end{proposition}
+\begin{proof}
+G and the recovery states are reached only by positive assessments, and B and the warning states only by negative ones, so the state of the record determines the sign of the latest assessment. With Markov inputs the record itself is therefore a Markov chain. A negative assessment leaves G with probability $1-s$, continues along the warning path with probability $q$, leaves B with probability $1-q$ and continues along the recovery path with probability $s$. Balance along the two paths gives $\pi_{\st W_m}=\pi_{\st G}(1-s)q^{m-1}$ and $\pi_{\st S_n}=\pi_{\st B}(1-q)s^{n-1}$, and balance between good and bad standing gives $\pi_{\st G}(1-s)q^{k_1}=\pi_{\st B}(1-q)s^{k_2}$. Normalizing and averaging $\sigma$ gives Eq.~\eqref{eq:s-tc-markovmap}. The duality follows by exchanging positive and negative assessments, as for Eq.~\eqref{eq:s-duality}.
+\end{proof}
+
+The factor $q^{k_1}$ governs the loss of good standing, and the factor $s^{k_2}$ governs its recovery. With marginal $u$ and correlation $\varepsilon$, $s=u+\varepsilon v$ and $q=v+\varepsilon u$, so persistence ($\varepsilon>0$) raises both. It helps recovery but hurts retention. Anti-correlation does the opposite.
+
+\begin{lemma}[First-order equivalence]\label{lem:tc-firstorder}
+To first order in $\tilde\lambda$, the reputation of the Markov mutant, $\rho(\chi,\tilde\lambda)$, equals $\Rmap(s,q)$ for the binary Markov input with the same marginal $u=\PhiDs+\chi\dPhi$ and correlation
+\begin{equation}
+\varepsilon=\tilde\lambda\,\frac{\chi(1-\chi)\,(\dPhi)^2}{u(1-u)}.
+\label{eq:s-tc-eps}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For both inputs, the joint probability of any finite string of assessments is a polynomial in the correlation parameter. At the independent point its derivative is a sum over consecutive pairs of a pair term multiplied by the marginal probabilities of the other assessments. For the hidden Markov input, the pair term is $\sum_a\pi_a\Phi^*_a(x)\Phi^*_a(x')-p(x)p(x')$, which equals $\chi(1-\chi)(\dPhi)^2$ for equal and $-\chi(1-\chi)(\dPhi)^2$ for unequal signs $x,x'$. For the binary Markov input it equals $u(1-u)$ and $-u(1-u)$. The two first derivatives therefore coincide under Eq.~\eqref{eq:s-tc-eps}. The image after an update is, almost surely, a function of a finite but random number of past assessments with geometric tails. Exchanging the derivative with the limit is routine by geometric ergodicity, and we do not reproduce it. Numerically, the difference between the two reputations is below $0.07\,\tilde\lambda^2$ in all tested cases.
+\end{proof}
+
+\begin{corollary}[Near good and bad standing]\label{cor:tc-goodstanding}
+Let $\beta=1$. As $v=1-u\to0$,
+\begin{equation}
+\frac{\partial\Rmap}{\partial\varepsilon}\bigg|_{\varepsilon=0}=
+\begin{cases}
+-\alpha(1-\alpha)\,v+O(v^2), & k_1\geq2,\\
+-(\alpha+k_2)\,v+O(v^2), & k_1=1.
+\end{cases}
+\label{eq:s-tc-goodstanding}
+\end{equation}
+Thus for $0<\alpha<1$ (or $k_1=1$), spacing negative assessments raises, and clustering them lowers, the reputation of an individual in good standing. By the duality of Proposition~\ref{prop:tc-markovmap}, near bad standing ($u\to0$) and with $k_2\geq1$ the signs are reversed: persistence then helps recovery.
+\end{corollary}
+\begin{proof}
+For $\beta=1$, Eq.~\eqref{eq:s-tc-markovmap} simplifies to $\Rmap=u\bigl[1+v(1-\varepsilon)\sum_{m=1}^{k_1}\alpha^mq^{m-1}\bigr]/\bigl[1+q^{k_1}(s^{-k_2}-1)\bigr]$ with $s=1-v(1-\varepsilon)$ and $q=v+\varepsilon u$. Differentiating at $\varepsilon=0$, the numerator contributes $-\sum_m\alpha^mv^m+u\sum_m(m-1)\alpha^mv^{m-1}=-\alpha v+\alpha^2v+O(v^2)$ for $k_1\geq2$ and $-\alpha v$ for $k_1=1$. The denominator contributes $k_1k_2v^{k_1}+O(v^{k_1+1})$, which is of order $v$ only if $k_1=1$.
+\end{proof}
+
+By Lemma~\ref{lem:tc-firstorder}, $\partial\rho/\partial\tilde\lambda$ at $\chi=\rR$ has the sign of $\partial\Rmap/\partial\varepsilon$ at $u=\uR$, which is negative near good standing. We found $\partial\rho/\partial\tilde\lambda(\rR,0)<0$ at all 356 high-reputation residents ($\rR>0.9$) of the eight architectures on a grid of 101 tolerance strengths. At the selected architectures and $\alpha=0.8$ it equals $-2.0\times10^{-3}$ (SC, SH, SJ) and $-5.1\times10^{-2}$ (SS). On low-reputation branches the sign is often positive.
+
+\paragraph{Dense observation.}
+
+\begin{proposition}[No strict security against anti-correlated mutants]\label{prop:tc-dense}
+Let $0<\rR<1$, $\theta>0$ and $\partial\rho/\partial\tilde\lambda(\rR,0)<0$. Then mutants with $\chi=\rR$ and $\lambda_\theta(\lambda_{\min}(\rR))\leq\tilde\lambda<0$, with $|\tilde\lambda|$ small enough, have
+\begin{equation}
+\Lambda_{\mathrm X}=\frac bc\bigl[\rho(\rR,\tilde\lambda)-\rR\bigr]>0
+\label{eq:s-tc-dense}
+\end{equation}
+for every $b/c>0$. No tolerance strength is then strictly secure against the Markov family at observation probability $\theta$.
+\end{proposition}
+\begin{proof}
+The cost term vanishes because $\chi=\rR$, and $\rho(\rR,0)=\Rmap(\uR)=\rR$. The interval of feasible $\tilde\lambda$ is non-empty because $\lambda_{\min}(\rR)<0$ for $0<\rR<1$ and $\lambda_\theta$ has the sign of $\lambda$.
+\end{proof}
+
+Such a mutant cooperates exactly as often as residents but avoids consecutive defections, which residents produce by chance. The size of the advantage depends on how much anti-correlation the observers can see. Under complete observation, $\tilde\lambda\geq-(1-\rR)/\rR$ at $\chi=\rR$, and $\partial\rho/\partial\tilde\lambda=O(1-\uR)$ by Corollary~\ref{cor:tc-goodstanding}, so the advantage is of order $(1-\rR)^2$. At $\alpha=0.8$, the largest payoff over the Markov family with $\chi\leq\rR$ is $1.0\times10^{-4}$ (SC), $1.4\times10^{-4}$ (SH), $1.6\times10^{-4}$ (SJ) and $5.9\times10^{-3}$ (SS). Under solitary observation, $\tilde\lambda\geq\lambda_\theta(\lambda_{\min}(\rR))\approx-\theta(1-\rR)$, and the advantage decreases in proportion to $\theta$: it is about $10^{-6}$ for $\theta=0.01$ under SC, SH and SJ (Supplementary Table~\ref{tab:tc-security}). It vanishes in the infinite-population limit, and in finite populations it is far below the accuracy of the mean-field closure.
+
+Strict alternation is a large deviation, and its success under complete observation depends on the recovery path. Under SJ $(4,3)$, an alternator that has lost good standing can regain it only through four consecutive positive assessments. Two of these must be approved defections, which occur with probability $(\PhiDs)^2\approx4\times10^{-4}$. The alternator therefore spends most of its time in bad standing: $\rho=0.213$ at $\alpha=1$, compared with 0.642 for an independent mutant, and $\Lambda_{\mathrm X}=-3.43$ (Supplementary Table~\ref{tab:tc-christian}). Under SC $(2,0)$, which has no recovery path, the same alternator keeps good standing and invades with $\Lambda_{\mathrm X}=+0.402$ at $\alpha=1$, whereas O-DISC with $\delta=1/2$ is excluded ($\Lambda=-0.162$). Under complete observation, exclusion of O-DISC with $\delta=1/2$ therefore does not imply exclusion of the alternator under SC $(2,0)$ for $3.779\leq b/c<25.62$ at $\alpha=1$, and for $2.228\leq b/c<4.437$ at $\alpha=0.8$. This advantage disappears as observation becomes sparse: the alternator's payoff changes sign at $\theta=0.269$ and is $-0.156$ at $\theta=0.01$ (Supplementary Fig.~\ref{fig:tc-sampling}c). Across depths $0\leq k_1,k_2\leq5$ under SJ, the complete-observation alternator invades at $\alpha=1$ only for $k_2=0$, or for $k_2\leq2$ with $k_1\geq3$, and never at $\alpha=0.8$ (Supplementary Table~\ref{tab:tc-depth}).
+
+\paragraph{The error-free limit.}
+
+\begin{proposition}[Error-free resistance to temporally structured mutants]\label{prop:tc-errorfree}
+Let $e_1=e_2=0$, $k_1\geq1$, $\beta\in[0,1]$, any of the four norms and any $k_2\geq0$, and consider the all-good resident $\rR=1$. Let X intend actions that form a stationary ergodic sequence with cooperation probability $\chi$, and let a given resident observe X's opportunities at the times of an independent Bernoulli process with parameter $\theta\in(0,1]$. Then
+\begin{equation}
+\rX\leq1-(1-\alpha)(1-\chi),\qquad
+\Lambda_{\mathrm X}\leq(1-\chi)\Bigl[1-\frac bc(1-\alpha)\Bigr].
+\label{eq:s-tc-errorfree}
+\end{equation}
+Every such mutant is excluded if and only if $\alpha\leq1-c/b$, and for alternation under complete observation, starting in good standing, the bounds are attained.
+\end{proposition}
+\begin{proof}
+Without errors every observer regards every resident as good, so intended cooperation is assessed positively and intended defection negatively. After a negative assessment the record is in a warning state or in B, whose images are good with probability at most $\alpha$. The holding time after each assessment is independent of the past. By the renewal-reward theorem, the long-run fraction of time following an observed defection is therefore the fraction of observed actions that are defections. This fraction equals $1-\chi$ by the ergodic theorem applied to the stationary ergodic pair of action and observation indicator. Hence $1-\rX\geq(1-\alpha)(1-\chi)$, and Eq.~\eqref{eq:s-tc-payoff} with $\rR=1$ gives the payoff bound. Sufficiency of $\alpha\leq1-c/b$ follows. Necessity follows from weak O-DISC mutants (Proposition~\ref{prop:errorfree}). Under complete observation an alternator starting in G alternates between G and $\st W_1$, so that $\rX=1-(1-\alpha)/2$.
+\end{proof}
+
+Proposition~\ref{prop:tc-errorfree} extends Proposition~\ref{prop:errorfree} to every temporally structured or history-dependent unconditional behaviour and every observation probability. As a by-product it shows that the restriction $\beta=1$ is not needed there. The obstruction of Proposition~\ref{prop:tc-dense} arises only with errors: it requires $\rR<1$, so that a mutant can cooperate as often as residents while spacing its defections.
+
+\paragraph{Numerical analysis.} We evaluated Eq.~\eqref{eq:s-tc-payoff} for the four norms, for one-step inertia and the selected depths, on a grid of 101 tolerance strengths. For each regime, the security criterion is the analogue of Proposition~\ref{prop:family}: $\inf H\geq c/b$, where $H=(\rR-\rho)/(\rR-\chi)$ and the infimum runs over $\chi\in[0,\rR)$ and the feasible $\tilde\lambda$. The regimes are independent mutants ($\tilde\lambda=0$), the persistent class ($0\leq\tilde\lambda<1$, including the exact limit of Proposition~\ref{prop:tc-persistent}), finite $\theta$ ($\lambda_\theta(\lambda_{\min}(\chi))\leq\tilde\lambda<1$) and complete observation ($\lambda_{\min}(\chi)\leq\tilde\lambda<1$). We used a nonuniform grid of $\delta=1-\chi/\rR$ from $10^{-6}$ to 1 and of $\tilde\lambda$, treated the limit $\chi\to\rR$ analytically (Proposition~\ref{prop:tc-dense} and the limit $H(0)$ of Proposition~\ref{prop:family}), and regarded reputational gains below $10^{-10}$ as numerically neutral. These are grid calculations, not proofs that no other extremum exists.
+
+\textit{Christian's comparison.} At the reference parameters, both O-DISC with $\delta=1/2$ and the alternator are excluded under Stern Judging $(4,3)$ with $\alpha=1$ and with $\alpha=0.8$, in every observation regime (Supplementary Table~\ref{tab:tc-christian}). In the original model the alternator is equivalent to the independent mutant with $\chi=1/2$. Its payoff differs from that of O-DISC with $\delta=1/2$ by $3\times10^{-6}$ at $\alpha=1$, where $\rR\approx1$, and by $+0.091$ at $\alpha=0.8$, because it cooperates more.
+
+\textit{Landscapes.} Supplementary Fig.~\ref{fig:tc-landscape} shows $\Lambda_{\mathrm X}(\chi,\tilde\lambda)$ for SJ $(4,3)$. The sparse limit is the line $\tilde\lambda=0$, the persistent class lies above it, and only the region below it requires dense observation. At $\alpha=1$, the invasion region of independent mutants with $0.635<\chi<\rR$ ($\delta<\delta_c=0.365$) shrinks as $\tilde\lambda$ increases: persistence makes opportunism less profitable, because clustered defections push the record past the warning path. For example, a mutant with $\chi=0.9$ has $\Lambda_{\mathrm X}=+0.099$ when independent, $+0.075$ at $\tilde\lambda=0.25$ and $-0.029$ at $\tilde\lambda=0.5$. At $\alpha=0.8$, positive payoffs occur only in a thin region next to $\chi=\rR$ with $\tilde\lambda<0$ (panel c), as predicted by Proposition~\ref{prop:tc-dense}.
+
+\textit{Secure tolerance strengths.} For every architecture, the infimum of $H$ over the persistent class coincided with $\Hmin$ of the O-DISC family wherever the chord gap $g$ was non-negative (Supplementary Fig.~\ref{fig:tc-security} and Table~\ref{tab:tc-security}). The secure intervals of Supplementary Table~\ref{tab:si-secure} are therefore also secure against the persistent class, with one exception. Under SS $(1,2)$, $g<0$ for $\alpha<0.159219$ (where $\rR=0.62$--$0.67$), so persistent mutants with $\chi$ just below $\rR$ invade although the O-DISC family is excluded. ALLC invades there as well ($\Lambda_{\ALLC}\approx1.2$). Under complete observation no selected architecture has a strictly secure tolerance strength, except SC $(2,0)$ at $\alpha=0$, where $\Rmap(u)=u$ and Corollary~\ref{cor:tc-noinertia} applies. The largest payoffs available near the secure intervals are small (Table~\ref{tab:tc-security}).
+
+\textit{Dependence on parameters.} Inertia depths enter in two ways. The warning path makes spacing defections profitable (Corollary~\ref{cor:tc-goodstanding}), and the recovery path penalizes strict alternation by requiring consecutive positive assessments (Table~\ref{tab:tc-depth}). Lower tolerance strength reduces both the gains from opportunism and, near $\alpha=1-c/b$, the gains from temporal structure. The benefit-to-cost ratio enters Eq.~\eqref{eq:s-tc-payoff} linearly, so the regions of invasion grow as $b/c$ falls. The cost-neutral advantage of Proposition~\ref{prop:tc-dense}, however, exists for every $b/c$. The observation probability enters only through $\lambda_\theta$ (Supplementary Fig.~\ref{fig:tc-sampling}).
+
+\paragraph{Validation by individual-based simulations.} We extended the event algorithm of Supplementary Section~\ref{si:simulations} without changing its rules. A population of $n_{\mathrm R}$ DISC residents contains a few mutants. Markov mutants keep no records and are never observers, like ALLC and ALLD in the original algorithm, and advance their behavioural state once per own donation opportunity. O-DISC mutants keep records and observe like discriminators. In the original model a single observer is drawn uniformly from all record-keeping individuals in each event, so that $\theta=1/n_{\mathrm{obs}}$ with $n_{\mathrm{obs}}=n_{\mathrm R}$ plus the number of O-DISC mutants. The reference model differs only in that every resident observes each donation of a Markov mutant independently with probability $\theta$. We report the time average, over population events after a burn-in, of the mean image probability $\sigma(L_{i\mathrm X})$ over resident observers $i$. We also report the fraction of intended cooperation per own donation opportunity, the empirical probabilities of positive assessments given the intended action, and realized donations. Simulated invasion payoffs are computed in two ways: from these quantities with Eq.~\eqref{eq:s-tc-payoff}, and from realized benefits received from resident donors per recipient event and realized costs per donation, both normalized by $c(1-e_1)$. Run lengths are measured in record updates per resident--mutant pair, $N n_{\mathrm{obs}}$ events in the original model. Standard errors use independent replicates and batch means with batches much longer than the measured autocorrelation time. Because several mutants are present, the finite resident environment differs slightly from the mean-field one. We therefore compare each simulation with the augmented chain evaluated with the empirical assessment probabilities, and separately with the mean-field prediction.
+
+Across 94 mutant groups (independent, O-DISC, alternating and persistent mutants, both observation models, SJ $(4,3)$, SC $(2,0)$ and SS $(1,2)$, $n_{\mathrm R}=25$--200, $\theta$ from 0.005 to 1), simulated and predicted reputations differ by at most 0.0066 (median 0.0004). 95\% of the differences lie within two and 98\% within three standard errors, and realized payoffs agree with the predictions to within 0.034 (median 0.002) (Supplementary Fig.~\ref{fig:tc-validation}a,b). The independent-mutant theory is recovered: for $\chi\in\{0.2,0.8,0.95\}$ the reputations agree to $1.5\times10^{-4}$. In the original model the reputations of the alternator and of the independent mutant with $\chi=1/2$ differ by at most $2.1\times10^{-3}$ for 27--202 observers. This is consistent with the predicted $O(\theta)$ correction (panel c), and the payoffs of the alternator converge to those of the independent mutant. Persistence scaled with $n_{\mathrm{obs}}$ produces large effects, which the augmented chain predicts. For example, at $\alpha=1$, $\chi=0.9$ and $\tilde\lambda=0.80$, the simulated reputation is $0.9279\pm0.0007$, against 0.9274 predicted and 0.9998 for an independent mutant. The payoff changes from $+0.099$ (independent) to $-0.261$. Under SC $(2,0)$ with $\alpha=1$, the complete-observation alternator invades in simulations ($\Lambda=0.402$, predicted 0.402), whereas the same mutant is excluded in the original model ($-0.156$). Under SS $(1,2)$ with $\alpha=0$, persistence ($\tilde\lambda=0.95$) raised the reputation of a mutant with $\chi=0.612$ by $0.0169\pm0.0006$, against $0.0150$ predicted, confirming the mechanism of Proposition~\ref{prop:tc-persistent}. In finite populations the resident reputation differs from the mean-field root by about 0.02 at $n_{\mathrm R}=50$ when several mutants are present, which is larger than the margin of the predicted sign change near $\chi=\rR$.
+
+Long behavioural spells require long runs (Supplementary Fig.~\ref{fig:tc-validation}d). For a mutant with $\tilde\lambda=0.95$, the integrated autocorrelation time of the reputation was about 45 record updates. Averages over windows of 5 updates ranged from 0 to 1, and averages over 200 updates had a standard deviation of 0.15. Runs of 40 updates after a burn-in of 20 gave 0.35 when started in D and 0.63 when started in C, compared with the long-run value of 0.49. We therefore initialize behavioural states from their stationary distribution, use batches much longer than the autocorrelation time, and report differences between replicates. Eight additional long runs with one or four mutants and 50 or 100 residents gave deviations from the prediction with mean $-0.0001$ and standard deviation 0.005. The largest single deviation in panel a (0.0066, a run with $\tilde\lambda=0.95$) is therefore not systematic.
+
+\paragraph{Scope and limitations.} The results are proven for unconditional mutants with Markov behaviour (and, by Remark~\ref{rem:tc-general}, finite-state Markov behaviour) under the closure assumptions \hyperref[ass:images]{(A1)} and \hyperref[ass:inputs]{(A2)} for the resident environment. The statements about the persistent class with intermediate correlations and about the absence of secure tolerance strengths under complete observation rest on grid calculations at the selected residents. We did not consider mutants that condition on their own reputation, on the identity or history of recipients, or on who is observing, except in the error-free bound. Nor did we consider strategies that cooperate more than residents in a temporally structured way; these are covered in the sparse limit by the generous discriminators of Supplementary Section~\ref{si:generous}. Complete observation and Bernoulli observation with fixed $\theta$ are reference models, not the model of the main text. In finite populations under solitary observation, temporal structure changes payoffs by $O(1/n_{\mathrm{obs}})$, which is comparable to the error of the mean-field closure. As elsewhere in this note, the results concern invasion at the selected high-reputation resident and do not establish evolutionary stability against arbitrary mutants.
+
+% ----------------------------------------------------------------------------- tables
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{O-DISC with $\delta=1/2$, independent, alternating and persistent mutants under Stern Judging $(4,3)$} ($b/c=5$, $e_1=e_2=0.02$, $\beta=1$). For each mutant and observation regime: intended cooperation $\chi$, sampled correlation $\tilde\lambda=\lambda_\theta$, reputation $\rX$, invasion payoff $\Lambda_{\mathrm X}$ and the benefit-to-cost ratio $(b/c)^*$ above which the mutant is excluded. The independent mutant with $\chi=1/2$ is O-DISC with $\delta_{\mathrm{eq}}=1-1/(2\rR)$, which equals 0.4999998 at $\alpha=1$ and 0.4931623 at $\alpha=0.8$. The resident reputation is $\rR=0.9999996$ at $\alpha=1$ and $0.986509$ at $\alpha=0.8$. Persistent mutants have $\chi=1/2$ and spells scaled with the number of observers (case (3) in the text; `scaled').}
+\label{tab:tc-christian}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccccc@{\hspace{8pt}}ccccc@{}}
+\toprule
+ & & \multicolumn{5}{c}{$\alpha=1$} & \multicolumn{5}{c}{$\alpha=0.8$}\\
+\cmidrule(lr){3-7}\cmidrule(l){8-12}
+Mutant & Observation & $\chi$ & $\tilde\lambda$ & $\rX$ & $\Lambda_{\mathrm X}$ & $(b/c)^*$ & $\chi$ & $\tilde\lambda$ & $\rX$ & $\Lambda_{\mathrm X}$ & $(b/c)^*$\\
+\midrule
+% rows generated by code/make_tables.py (latex/tables/christian_rows.tex)
+O-DISC, $\delta=\tfrac12$ & any $\theta$ & 0.5000 & 0 & 0.6419 & $-$1.291 & 1.396 & 0.4933 & 0 & 0.5255 & $-$1.812 & 1.070 \\
+Independent, $\chi=\tfrac12$ & any $\theta$ & 0.5000 & 0 & 0.6419 & $-$1.291 & 1.396 & 0.5000 & 0 & 0.5450 & $-$1.721 & 1.102 \\
+Alternator & $\theta\to0$ & 0.5000 & 0 & 0.6419 & $-$1.291 & 1.396 & 0.5000 & 0 & 0.5450 & $-$1.721 & 1.102 \\
+Alternator & $\theta=1/100$ & 0.5000 & $-$0.0050 & 0.6426 & $-$1.287 & 1.399 & 0.5000 & $-$0.0050 & 0.5456 & $-$1.718 & 1.103 \\
+Alternator & $\theta=1/25$ & 0.5000 & $-$0.0204 & 0.6447 & $-$1.277 & 1.407 & 0.5000 & $-$0.0204 & 0.5476 & $-$1.708 & 1.109 \\
+Alternator & $\theta=1$ (reference) & 0.5000 & $-$1.0000 & 0.2130 & $-$3.435 & 0.635 & 0.5000 & $-$1.0000 & 0.2688 & $-$3.102 & 0.678 \\
+Persistent, $\tilde\lambda=0.5$ & scaled & 0.5000 & 0.5000 & 0.5745 & $-$1.627 & 1.175 & 0.5000 & 0.5000 & 0.4898 & $-$1.997 & 0.979 \\
+Persistent, $\tilde\lambda=0.9$ & scaled & 0.5000 & 0.9000 & 0.5190 & $-$1.905 & 1.039 & 0.5000 & 0.9000 & 0.4820 & $-$2.036 & 0.964 \\
+Persistent, $\tilde\lambda\to1$ & scaled & 0.5000 & 1.0000 & 0.5000 & $-$2.000 & 1.000 & 0.5000 & 1.0000 & 0.4946 & $-$1.973 & 0.989 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Temporally correlated mutants across norms} ($b/c=5$, $\beta=1$, $e_1=e_2=0.02$). Payoffs of O-DISC with $\delta=1/2$, of the alternator in the sparse limit (equal to the independent mutant with $\chi=1/2$) and under complete observation, and the largest payoff over Markov mutants with $\chi\leq\rR$ in the persistent class, at $\theta=0.01$ and under complete observation. Zero denotes no positive payoff within the numerical tolerance.}
+\label{tab:tc-norms}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llcccccccc@{}}
+\toprule
+ & & & & \multicolumn{3}{c}{$\Lambda_{\mathrm X}$} & \multicolumn{3}{c}{$\max\Lambda_{\mathrm X}$, $\chi\leq\rR$}\\
+\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Norm & $(k_1,k_2)$ & $\alpha$ & $\rR$ & O-DISC $\delta=\tfrac12$ & alternator, $\theta\to0$ & alternator, $\theta=1$ & persistent & $\theta=0.01$ & $\theta=1$\\
+\midrule
+% rows generated by code/make_tables.py (latex/tables/norms_rows.tex)
+SC & $(1,1)$ & 0.8 & 0.9836 & $-$2.231 & $-$2.178 & $-$2.918 & 0 & $2.1\times10^{-5}$ & $2.1\times10^{-3}$ \\
+SC & $(1,1)$ & 1 & 0.9963 & $-$2.078 & $-$2.065 & $-$2.807 & $7.9\times10^{-4}$ & $8.0\times10^{-4}$ & $2.0\times10^{-2}$ \\
+SC & $(2,0)$ & 0.8 & 0.9898 & $-$0.616 & $-$0.600 & $-$0.062 & 0 & $1.0\times10^{-6}$ & $1.0\times10^{-4}$ \\
+SC & $(2,0)$ & 1 & 0.9999 & $-$0.162 & $-$0.161 & 0.402 & $1.5\times10^{-1}$ & $1.5\times10^{-1}$ & $4.0\times10^{-1}$ \\
+SH & $(1,1)$ & 0.8 & \multicolumn{7}{l}{high-reputation root lost ($r^*_{\mathrm R}=0.001$)} \\
+SH & $(1,1)$ & 1 & 0.9953 & $-$2.096 & $-$2.080 & $-$2.923 & $1.3\times10^{-4}$ & $1.4\times10^{-4}$ & $8.5\times10^{-3}$ \\
+SH & $(3,0)$ & 0.8 & 0.9863 & $-$0.461 & $-$0.444 & $-$0.026 & 0 & $1.4\times10^{-6}$ & $1.4\times10^{-4}$ \\
+SH & $(3,0)$ & 1 & 1.0000 & 0.163 & 0.163 & 0.493 & $2.6\times10^{-1}$ & $2.6\times10^{-1}$ & $5.0\times10^{-1}$ \\
+SJ & $(1,1)$ & 0.8 & \multicolumn{7}{l}{high-reputation root lost ($r^*_{\mathrm R}=0.470$)} \\
+SJ & $(1,1)$ & 1 & 0.9953 & $-$2.076 & $-$2.060 & $-$2.691 & $1.6\times10^{-4}$ & $1.7\times10^{-4}$ & $9.2\times10^{-3}$ \\
+SJ & $(4,3)$ & 0.8 & 0.9865 & $-$1.812 & $-$1.721 & $-$3.102 & 0 & $1.4\times10^{-6}$ & $1.6\times10^{-4}$ \\
+SJ & $(4,3)$ & 1 & 1.0000 & $-$1.291 & $-$1.291 & $-$3.435 & $2.0\times10^{-1}$ & $2.0\times10^{-1}$ & $3.3\times10^{-1}$ \\
+SS & $(1,1)$ & 0.8 & 0.9839 & $-$2.168 & $-$2.116 & $-$2.280 & 0 & $1.9\times10^{-5}$ & $2.0\times10^{-3}$ \\
+SS & $(1,1)$ & 1 & 0.9963 & $-$2.063 & $-$2.050 & $-$2.616 & $8.4\times10^{-4}$ & $8.6\times10^{-4}$ & $2.1\times10^{-2}$ \\
+SS & $(1,2)$ & 0.8 & 0.9779 & $-$3.073 & $-$3.002 & $-$2.212 & 0 & $5.6\times10^{-5}$ & $5.9\times10^{-3}$ \\
+SS & $(1,2)$ & 1 & 0.9937 & $-$3.052 & $-$3.030 & $-$2.595 & 0 & $5.3\times10^{-6}$ & $5.3\times10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Secure tolerance strengths by mutant class} ($b/c=5$, $\beta=1$, $e_1=e_2=0.02$, selected architectures). O-DISC intervals are those of Supplementary Table~\ref{tab:si-secure}. Persistent class: $0\leq\tilde\lambda<1$, the temporally correlated mutants that remain distinguishable under solitary observation in large populations (101-point grid in $\alpha$). Complete observation: grid points at which no Markov mutant with $\chi\leq\rR$ has a positive payoff. The last three columns give the largest payoff over Markov mutants with $\chi\leq\rR$ at $\alpha=0.8$.}
+\label{tab:tc-security}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llllcccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{Secure tolerance strengths} & \multicolumn{3}{c}{$\max\Lambda_{\mathrm X}$ at $\alpha=0.8$}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Norm & $(k_1,k_2)$ & O-DISC & persistent class & complete observation & $\theta=0.001$ & $\theta=0.01$ & $\theta=1$\\
+\midrule
+% rows generated by code/make_tables.py (latex/tables/security_rows.tex)
+SC & $(2,0)$ & $[0,\,0.807064]$ & as O-DISC & $\{0\}$ & $1.0\times10^{-7}$ & $1.0\times10^{-6}$ & $1.0\times10^{-4}$ \\
+SH & $(3,0)$ & $(0.591161,\,0.806464]$ & as O-DISC & none & $1.4\times10^{-7}$ & $1.4\times10^{-6}$ & $1.4\times10^{-4}$ \\
+SJ & $(4,3)$ & $(0.566986,\,0.803604]$ & as O-DISC & none & $1.4\times10^{-7}$ & $1.4\times10^{-6}$ & $1.6\times10^{-4}$ \\
+SS & $(1,2)$ & $[0,\,1]$ & $[0.159219,\,1]$ & none & $5.6\times10^{-6}$ & $5.6\times10^{-5}$ & $5.9\times10^{-3}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Payoff of the alternator under complete observation, Stern Judging} ($\theta=1$, $b/c=5$, $\beta=1$). Rows: tolerance depth $k_1$; columns: strictness depth $k_2$. Dashes mark architectures without a high-reputation root ($\rR>0.9$). Long recovery paths penalize alternation.}
+\label{tab:tc-depth}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}c cccccc@{\hspace{10pt}}cccccc@{}}
+\toprule
+ & \multicolumn{6}{c}{$\alpha=1$, $k_2=$} & \multicolumn{6}{c}{$\alpha=0.8$, $k_2=$}\\
+\cmidrule(lr){2-7}\cmidrule(l){8-13}
+$k_1$ & 0 & 1 & 2 & 3 & 4 & 5 & 0 & 1 & 2 & 3 & 4 & 5\\
+\midrule
+% rows generated by code/make_tables.py (latex/tables/depth_rows.tex)
+1 & 0.31 & $-$2.69 & $-$2.68 & -- & -- & -- & $-$0.15 & -- & -- & -- & -- & -- \\
+2 & 0.40 & $-$2.72 & $-$2.84 & $-$4.45 & $-$4.45 & $-$4.50 & $-$0.08 & $-$2.56 & $-$2.71 & $-$4.34 & $-$4.34 & $-$4.43 \\
+3 & 0.49 & 0.16 & 0.13 & $-$3.47 & $-$3.53 & $-$4.48 & $-$0.02 & $-$0.31 & $-$0.36 & $-$3.16 & $-$3.25 & $-$4.39 \\
+4 & 0.50 & 0.17 & 0.15 & $-$3.43 & $-$3.50 & $-$4.47 & $-$0.02 & $-$0.30 & $-$0.33 & $-$3.10 & $-$3.20 & $-$4.39 \\
+5 & 0.50 & 0.49 & 0.48 & $-$0.14 & $-$0.19 & $-$3.92 & $-$0.01 & $-$0.03 & $-$0.03 & $-$0.50 & $-$0.54 & $-$3.55 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ----------------------------------------------------------------------------- figures
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{SN46_Fig_sampling}
+\caption{\textbf{Sparse observation removes temporal structure.}
+\textbf{a}, Correlation $\lambda_\theta$ of the actions observed by one individual (Eq.~\eqref{eq:s-tc-lambdatheta}) against the probability $\theta$ that this individual observes a given donation opportunity, for behavioural correlations $\lambda$ from $-1$ (strict alternation, blue solid) to 0.99 (teal). Negative correlations vanish as $\theta\to0$, and positive correlations survive only while $1-\lambda$ is not small compared with $\theta$. In the original model $\theta=1/n_{\mathrm{obs}}$; the dotted line marks 100 observers.
+\textbf{b}, Invasion payoff of mutants with $\chi=1/2$ against the observed correlation $\tilde\lambda$ for SJ $(4,3)$ with $\alpha=1$ (solid) and $\alpha=0.8$ (dashed) and for SC $(2,0)$ with $\alpha=1$ (dotted). Blue segments: anti-correlated mutants; teal segments: persistent mutants; $\tilde\lambda=0$: the independent mutant. Grey shading marks correlations that are not visible under solitary observation in large populations. Brown marks on the right give the payoff of O-DISC with $\delta=1/2$ for the three cases.
+\textbf{c}, Invasion payoff of the alternator against $\theta$ (logit scale), with triangles marking the independent-mutant limit. Under SC $(2,0)$ with $\alpha=1$, the alternator invades for $\theta>0.269$ but not under solitary observation in large populations. Parameters: $b/c=5$, $e_1=e_2=0.02$, $\beta=1$.}
+\label{fig:tc-sampling}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{SN46_Fig_landscape}
+\caption{\textbf{Invasion payoffs of temporally correlated mutants.}
+\textbf{a},\textbf{b}, Invasion payoff $\Lambda_{\mathrm X}$ (colour; black contour: $\Lambda_{\mathrm X}=0$) of Markov mutants as a function of intended cooperation $\chi$ and observed correlation $\tilde\lambda$ for SJ $(4,3)$ with $\alpha=1$ (a) and $\alpha=0.8$ (b). The curved lower boundary is $\lambda_{\min}(\chi)$ (Eq.~\eqref{eq:s-tc-feasible}), the dashed line $\tilde\lambda=0$ is the solitary-observation limit (independent mutants), the region above it is the persistent class and the region below it requires dense observation. The dotted vertical line marks $\rR$. The square marks O-DISC with $\delta=1/2$ ($\chi=\rR/2$) and the circle the alternator under complete observation.
+\textbf{c}, Invasion payoff close to the resident at $\alpha=0.8$ for $\chi=\rR$, $0.995\rR$ and $0.98\rR$. Red points mark the most anti-correlated feasible mutant. Mutants that cooperate as much as residents but space their defections gain a payoff of order $10^{-4}$, whereas persistence always lowers the payoff. Parameters: $b/c=5$, $e_1=e_2=0.02$, $\beta=1$.}
+\label{fig:tc-landscape}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{SN46_Fig_security}
+\caption{\textbf{Security of the selected architectures against temporally correlated mutants.}
+\textbf{a}--\textbf{d}, Upper row: infimum of the reputation lost per unit of withheld cooperation, $\inf H$, over independent mutants (grey; equal to $\Hmin$ of the O-DISC family) and over the persistent class $0\leq\tilde\lambda<1$ (teal dashed), as functions of the tolerance strength for SC $(2,0)$, SH $(3,0)$, SJ $(4,3)$ and SS $(1,2)$. A resident is secure where $\inf H\geq c/b$ (dotted line, $b/c=5$). Green shading marks the secure intervals of Supplementary Table~\ref{tab:si-secure}, and grey bars along the axis mark tolerance strengths at which the selected root has $\rR<0.9$. The two curves coincide except for SS $(1,2)$ with $\alpha<0.159$ (teal triangles), where persistent mutants invade for every $b/c$. Lower row: largest invasion payoff over Markov mutants with $\chi\leq\rR$ at $b/c=5$, for independent mutants (grey; positive only outside the secure intervals), under complete observation (red) and at observation probabilities $\theta=0.01$ and 0.001 (purple). Inside the secure intervals the largest payoff is positive but small and decreases in proportion to $\theta$. Parameters: $e_1=e_2=0.02$, $\beta=1$.}
+\label{fig:tc-security}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{SN46_Fig_validation}
+\caption{\textbf{Individual-based validation.}
+\textbf{a}, Simulated reputations of mutant groups against the augmented-chain prediction evaluated with the empirical assessment probabilities (94 groups; error bars: two standard errors, mostly smaller than the symbols). Circles: original model with solitary observation; triangles: reference model with fixed observation probability. Colours: alternating or anti-correlated (blue), independent (grey), O-DISC (brown) and persistent (teal) mutants.
+\textbf{b}, Invasion payoffs computed from realized donations against the predicted payoffs.
+\textbf{c}, Original model: difference between the reputations of alternating and independent mutants with $\chi=1/2$ in the same populations, against $\theta=1/n_{\mathrm{obs}}$ for SJ $(4,3)$ with $\alpha=1$ (circles) and 0.8 (squares). Four replicates per point, each with $4\times10^8$ events. Lines show the mean-field prediction.
+\textbf{d}, Finite-time estimates for a persistent mutant ($\chi=1/2$, $\tilde\lambda=0.95$, 50 residents, $\alpha=0.8$). Dots: averages over windows of the indicated length from two runs of $10^5$ record updates; black bars: 5--95\% ranges. Crosses: 64 short runs (20 updates of burn-in, 40 updates of measurement) started with the behaviour in D (red) or C (blue). The solid line gives the long-run simulated value and the dashed line the prediction. Parameters: $b/c=5$, $e_1=e_2=0.02$, $\beta=1$.}
+\label{fig:tc-validation}
+\end{figure}
