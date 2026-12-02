@@ -86,7 +86,7 @@ def resident_roots(norm, rec, e1=0.02, e2=0.02, n_grid=4001):
         if fa == 0.0:
             roots.append(a)
         if fa * fb < 0:
-            roots.append(brentq(F, a, b, xtol=1e-15, rtol=4e-16))
+            roots.append(brentq(F, a, b, xtol=1e-15, rtol=1e-15))
     if F(1.0) == 0.0:
         roots.append(1.0)
     # near-tangent roots (folds): critical points where |F| is tiny
@@ -124,12 +124,15 @@ def unconditional(norm, rec, b_over_c=5.0, e1=0.02, e2=0.02, res=None):
         return None
     r = res['r_R']
     rD, rC = float(rec.R(res['Phi_D'])), float(rec.R(res['Phi_C']))
-    lam_D = (1 - e1) * (b_over_c * rD - (b_over_c - 1) * r)          # lambda/c = (1-e1)[b rD - b r + c r]
-    lam_C = (1 - e1) * (b_over_c * rC - 1 - (b_over_c - 1) * r)
-    RL = r / (r - rD) if r > rD else np.inf
-    RU = (1 - r) / (rC - r) if rC > r else np.inf
+    # differences from bad-image masses (no cancellation when r_R and r_ALLC are both close to 1)
+    bR, bD, bC = float(rec.bad(res['u_R'])), float(rec.bad(res['Phi_D'])), float(rec.bad(res['Phi_C']))
+    gapD, gapC = bD - bR, bR - bC                                       # r_R - r_ALLD, r_ALLC - r_R
+    lam_D = (1 - e1) * (r - b_over_c * gapD)                            # (1-e1)[c r_R - b (r_R - r_ALLD)], c = 1
+    lam_C = (1 - e1) * (b_over_c * gapC - bR)                           # (1-e1)[b (r_ALLC - r_R) - c (1 - r_R)]
+    RL = r / gapD if gapD > 0 else np.inf
+    RU = bR / gapC if gapC > 0 else np.inf
     return dict(r_R=r, r_ALLD=rD, r_ALLC=rC, lambda_ALLD=lam_D, lambda_ALLC=lam_C, R_L=RL, R_U=RU,
-                chord_open=bool(RL < RU))
+                chord_open=bool(RL < RU), gap_ALLC=gapC)
 
 
 DELTA_GRID = np.unique(np.r_[np.linspace(0, 1, 4001), np.linspace(0, .025, 1001), np.geomspace(1e-9, 1e-3, 100)])
@@ -159,12 +162,21 @@ def odisc(norm, rec, b_over_c=5.0, e1=0.02, e2=0.02, res=None, delta=DELTA_GRID)
         m = minimize_scalar(f, bounds=(d[j - 1], d[j + 1]), method='bounded', options={'xatol': 1e-12})
         if m.fun < Hmin:
             Hmin, dmin = float(m.fun), float(m.x)
-    # positive intervals of Lambda
-    Lf = lambda x: x * r - b_over_c * (float(rec.bad(u - x * r * dP)) - bad_R)
-    sc = np.flatnonzero(np.sign(lam[1:-1]) * np.sign(lam[2:]) < 0) + 1
-    zeros = sorted(brentq(Lf, d[i], d[i + 1], xtol=2e-13) for i in sc)
+    # positive intervals of Lambda; values within NOISE of zero are treated as neutral (rounding level)
+    NOISE = 1e-12
+    Lf = lambda x: float(x * r - b_over_c * (np.asarray(rec.bad(np.array([u - x * r * dP])), float)[0] - bad_R))
+    sgn = np.where(np.abs(lam) < NOISE, 0.0, np.sign(lam))
+    nz = np.flatnonzero(sgn != 0)
+    zeros = []
+    for i0, i1 in zip(nz[:-1], nz[1:]):
+        if sgn[i0] != sgn[i1]:
+            try:
+                zeros.append(brentq(Lf, d[i0], d[i1], xtol=2e-13))
+            except ValueError:
+                zeros.append(0.5 * (d[i0] + d[i1]))
+    zeros = sorted(zeros)
     bounds = [0.0, *zeros, 1.0]
-    intervals = [(a, b) for a, b in zip(bounds[:-1], bounds[1:]) if Lf(0.5 * (a + b)) > 1e-12]
+    intervals = [(a, b) for a, b in zip(bounds[:-1], bounds[1:]) if Lf(0.5 * (a + b)) > NOISE]
     return dict(r_R=r, H0=H0, H_min=Hmin, delta_at_Hmin=dmin, M=b_over_c * H0,
                 lambda_prime_0=r * (1 - b_over_c * H0), lambda_1=float(lam[-1]),
                 delta_c=max((b for a, b in intervals), default=0.0), positive_intervals=intervals,

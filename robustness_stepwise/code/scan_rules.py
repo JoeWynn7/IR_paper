@@ -8,6 +8,8 @@ Scans
   depth_stepwise  the same 264 conditions under stepwise updating.
   initial         all-good versus all-bad initial reputations (protocol of ../../verified/engine/initial_reputation.py)
                   for the architectures listed in INITIAL_ARCHS, both rules.
+  depth_bc        the K <= 8 allocations at b/c = 3 and 8, both rules (stepwise rows for k1, k2 <= 1 omitted:
+                  identical chains).
   ratio           benefit-to-cost scan (8 scrambled-Sobol samples of 512 starts, ratios of the verified ED4 scan)
                   for the architectures listed in RATIO_ARCHS, both rules.
 Every condition writes one summary row to ../data/engine/summary_<scan>.csv and its per-trajectory final states to
@@ -48,10 +50,21 @@ def jobs(scan):
             for k1, k2 in DEPTH_PAIRS:
                 J.append(dict(norm=norm, rule=rule, k1=k1, k2=k2, alpha=1.0, beta=1.0, r_init=1.0, sample='halton2026',
                               ratio=5.0, avg_steps=0))
+    elif scan == 'depth_bc':     # Fig. 4 allocations (K <= 8) at two further benefit-to-cost ratios
+        for rule in ('reset', 'stepwise'):
+            for norm in E.NORMS:
+                for k1, k2 in DEPTH_PAIRS:
+                    if k1 + k2 > 8 or (rule == 'stepwise' and k1 <= 1 and k2 <= 1):
+                        continue
+                    for ratio in (3.0, 8.0):
+                        J.append(dict(norm=norm, rule=rule, k1=k1, k2=k2, alpha=1.0, beta=1.0, r_init=1.0,
+                                      sample='halton2026', ratio=ratio, avg_steps=0))
     elif scan == 'initial':
         for rule in ('reset', 'stepwise'):
             for norm in E.NORMS:
                 for label, k1, k2, a, b in arch_set(norm):
+                    if rule == 'stepwise' and k1 <= 1 and k2 <= 1:
+                        continue          # identical chains under both rules
                     for r0 in (1.0, 0.0):
                         J.append(dict(norm=norm, rule=rule, arch=label, k1=k1, k2=k2, alpha=a, beta=b, r_init=r0,
                                       sample='halton2026', ratio=5.0, avg_steps=int(round(AVG_TIME / DT))))
@@ -59,8 +72,8 @@ def jobs(scan):
         for rule in ('reset', 'stepwise'):
             for norm in E.NORMS:
                 for label, k1, k2, a, b in arch_set(norm):
-                    if label == 'none' and rule == 'stepwise':
-                        continue          # identical to reset (no intermediate states)
+                    if rule == 'stepwise' and k1 <= 1 and k2 <= 1:
+                        continue          # identical chains under both rules
                     for ratio in RATIOS:
                         J.append(dict(norm=norm, rule=rule, arch=label, k1=k1, k2=k2, alpha=a, beta=b, r_init=1.0,
                                       sample='sobol2026-2033', ratio=float(ratio), avg_steps=0))
