@@ -1,0 +1,162 @@
+% =============================================================================
+% Proposed new Supplementary Section 3.5, to be inserted directly after
+% Supplementary Section 3.4 ("Norm-specific sources of reputational distortion",
+% \label{si:distortion}) and before "Evolutionary outcomes and cooperative basins".
+% Uses only the macros of the manuscript preamble (\Rmap, \Pp, \PhiC, \PhiD, \rR,
+% \uR, \dPhi, \ALLC, \ALLD, \DISC, \st, \dd). The new Supplementary Figs. S2-S5
+% are the files R1-R4 of analysis/norm_asymmetry/figures (renamed on insertion).
+% Numbers refer to b/c = 5, e1 = e2 = 0.02 and alpha = beta = 1 unless stated.
+% =============================================================================
+
+\subsection{Diagnostic value of assessments and the direction of asymmetric inertia}
+\label{si:diagnostic}
+
+Supplementary Section~\ref{si:distortion} identified the assessments that weaken the association between cooperative strategies and good standing under each norm. Here we ask how informative positive and negative assessments are about strategies, how the two depths act on this information, and how the reputations that the depths produce feed back on the assessments. We compare the cooperative strategies ALLC and DISC with ALLD, as in the separation $\Delta r$ of Eq.~\eqref{eq:s-theory-separation}. The analysis has three parts. The diagnostic value of assessments determines which direction of inertia improves discrimination for a fixed stream of assessments (the direct effect). The dependence of assessments on the reputational environment determines how this direct effect is amplified, attenuated or reversed (the feedback). Different objectives (separation, cooperation, local protection) weight these two parts differently.
+
+\paragraph{Diagnostic value of an assessment.} Following the impression-formation literature, we measure the diagnostic value of an assessment by the likelihood ratio with which it discriminates between strategies. For a cooperative strategy $I\in\{\ALLC,\DISC\}$ let
+\begin{equation}
+\mathrm{LR}^{+}_I=\frac{u_I}{u_{\ALLD}},\qquad
+\mathrm{LR}^{-}_I=\frac{1-u_{\ALLD}}{1-u_I},\qquad
+D^{\pm}_I=\ln\mathrm{LR}^{\pm}_I,
+\label{eq:s-LR}
+\end{equation}
+where $u_I$ are the assessment probabilities of Eq.~\eqref{eq:s-u}. $D^{+}_I$ ($D^{-}_I$) is the log-likelihood ratio contributed by one positive (negative) assessment in favour of $I$ against ALLD. For the pooled cooperative strategies we use $u_{\mathrm{coop}}=(u_{\ALLC}+u_{\DISC})/2$, consistent with the weights in $\Delta r$. In terms of the distortion measures of Eq.~\eqref{eq:s-distortion}, $\mathrm{LR}^{+}=(1-E^-_{\mathrm{coop}})/E^+_{\mathrm{def}}$ and $\mathrm{LR}^{-}=(1-E^+_{\mathrm{def}})/E^-_{\mathrm{coop}}$.
+
+\begin{lemma}[Diagnostic value and misleading assessments]\label{lem:LR}
+If $E^-_{\mathrm{coop}},E^+_{\mathrm{def}}<1/2$, positive assessments are more diagnostic than negative ones, $\mathrm{LR}^+>\mathrm{LR}^-$, if and only if cooperative strategies receive misleading assessments more often than ALLD does, $E^-_{\mathrm{coop}}>E^+_{\mathrm{def}}$.
+\end{lemma}
+\begin{proof}
+$\mathrm{LR}^+>\mathrm{LR}^-$ is equivalent to $E^-_{\mathrm{coop}}(1-E^-_{\mathrm{coop}})>E^+_{\mathrm{def}}(1-E^+_{\mathrm{def}})$, and $x(1-x)$ is increasing on $[0,1/2]$.
+\end{proof}
+
+\paragraph{Diagnostic value depends on the prevalence of bad standing.} Let $\bar b=1-\bar r$ be the probability that an observer regards a random recipient as bad. Eq.~\eqref{eq:s-phi} gives the exact identities
+\begin{equation}
+\begin{aligned}
+1-u_{\ALLC}&=(1-\varepsilon)+\PhiC'\,\bar b,\\
+u_{\ALLD}&=e_2-\PhiD'\,\bar b,\\
+1-u_{\DISC}&=h_{\mathrm{GG}}(1-\varepsilon)+h_{\mathrm{GB}}\bigl(2-\Pp{C|B}-e_2\bigr)+h_{\mathrm{BB}}\bigl(1-\Pp{D|B}\bigr),
+\end{aligned}
+\label{eq:s-baserate}
+\end{equation}
+with the slopes of Eq.~\eqref{eq:s-phi-slopes},
+\begin{equation}
+\PhiC'=(1-2e_2)\bigl[(1-e_1)(1-p)-e_1q\bigr],\qquad \PhiD'=-(1-2e_2)\,q.
+\label{eq:s-slopes-pq}
+\end{equation}
+Thus $1-p$ sets the rate at which misleading negative assessments of ALLC increase with the prevalence of bad standing, and $q$ sets the corresponding rate for misleading positive assessments of ALLD. Without errors, the misleading assessments of the three strategies are those of Supplementary Table~\ref{tab:si-misleading}.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Misleading assessments in the error-free limit.} Probabilities of a negative assessment of ALLC or DISC and of a positive assessment of ALLD, with $\bar b=h_{\mathrm{GB}}+h_{\mathrm{BB}}$ the probability that the observer regards a random recipient as bad and $h_{\mathrm{GB}}$ the probability of an ordered disagreement (Eq.~\eqref{eq:s-h}). The general expressions are $(1-p)\bar b$, $(2-p)h_{\mathrm{GB}}+(1-q)h_{\mathrm{BB}}$ and $q\bar b$.}
+\label{tab:si-misleading}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Norm & $1-u_{\ALLC}$ & $1-u_{\DISC}$ & $u_{\ALLD}$\\
+\midrule
+SC $(1,0)$ & $0$ & $\bar b$ & $0$\\
+SH $(0,0)$ & $\bar b$ & $\bar b+h_{\mathrm{GB}}$ & $0$\\
+SJ $(0,1)$ & $\bar b$ & $2h_{\mathrm{GB}}$ & $\bar b$\\
+SS $(1,1)$ & $0$ & $h_{\mathrm{GB}}$ & $\bar b$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Under SC and SH, ALLD obtains positive assessments only through errors, whereas discriminators are condemned for justified refusals (and, under SH, every cooperator is condemned for helping a recipient in bad standing). Positive assessments are therefore highly diagnostic and negative ones are not. Under SS the pattern is reversed: cooperators are condemned only through errors and disagreement, whereas ALLD is approved whenever it refuses a recipient in bad standing. Under SJ, ALLC is the mirror image of ALLD, both receiving misleading assessments at rate $\bar b$, whereas discriminators are misjudged only through disagreement. In a perfectly discriminating population with equal strategy frequencies and the reference errors, $(D^+_{\mathrm{coop}},D^-_{\mathrm{coop}})=(3.69,1.61)$ under SC, $(3.48,1.02)$ under SH, $(0.87,1.25)$ under SJ and $(1.04,3.00)$ under SS (Supplementary Fig.~\ref{fig:si-diagnosticity}a,b).
+
+\begin{proposition}[Norms coincide when bad standing is rare]\label{prop:baserate}
+If $\bar b\to0$, then under every norm $u_{\ALLC},u_{\DISC}\to\varepsilon$ and $u_{\ALLD}\to e_2$, so that $D^+\to\ln(\varepsilon/e_2)$ and $D^-\to\ln[(1-e_2)/(1-\varepsilon)]$. Positive assessments are then more diagnostic than negative ones if and only if $e_1(1-2e_2)>0$.
+\end{proposition}
+\begin{proof}
+$h_{\mathrm{GB}},h_{\mathrm{BB}}\leq\bar b$ and $h_{\mathrm{GG}}\to1$, so Eq.~\eqref{eq:s-baserate} gives the limits. Since $\varepsilon>1/2>e_2$, $D^+>D^-$ is equivalent to $1-\varepsilon>e_2$, and $1-\varepsilon-e_2=e_1(1-2e_2)$.
+\end{proof}
+
+The four norms differ only in how they judge actions towards recipients in bad standing. Their differences in diagnostic value therefore scale with the prevalence of bad standing and of disagreement. They are largest when defectors are common, that is, in the compositions that decide whether cooperation can emerge, and they vanish near the pure-DISC vertex. There, implementation errors make negative assessments slightly less diagnostic than positive ones under every norm ($\mathrm{LR}^+=48.0$, $\mathrm{LR}^-=25.0$ at the reference errors), consistent with the norm-independent pattern of local protection in Extended Data Fig.~\ref{ed:depth-plane}.
+
+\paragraph{The depths accumulate evidence on the log-odds scale.}
+\begin{proposition}[Separable log-odds of the reputation map]\label{prop:logodds}
+For $\alpha=\beta=1$ and $0<u<1$,
+\begin{equation}
+\ln\frac{\Rmap(u)}{1-\Rmap(u)}=\ln\frac{u}{v}+T_{k_1}(v)-T_{k_2}(u),\qquad
+T_k(x)=\ln\sum_{j=0}^{k}x^{-j}.
+\label{eq:s-logodds}
+\end{equation}
+The increments $\omega(x,k)\equiv T_k(x)-T_{k-1}(x)=\ln\bigl[1+1/(x+x^2+\cdots+x^k)\bigr]$ are positive, decrease in $x$ and in $k$, and satisfy $\ln(1/x)<\omega(x,k)\leq\ln(1+1/x)$, with $\omega(x,k)\to\ln(1/x)$ as $k\to\infty$. In particular, $\Rmap$ increases strictly with $k_1$ and decreases strictly with $k_2$ at fixed $u$.
+\end{proposition}
+\begin{proof}
+By Eq.~\eqref{eq:s-fullreadout}, $\Rmap/(1-\Rmap)=u^{k_2}(1-v^{k_1+1})/[v^{k_1}(1-u^{k_2+1})]$. With $1-v^{k_1+1}=u\sum_{m=0}^{k_1}v^m$ and $1-u^{k_2+1}=v\sum_{n=0}^{k_2}u^n$, this equals $(u/v)\sum_{j=0}^{k_1}v^{-j}/\sum_{j=0}^{k_2}u^{-j}$. The ratio of consecutive sums is $1+x^{-k}/\sum_{j=0}^{k-1}x^{-j}=1+1/\sum_{j=1}^{k}x^{j}$, and $x\leq\sum_{j=1}^{k}x^j<x/(1-x)$.
+\end{proof}
+
+Proposition~\ref{prop:logodds} makes the effect of the depths explicit. For a cooperative target with assessment probability $u_c$ and a defector with $u_d<u_c$,
+\begin{equation}
+\ln\frac{\Rmap(u_c)}{1-\Rmap(u_c)}-\ln\frac{\Rmap(u_d)}{1-\Rmap(u_d)}
+=D^++D^-+\sum_{m=1}^{k_1}\bigl[\omega(v_c,m)-\omega(v_d,m)\bigr]+\sum_{n=1}^{k_2}\bigl[\omega(u_d,n)-\omega(u_c,n)\bigr],
+\label{eq:s-logodds-sep}
+\end{equation}
+with every bracket positive. Instantaneous updating separates the two targets by the evidence of a single assessment, $D^++D^-$. For long paths, each warning state adds $\ln(v_d/v_c)=D^-$ and each recovery state adds $\ln(u_c/u_d)=D^+$. On the log-odds scale, a state is thus worth one more assessment of the kind it filters, and more so for the more diagnostic kind.
+
+Payoffs, however, depend on reputations themselves. Let $\epsilon_c=1-\Rmap(u_c)$ and $\epsilon_d=\Rmap(u_d)$ be the probabilities that the two targets are misjudged. By Proposition~\ref{prop:logodds}, an additional warning state multiplies the cooperator's odds of being regarded as bad by $e^{-\omega(v_c,k_1+1)}\in[v_c/(1+v_c),v_c)$, and the defector's odds of being regarded as good by $e^{\omega(v_d,k_1+1)}\in(1/v_d,1+1/v_d]$. An additional recovery state multiplies the defector's odds by a factor in $[u_d/(1+u_d),u_d)$ and the cooperator's odds by a factor in $(1/u_c,1+1/u_c]$. A state filtering assessments that are rarely misleading for the type it protects quickly removes that type's misjudgement. Once that type is classified correctly, further states on the same path gain little in probability, whereas their cost to the other type persists. This saturation favours placing depth on the path that filters the less diagnostic assessments.
+
+\begin{proposition}[Evidence balance]\label{prop:balance}
+Let $v_c,u_d\to0$, so that $\epsilon_c=(k_2+1)v_c^{k_1+1}[1+O(v_c)]$ and $\epsilon_d=(k_1+1)u_d^{k_2+1}[1+O(u_d)]$ (Proposition~\ref{prop:properties}). Treating $k_1$ as continuous at fixed $K=k_1+k_2$, the stationary points of $\epsilon_c+\epsilon_d$ satisfy
+\begin{equation}
+(k_1+1)\lambda_c-\ln\bigl[1+(k_2+1)\lambda_c\bigr]=(k_2+1)\lambda_d-\ln\bigl[1+(k_1+1)\lambda_d\bigr],
+\qquad\lambda_c=\ln\frac1{v_c},\ \lambda_d=\ln\frac1{u_d},
+\label{eq:s-balance}
+\end{equation}
+so that $(k_1+1)/(k_2+1)\to\lambda_d/\lambda_c$ as $K\to\infty$.
+\end{proposition}
+\begin{proof}
+With $k_2=K-k_1$, $\dd\epsilon_c/\dd k_1=-v_c^{k_1+1}[1+(k_2+1)\lambda_c]$ and $\dd\epsilon_d/\dd k_1=u_d^{k_2+1}[1+(k_1+1)\lambda_d]$ to leading order. Equating the magnitudes and taking logarithms gives Eq.~\eqref{eq:s-balance}; the logarithmic terms are $O(\ln K)$.
+\end{proof}
+
+At the balance point the two reversals require runs of contrary assessments that are equally improbable for the type that does not deserve the reversal, $v_c^{k_1+1}\approx u_d^{k_2+1}$. When the assessments appropriate to each type are nearly certain ($v_d,u_c\to1$), $\lambda_c\to D^-$ and $\lambda_d\to D^+$, and Eq.~\eqref{eq:s-balance} reads $(k_1+1)D^-\approx(k_2+1)D^+$. Loss and recovery of standing then require the same accumulated log-likelihood ratio, as in a sequential test with symmetric evidence thresholds, and the number of consecutive assessments required of each kind is inversely proportional to its diagnostic value. With the assessment probabilities of a perfectly discriminating population (equal frequencies), the leading-order minimiser of $\tfrac12\epsilon_{\ALLC}+\tfrac12\epsilon_{\DISC}+\epsilon_{\ALLD}$ coincides with the exact optimum of $\Delta r$ at fixed inputs in 30 of the 32 combinations of norm and $K\leq8$. The predicted share of states on the warning path is 0.79 under SC and SH, 0.50 under SJ (governed by ALLC, whose misleading rate equals that of ALLD) and 0.24 under SS.
+
+\paragraph{Weak inertia.} For $k_1=k_2=1$, Eq.~\eqref{eq:s-onestep} gives $\Rmap(u)=u+g(u)(\alpha u-\beta v)$ with $g(u)=uv/(1-uv)$, exactly and for all strengths. At fixed inputs, one-step tolerance and strictness therefore change $\Delta r$ additively, by $\alpha\sum_Iw_Iu_Ig(u_I)$ and $-\beta\sum_Iw_Iv_Ig(u_I)$, with $w=(\tfrac12,-1,\tfrac12)$ for (ALLC, ALLD, DISC). Tolerance is the more effective first step if and only if
+\begin{equation}
+\tfrac12\bigl[g(u_{\ALLC})+g(u_{\DISC})\bigr]>g(u_{\ALLD}).
+\label{eq:s-firstorder}
+\end{equation}
+Because $g$ increases with $uv$, this requires the assessments of cooperative strategies to be more variable than those of ALLD. For a single cooperative strategy with misleading probabilities below one half, this is $\mathrm{LR}^+>\mathrm{LR}^-$ (Lemma~\ref{lem:LR}). At the instantaneous stationary states, criterion~\eqref{eq:s-firstorder} favours tolerance under SC and SH and strictness under SS. Under SJ the two sides are equal, because the instantaneous resident has $u_I=1/2$ for every strategy.
+
+\paragraph{Feedback through the reputational environment.}
+\begin{proposition}[Linear response]\label{prop:linresp}
+Let $\bm r^*$ be a regular stationary state of Eq.~\eqref{eq:s-selfconsistency} and let the map change by $\delta\Rmap$. To first order, the stationary reputations change by
+\begin{equation}
+\delta\bm r=(\mathbf I-\mathrm{D}J)^{-1}\,\delta\Rmap(\bm u^*),\qquad
+\mathrm{D}=\mathrm{diag}\bigl[\Rmap'(u^*_I)\bigr],\qquad
+J_{IJ}=\frac{\partial u_I}{\partial r_J}=f_J\times
+\begin{cases}\PhiC', & I=\ALLC,\\ \PhiD', & I=\ALLD,\\ u_{\mathrm R}'(r_J), & I=\DISC.\end{cases}
+\label{eq:s-linresp}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Differentiate $r^*_I=\Rmap(u_I(\bm r^*))+\delta\Rmap(u_I(\bm r^*))$ and use Eqs.~\eqref{eq:s-u}, \eqref{eq:s-phi} and~\eqref{eq:s-udisc}. $\mathbf I-\mathrm DJ$ is the negative Jacobian of the auxiliary relaxation, which is invertible at a regular point.
+\end{proof}
+
+The direct effect is $\delta\Rmap(\bm u^*)$, and $(\mathbf I-\mathrm DJ)^{-1}-\mathbf I$ is the feedback. Three channels contribute.
+\begin{enumerate}
+\item \textit{Cooperator channel}, $\PhiC'\propto(1-e_1)(1-p)-e_1q$. When recipients lose standing, ALLC is condemned more often for helping them (SH, SJ). A loss of standing is then self-reinforcing. $\PhiC'=0$ under SC and $\PhiC'=-e_1(1-2e_2)$ under SS.
+\item \textit{Defector channel}, $\PhiD'=-(1-2e_2)q$. When recipients lose standing, ALLD is approved more often for refusing them (SJ, SS). Strictness, which lowers reputations, thereby creates new occasions for ALLD to be approved, so its exclusion of defectors is partly self-defeating. Tolerance, which raises reputations, removes such occasions, so it excludes defectors indirectly.
+\item \textit{Discriminator channel}, $u_{\mathrm R}'(r)=\Delta\Phi(r)+r\PhiC'+(1-r)\PhiD'$, combines the other two with the effect of the donor's own image on its action.
+\end{enumerate}
+By Eq.~\eqref{eq:s-baserate}, the same slopes $\PhiC'$ and $\PhiD'$ determine how quickly the diagnostic value of negative and positive assessments declines as bad standing becomes common. The norm feature that makes an assessment uninformative in a population with many bad recipients also couples that assessment to the reputational environment.
+
+\begin{proposition}[Lower bound on the assessments of discriminators]\label{prop:floor}
+Let $u_{\min}=\min_{0\leq r\leq1}u_{\mathrm R}(r)$. In every composition and reputational environment, $u_{\DISC}\geq u_{\min}$, and every stationary state satisfies $r^*_{\DISC}\geq\Rmap(u_{\min})$. Under SC and SH, $u_{\min}=e_2$ (attained when every recipient is regarded as bad). Under SJ, $u_{\min}=1-e_2-(1-2e_2+\kappa)^2/(8\kappa)\approx1/2$, and $u_{\mathrm R}(1/2)=1/2$ exactly. Under SS, $u_{\min}=1-e_2-(1-2e_2)^2/(4\kappa)$. For $q=1$, $u_{\mathrm R}(1/2)=1/2+\kappa p/4$.
+\end{proposition}
+\begin{proof}
+By Eq.~\eqref{eq:s-udisc}, $u_{\DISC}$ is an average of values of $u_{\mathrm R}$. $\Rmap$ is non-decreasing. The values follow from Eq.~\eqref{eq:s-resident-norms}, and $u_{\mathrm R}(1/2)=\tfrac14(\Pp{C|G}+\Pp{C|B}+\Pp{D|G}+\Pp{D|B})$.
+\end{proof}
+
+At the reference errors, $u_{\min}=0.020$ (SC, SH), $0.500$ (SJ) and $0.735$ (SS). The worst reputational environment therefore gives discriminators almost no positive assessments under SC and SH, uninformative ones under SJ and mostly positive ones under SS. Low-reputation equilibria of discriminators, and the folds through which a high-reputation branch ends (Supplementary Section~\ref{si:resident}; Extended Data Fig.~\ref{ed:reputation-planes}), require a low floor. Lowering reputations by strictness deepens the traps that a low floor permits: $\Rmap(u_{\min})$ is 0.059 for SC $(2,0)$ but $8\times10^{-4}$ for SC $(1,1)$. Among the 45 architectures with $K\leq8$, the all-good branch of the ALLD--DISC edge ends at a fold in 25 (SC), 26 (SH), 11 (SJ) and 0 (SS) cases.
+
+\paragraph{Direct and feedback effects in the self-consistent states.} For every architecture with $K\leq7$ we compared adding one warning state with adding one recovery state, either with the assessment probabilities frozen at the original stationary state (direct effect) or self-consistently (Supplementary Fig.~\ref{fig:si-feedback}). The direct comparison predicts the self-consistent preference for separation at 36 of 36 architectures under SC, at 35 of 36 under SS and at 20 of the 21 architectures under SH at which reputations have not collapsed to all-bad. Under SJ it predicts the preference at only 19 of 33 architectures. At the remaining three, the symmetric states $(0,0)$, $(1,1)$ and $(2,2)$, assessments carry no information about strategies and the direct effect on separation vanishes. Under SJ the direct comparison never favours the warning state, whereas self-consistently the warning state is preferred at 17 of 36 architectures. In every case where feedback reverses the direct preference (14 under SJ, 1 under SH), it reverses it in favour of tolerance. Relative to instantaneous updating, the selected architectures improve separation mainly by protecting cooperative strategies under SC ($+0.26$, with $-0.04$ for defectors) and SH ($+0.95$, of which $+0.85$ through feedback), mainly by excluding ALLD under SS ($+0.22$ for defectors, $+0.08$ for cooperators) and by both under SJ ($+0.49$ and $+0.39$). Under SJ, the exclusion of ALLD is entirely a feedback effect. At fixed inputs, the selected architecture would raise the reputation of ALLD ($-0.17$), but by raising the reputations of recipients it removes occasions on which ALLD is approved for refusing them.
+
+\paragraph{Separation, cooperation and local protection.} The allocation that maximizes separation at equal frequencies coincides with the allocation that maximizes mean cooperation (Fig.~\ref{fig:depth}) at 20 of the 32 combinations of norm and $K\leq8$, including all eight under SS (Supplementary Fig.~\ref{fig:si-objectives}). Where they differ (SC for $K\geq3$, SH for $K\geq5$, SJ for $K=6$ and $8$), the separation-optimal architecture has one recovery state more than the cooperation-optimal one, and its all-good ALLD--DISC edge branch ends at a fold far from the ALLD vertex (for example, $f^*_{\DISC}=0.60$ for SC $(3,1)$ against $0.06$ for SC $(4,0)$). Restricting the separation criterion to architectures without such a fold reproduces the cooperation-optimal allocation at all 29 combinations at which such an architecture with non-negligible separation exists. The exceptions are SH with $K\leq3$, where every architecture that sustains cooperation has a fold. Separation at equal frequencies registers the diagnostic benefit of an additional recovery state but not the low-reputation trap that it creates in discriminator-rich compositions, which the cooperation objective integrates over. Local protection of pure DISC follows a third, norm-independent pattern (Extended Data Fig.~\ref{ed:depth-plane}), in line with Proposition~\ref{prop:baserate}.
+
+\paragraph{Why Simple Standing differs.} SS and SJ both approve refusals of recipients in bad standing ($q=1$), so ALLD obtains positive assessments in proportion to the prevalence of bad standing under both norms. They differ in how they judge help to such recipients. SJ condemns it ($p=0$), which has two consequences. Cooperators receive misleading negative assessments as often as ALLD receives misleading positive ones, so the two kinds of assessment are about equally diagnostic. Moreover, a loss of standing among recipients reduces the assessments of cooperators, which allows inverted and uninformative equilibria ($u_{\min}\approx1/2$). SS approves all help ($p=1$). Negative assessments of cooperators then arise only from errors and disagreement, so negative assessments are diagnostic, and the assessments of cooperators are insensitive to the reputational environment ($\PhiC'\approx0$, $u_{\min}=0.735$). Under SS, strictness therefore filters the least diagnostic assessments without the risk of a self-reinforcing loss of standing. In addition, making defectors unambiguously bad reduces disagreement about them and so protects discriminators. With $k_1=1$, increasing $k_2$ from 0 to 8 lowers the reputation of discriminators to 0.83 at fixed inputs but leaves it at 0.98 self-consistently (Supplementary Fig.~\ref{fig:si-feedback}b). SS is also the only one of the four norms whose separation-optimal and cooperation-optimal allocations coincide at every depth.
+
+\paragraph{Interpolation between Stern Judging and Simple Standing.} Extending the norm continuously with $q=1$ and $0\leq p\leq1$, where $p$ is the probability that help to a recipient regarded as bad is approved, changes only the treatment of help to recipients in bad standing. By Eqs.~\eqref{eq:s-baserate} and~\eqref{eq:s-slopes-pq}, increasing $p$ leaves the misleading assessments of ALLD unchanged. It lowers those of ALLC, removes the cooperator feedback channel ($\PhiC'$ decreases linearly to $-e_1(1-2e_2)$) and raises the floor $u_{\mathrm R}(1/2)=1/2+\kappa p/4$. [[INTERPOLATION RESULTS: switch points of the optimal allocation for separation, fold-free separation, mean cooperation, basin and edge threshold; direct-only prediction; local protection pattern; see a5_interp_switch.csv and Supplementary Fig. S5]]
+
+\paragraph{Scope.} These results concern the mean-field closure with conditionally independent private images, full strengths and the three strategies of the main text. The finite-population simulations confirm the separation-optimal allocations for the four norms at every $K\leq6$ (Supplementary Fig.~\ref{fig:si-objectives}a) [[and along the interpolation at p = 0.25, 0.5, 0.75]]. The analysis identifies which allocations of inertia favour discrimination and cooperation for a given norm. It does not describe how individuals update impressions, and the diagnostic values above are properties of the norm and of the reputational environment, not of the behaviours themselves.
