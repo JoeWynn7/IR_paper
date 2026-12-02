@@ -16,7 +16,7 @@ Research report prepared in response to Christian Hilbe's question. All numbers 
    - Under SC and SH, defectors obtain positive assessments only by error, whereas cooperators are condemned for justified refusals (SC, SH) or for helping recipients in bad standing (SH). Positive assessments are highly diagnostic and negative ones are not.
    - Under SS the pattern is reversed. Cooperators are condemned only by error or disagreement, whereas ALLD is approved every time it refuses a recipient in bad standing. Negative assessments are diagnostic and positive ones are cheap for defectors.
 
-   This is the same structure that the diagnosticity account of the moral negativity bias assumes: immoral people sometimes behave well, but moral people rarely behave badly. For a fixed stream of assessments, inertia should be placed against the less diagnostic kind of assessment. A Bayesian-like "evidence balance" ($(k_1+1)\,D^-\approx(k_2+1)\,D^+$, where $D^\pm$ is the log-likelihood ratio of one positive or negative assessment) predicts the direction of the separation-optimal allocation for 98.6% of all 441 second-order norms on a $21\times21$ grid.
+   This is the same structure that the diagnosticity account of the moral negativity bias assumes: immoral people sometimes behave well, but moral people rarely behave badly. For a fixed stream of assessments, inertia should be placed against the less diagnostic kind of assessment. A Bayesian-like "evidence balance", $(k_1+1)\,D^-\approx(k_2+1)\,D^+$, where $D^\pm$ is the log-likelihood ratio of one positive or negative assessment, captures this. With assessment probabilities held fixed, the sign of $D^+-D^-$ predicts the direction of the separation-optimal allocation for 98.6% of all 441 second-order norms on a $21\times21$ grid.
 
 2. **Feedback: how the reputations produced by inertia change subsequent assessments (indirect effect).** Under norms that condemn help to recipients in bad standing (SH, SJ), and under norms that condemn justified refusals (SC, SH), a loss of standing by recipients increases the negative assessments of cooperators. Loss of standing is therefore self-reinforcing, and it can produce all-bad (SC, SH), uninformative (SJ) or inverted (SJ) reputation equilibria. Strictness feeds such traps, whereas tolerance escapes them and, under SJ, also excludes defectors indirectly by removing recipients in bad standing whom ALLD could be approved for refusing.
    - Across the whole norm plane, feedback never moves the optimal allocation towards strictness. It reverses the direction suggested by diagnosticity alone, towards tolerance, for 35% of norms, including SJ.
@@ -282,7 +282,7 @@ The mean-field statics were computed on a $21\times21$ grid of $(p,q)$ for all a
 - **Diagnosticity predicts the direct effect.** With assessments of the identical environment, the optimum is tolerance-dominated where $D^+>D^-$ and strictness-dominated where $D^+<D^-$, for 98.6% of norms (Fig. R5a,d).
 - **Feedback never favours strictness.** The self-consistent optimal share is at least the fixed-input share for every norm (mean shift +0.13). The direction is reversed, towards tolerance, for 156 of 441 norms, concentrated at large $q$ and small $p$, where the cooperator channel is strong (Fig. R5c,e).
 - **Strictness-dominated updating is optimal only near SS**, for $p\ge0.55$ and $q\ge0.65$ (Fig. R5e). It requires both that refusals of recipients in bad standing are approved, so that positive assessments are cheap, and that help to them is approved, so that negative assessments are informative and loss of standing does not reinforce itself.
-- [[PQ_EVO: mean cooperation on the 6×6 grid at K=3 and 5 (Fig. R5f)]]
+- **Cooperation follows.** On a 6×6 grid with $K=3$ and $5$ (`data/scan_pq.csv`, Fig. R5f), the cooperation-optimal tolerance depth is never smaller than the diagnosticity-only one, and it is larger at 23 ($K=3$) and 27 ($K=5$) of the 36 norms. A strictness-dominated cooperation optimum occurs only for $p\ge0.6$ and $q\ge0.6$ (4 norms at $K=3$, 7 at $K=5$), whereas diagnosticity alone gives one at 16 of the 36 norms. The fold-free separation optimum matches the cooperation optimum at 31 ($K=3$) and 28 ($K=5$) of the 36 norms. Where they differ, cooperation favours one more warning state.
 
 ---
 
@@ -349,6 +349,8 @@ All code is in `analysis/norm_asymmetry/code` and uses the verified engine (`ver
 | `a5_interp_summary.py` | optimal allocations per objective and switch points along the family | seconds |
 | `ibs.py` | individual-based check along the family ($p=0,0.25,0.5,0.75,1$; $K\le6$; 5 runs) | ~20 min |
 | `fig_*.py` | figures R1–R5 (PDF, SVG, PNG) | seconds |
+
+Outcome checks: in the evolutionary scans, every condition with $K\ge1$ passes the gap check that separates cooperative from defective outcomes; the only failure is one instantaneous-updating condition of the norm plane ($p=q=0.2$). A few trajectories reach the integration cap of $4\times10^4$ time units, in 6 conditions of the norm plane and 2 of the interpolation, because the dynamics are slow near invasion thresholds. As documented for the verified engine, this does not change the outcome classification.
 
 ---
 

@@ -7,7 +7,7 @@ This analysis answers why different social norms favour different directions of 
 | Document | Content |
 |---|---|
 | [docs/Report_norm_dependent_asymmetry.md](docs/Report_norm_dependent_asymmetry.md) | Research report: summary, theory, numerical results, interpretation, limitations, figure captions |
-| [docs/SI_Section_3_5_diagnostic_value.tex](docs/SI_Section_3_5_diagnostic_value.tex) | Proposed Supplementary Section 3.5 (LaTeX, manuscript macros), with propositions, proofs, tables and figure environments |
+| [docs/SI_Section_3_5_diagnostic_value.tex](docs/SI_Section_3_5_diagnostic_value.tex) | Proposed Supplementary Section 3.5 (LaTeX, manuscript macros), with propositions, proofs, tables and figure environments; `docs/SI_Section_3_5_preview.pdf` is a standalone compilation (references to the rest of the manuscript show as ??) |
 | [docs/Suggested_revisions_Results_Discussion.md](docs/Suggested_revisions_Results_Discussion.md) | Current text versus proposed LaTeX replacements for the Results, Discussion, Introduction, Abstract and SI |
 | [docs/Reply_to_Christian.md](docs/Reply_to_Christian.md) | Concise explanation for the reply to Christian Hilbe (long and short versions) |
 | [figures/](figures/) | Figures R1–R5 (PDF, SVG, PNG) |
