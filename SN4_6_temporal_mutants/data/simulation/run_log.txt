@@ -1,0 +1,15 @@
+V1: 32 runs in 85 s
+V2: 16 runs in 112 s
+/home/user/IR_paper/SN4_6_temporal_mutants/code/run_validation.py:80: RuntimeWarning: invalid value encountered in scalar divide
+  phc, phd = st[3] / st[2], st[5] / st[4]
+/home/user/IR_paper/SN4_6_temporal_mutants/code/tcmsim.py:98: RuntimeWarning: invalid value encountered in divide
+  acf /= acf[0]
+/home/user/IR_paper/SN4_6_temporal_mutants/code/run_validation.py:80: RuntimeWarning: invalid value encountered in scalar divide
+  phc, phd = st[3] / st[2], st[5] / st[4]
+/home/user/IR_paper/SN4_6_temporal_mutants/code/tcmsim.py:98: RuntimeWarning: invalid value encountered in divide
+  acf /= acf[0]
+V3: 66 runs in 5 s
+V4: 24 runs in 16 s
+V5: 8 runs in 9 s
+V6: 4 runs in 12 s
+V7: 4 runs in 86 s

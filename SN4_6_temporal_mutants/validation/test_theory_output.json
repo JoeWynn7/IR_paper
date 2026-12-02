@@ -1,0 +1,15 @@
+{
+  "resident": {
+    "r_alpha1": 0.9999996064356,
+    "r_alpha08": 0.9865090650309,
+    "delta_c_alpha1": 0.3652985001468187
+  },
+  "iid_recovery_max_error": 2.90132501357121e-15,
+  "three_methods_max_error": 4.419797861032748e-13,
+  "sampled_kernel_max_error": 1.6653345369377348e-15,
+  "markov_input_closed_form_max_error": 3.1086244689504383e-15,
+  "first_order_equivalence_max_residual_over_lam2": 0.06465159414770216,
+  "no_inertia_no_temporal_effect_max_error": 8.881784197001252e-16,
+  "error_free_bound_max_excess": -0.000652016756921947,
+  "ctmc_poisson_kernel_max_error": 3.7497896012317344e-05
+}
