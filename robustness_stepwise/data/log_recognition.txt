@@ -1,1 +1,24 @@
-0 of 5880 runs (1000 sweeps) restored from the checkpoint
+1749 of 5880 runs (1000 sweeps) restored from the checkpoint
+300/4131 runs (1000 sweeps), 49s
+600/4131 runs (1000 sweeps), 97s
+900/4131 runs (1000 sweeps), 144s
+1200/4131 runs (1000 sweeps), 192s
+1500/4131 runs (1000 sweeps), 243s
+1800/4131 runs (1000 sweeps), 296s
+2100/4131 runs (1000 sweeps), 360s
+2400/4131 runs (1000 sweeps), 415s
+2700/4131 runs (1000 sweeps), 466s
+3000/4131 runs (1000 sweeps), 517s
+3300/4131 runs (1000 sweeps), 567s
+3600/4131 runs (1000 sweeps), 617s
+3900/4131 runs (1000 sweeps), 667s
+    rule norm  k1  k2  separation  disagreement ci_selected
+   reset   SC   2   0    0.919499      0.064364       (2,0)
+   reset   SH   3   0    0.905889      0.069366       (3,0)
+   reset   SJ   4   3    0.880642      0.081227       (4,3)
+   reset   SS   1   2    0.917403      0.056171       (1,2)
+stepwise   SC   2   0    0.915587      0.069339       (2,0)
+stepwise   SH   3   0    0.894692      0.084399       (3,0)
+stepwise   SJ   4   3    0.866465      0.095760       (4,3)
+stepwise   SS   1   2    0.907111      0.062269       (1,2)
+conditions failing the drift criterion after extension: []
