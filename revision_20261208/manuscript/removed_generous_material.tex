@@ -1,0 +1,84 @@
+% Text removed from Manuscript_revised_3.tex on 2026-12-07 (generous-discriminator material).
+% Kept here so it can be restored if a reviewer asks for it.
+
+% ---- main text, Results (end of the opportunism section)
+Resistance to O-DISC should be distinguished from evolutionary stability against arbitrary behavioural deviations. Our analysis concerns decisions to withhold cooperation that are independent across interactions. Moreover, increasing the reputational penalty for withholding cooperation can also increase the reputational benefits of additional cooperation. At $\alpha=0.8$, ALLC can invade pure DISC populations under all four selected depth pairs. Nevertheless, the resulting ALLC--DISC equilibria maintain high levels of cooperation and resist invasion by rare ALLD (Supplementary Note~\ref{si:generous} and Supplementary Table~\ref{tab:si-generous}). Thus, established reputations can remain resilient to occasional negative assessments without rendering individuals insensitive to the reputational costs of defection.
+
+% ---- main text, Discussion (limitations paragraph)
+Even within the strategy families considered here, resistance to opportunistic defection does not guarantee resistance to deviations towards greater cooperation. Nevertheless, the resulting coexistence of discriminators and unconditional cooperators can sustain high levels of cooperation.
+
+% ---- Methods, Invasion analysis
+A mutant that also helps a recipient it regards as bad with probability $\gamma$ has $\chi_{\mathrm X}=\rR+\gamma(1-\rR)$, and $\gamma=1$ corresponds to ALLC. Its invasion payoff increases at $\gamma=0$ whenever $(b/c)\,\dPhi\,\Rmap'(\uR)>1$, so a resident population that strictly excludes weak opportunists favors mutants that help marginally more (Supplementary Note~\ref{si:generous}). For the selected architectures at $\alpha=0.8$, we followed the resulting invasion by ALLC along the ALLC--DISC edge to the composition at which ALLC and DISC obtain equal payoffs, and evaluated the growth rate of rare ALLD there.
+
+% ---- SI, former Supplementary Section 4.5 (with Table S6)
+\subsection{Deviations towards more cooperation}
+\label{si:generous}
+
+The O-DISC family describes mutants that help with a lower probability than residents, but Lemma~\ref{lem:mutant} applies equally to mutants that help with a higher probability. Consider a generous discriminator, which behaves like DISC except that it also helps a recipient it regards as bad with probability $\gamma\in[0,1]$. It intends to help with probability $\chi_{\mathrm X}=\rR+\gamma(1-\rR)$, and $\gamma=1$ corresponds to ALLC. By Lemma~\ref{lem:mutant}, its invasion payoff is
+\begin{equation}
+\Lambda_{\mathrm{gen}}(\gamma)=-\gamma\,(1-\rR)+\frac{b}{c}\Bigl\{\Rmap\bigl[\uR+\gamma\,(1-\rR)\,\dPhi\bigr]-\rR\Bigr\}.
+\label{eq:s-generous}
+\end{equation}
+
+\begin{proposition}[Marginal deviations in both directions]\label{prop:twosided}
+Let $0<\rR<1$ and
+\begin{equation}
+\mathcal M\equiv\frac{b}{c}\,\dPhi\,\Rmap'(\uR).
+\label{eq:s-M}
+\end{equation}
+The slopes of the invasion payoffs of opportunistic and generous discriminators at the resident are
+\begin{equation}
+\begin{aligned}
+\Lambda'(0)&=\rR\,(1-\mathcal M),\\
+\Lambda_{\mathrm{gen}}'(0)&=(1-\rR)\,(\mathcal M-1).
+\end{aligned}
+\label{eq:s-twosided}
+\end{equation}
+If $\mathcal M<1$, mutants that help slightly less than residents invade, and if $\mathcal M>1$, mutants that help slightly more invade. Only for $\mathcal M=1$ are both kinds of mutant neutral to first order.
+\end{proposition}
+\begin{proof}
+The first line is Eq.~\eqref{eq:lambda-slope}, written with $\mathcal M$. Differentiating Eq.~\eqref{eq:s-generous} gives $\Lambda_{\mathrm{gen}}'(\gamma)=-(1-\rR)+(b/c)\,(1-\rR)\,\dPhi\,\Rmap'[\uR+\gamma(1-\rR)\dPhi]$, which equals $(1-\rR)(\mathcal M-1)$ at $\gamma=0$.
+\end{proof}
+
+Proposition~\ref{prop:twosided} shows that, at an interior resident reputation, the two invasion payoff slopes cannot both be strictly negative. The reason is that, under \hyperref[ass:images]{(A1)}, a discriminator's own image of the recipient is uninformative about the image of the observer. From the perspective of its future reputation, a discriminator is therefore equivalent to an individual that helps with the fixed probability $\rR$, and whether this probability is optimal is a matter of the slope $\mathcal M$ alone. At $\mathcal M=1$, both first derivatives vanish and second- or higher-order terms determine invasion payoffs. This first-order trade-off is related to the result for instantaneous updating that cooperative strategies are at most neutrally stable when private opinions are statistically independent\citeSI{SI-murase2024synchronization}. When the upper boundary of a secure interval is determined by marginal deterrence, it satisfies $\mathcal M=1$.
+
+Inertia nevertheless changes the consequences of this result in two ways. First, with a nonlinear reputation map, both unconditional strategies can be strictly worse than the residents (Proposition~\ref{prop:window}), which is impossible without inertia (Corollary~\ref{cor:nowindow}). Second, the two directions of deviation are not equally consequential. Helping less can change behavior towards every recipient, whereas helping more can only change behavior towards the fraction $1-\rR$ of recipients that a resident regards as bad. For a fixed finite marginal incentive, the effect of a small increase in generosity is scaled by $1-\rR$ and is therefore small when resident reputation is high.
+
+Supplementary Table~\ref{tab:si-generous} illustrates this for the selected architectures at $\alpha=0.8$, where every O-DISC mutant is excluded and $\mathcal M>1$. Under all four norms the upper threshold $R_{\mathrm U}$ lies below $b/c=5$, so ALLC can invade pure DISC. These edge calculations establish resistance to rare ALLD within the three-strategy model, not resistance to O-DISC invading an ALLC--DISC mixture. To determine the outcome, we followed the population along the ALLC--DISC edge of the simplex, with reputations given by Eq.~\eqref{eq:s-selfconsistency}. In each case the edge has an equilibrium at which ALLC and DISC obtain equal payoffs. This equilibrium is stable along the edge, and rare ALLD has a growth rate between $-3.83c$ and $-1.23c$ there. Under SC, SH and SJ it contains less than 3\% ALLC, and intended cooperation is 0.987--0.990. Under SS, where ALLC already invades at $\alpha=1$, the mixture contains 54\% ALLC, and intended cooperation is 0.993.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Invasion by ALLC at $\alpha=0.8$} ($b/c=5$, $\beta=1$, $e_1=e_2=0.02$). For each selected architecture, the table gives the slope parameter $\mathcal M$ of Eq.~\eqref{eq:s-M}, the upper threshold $R_{\mathrm U}$, the ALLC frequency and the intended cooperation at the stable equilibrium on the ALLC--DISC edge, and the growth rate of rare ALLD at this equilibrium, $(\Pi_{\ALLD}-\bar\Pi)/c$.}
+\label{tab:si-generous}
+\small
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Norm & $(k_1,k_2)$ & $\mathcal M$ & $R_{\mathrm U}$ & ALLC frequency & $\rho_{\mathrm{int}}$ & ALLD growth rate\\
+\midrule
+SC & $(2,0)$ & 1.036 & 4.880 & 0.024 & 0.990 & $-3.53$\\
+SH & $(3,0)$ & 1.034 & 4.889 & 0.022 & 0.987 & $-3.48$\\
+SJ & $(4,3)$ & 1.018 & 4.964 & 0.007 & 0.987 & $-3.83$\\
+SS & $(1,2)$ & 2.557 & 2.211 & 0.543 & 0.993 & $-1.23$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+% ---- SI Note 4 introduction
+, then opportunistic discriminators, who help with a lower probability than residents (Propositions~\ref{prop:family}--\ref{prop:closing}), and finally mutants who help with a higher probability (Proposition~\ref{prop:twosided}).
+
+% ---- SI Note 4 closing paragraph
+In short, nonlinear updating can make a DISC population resistant to both unconditional strategies. Reducing tolerance strength can also deter the entire independent O-DISC family, but may favor mutants that cooperate more. 
+
+% ---- SI 5.1
+the chord condition and the invasion payoffs of opportunistic and generous discriminators all hold
+
+% ---- SI notation table
+$\gamma$, $\Lambda_{\mathrm{gen}}(\gamma)$ & Probability that a generous discriminator helps a recipient it regards as bad, and its normalized advantage.\\
+
+% ---- SI notation table
+$\mathcal M$ & Slope parameter $(b/c)\,\dPhi\,\Rmap'(\uR)$.\\
+
+% ---- SI 7.3 (numerical methods)
+For Supplementary Table~\ref{tab:si-generous}, we locate ALLC--DISC equilibria by finding zeros of $\Pi_{\ALLC}-\Pi_{\DISC}$ along their edge and evaluate the growth rate of rare ALLD at these equilibria.
