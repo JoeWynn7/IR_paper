@@ -252,13 +252,34 @@ def fermi(x):
     return 1.0 / (1.0 + np.exp(-np.clip(x, -700, 700)))
 
 
+def switch_probability(dpi, omega, rule, dpi_max):
+    """Probability that a learner adopts the role model's strategy.
+
+    rule="local": 1/2 + omega*dpi/(2*dpi_max), the local update process
+        (Traulsen, Claussen & Hauert 2005, Phys. Rev. Lett. 95, 238701); its
+        deterministic limit N -> infinity is the replicator equation of the
+        main text, dx_i/dt = x_i (Pi_i - mean Pi), up to a constant time scale.
+        dpi_max = (1-e1)(b+c) bounds |dpi|, so the probability lies in [0, 1]
+        for 0 < omega <= 1.
+    rule="fermi": 1/(1+exp[-omega dpi]); its deterministic limit is
+        dx_i/dt = sum_j x_i x_j tanh(omega (Pi_i - Pi_j)/2), which has the same
+        equilibria as the replicator equation but a different flow unless
+        omega is small.
+    """
+    if rule == "local":
+        return 0.5 + omega * dpi / (2.0 * dpi_max)
+    if rule == "fermi":
+        return fermi(omega * dpi)
+    raise ValueError("rule must be 'local' or 'fermi'")
+
+
 def evolve(model, n0, omega=1.0, max_updates=2_000_000, stop_when_alld_extinct=True,
-           seed=0):
+           seed=0, rule="local"):
     """One trajectory of the pairwise-comparison process (mutation rate 0).
 
     In each update a learner of strategy i (prob. n_i/N) meets a role model of
     strategy j among the other N-1 individuals (prob. n_j/(N-1)) and switches
-    with probability 1/(1+exp[-omega (pi_j - pi_i)]), with the composition
+    with probability switch_probability(pi_j - pi_i), with the composition
     payoffs of `model`. Updates in which nothing changes are skipped with a
     geometric holding time, so `update` counts all elementary updates.
     Stops at fixation, when ALLD goes extinct (optional; afterwards the
@@ -267,6 +288,7 @@ def evolve(model, n0, omega=1.0, max_updates=2_000_000, stop_when_alld_extinct=T
     """
     rng = np.random.default_rng(seed)
     N = model.N
+    dpi_max = (1 - model.e1) * (model.b + model.c)
     n = np.array(n0, dtype=int)
     t = 0
     rows = [(t, *n)]
@@ -286,7 +308,8 @@ def evolve(model, n0, omega=1.0, max_updates=2_000_000, stop_when_alld_extinct=T
                 if i == j:
                     continue
                 moves.append((i, j))
-                rates.append(n[i] / N * n[j] / (N - 1) * fermi(omega * (pi[j] - pi[i])))
+                rates.append(n[i] / N * n[j] / (N - 1)
+                             * switch_probability(pi[j] - pi[i], omega, rule, dpi_max))
         rates = np.array(rates)
         total = rates.sum()
         if total <= 0:
@@ -368,3 +391,47 @@ def meanfield_payoffs(n, model, finite_N=True):
             chi = [1.0, 0.0, fr @ r][I]
         pay[I] = (1 - e1) * (b * recv - c * chi)
     return pay, r
+
+
+# ----------------------------------------------------------------------------
+# Checks
+# ----------------------------------------------------------------------------
+@njit(cache=True)
+def _iid_record(pos, neg, sig, u, steps, seed):
+    """Time-average of sigma(state) for a record fed i.i.d. inputs (P(+) = u)."""
+    np.random.seed(seed)
+    s = 0
+    acc = 0.0
+    for _ in range(steps):
+        s = pos[s] if np.random.random() < u else neg[s]
+        acc += sig[s]
+    return acc / steps
+
+
+def iid_record_average(k1, k2, alpha, beta, u, steps=2_000_000, seed=1):
+    pos, neg, sig = build_record_tables(k1, k2, alpha, beta)
+    return _iid_record(pos, neg, sig, float(u), int(steps), int(seed))
+
+
+class MeanFieldPayoffs:
+    """Mean-field composition payoffs, for the same finite-N strategy chain.
+
+    payoffs(n) returns the infinite-population payoffs of the Methods (Eq. 10)
+    at frequencies n/N, with stationary reputations relaxed from all-good.
+    Running `evolve` with this object and with a ReputationModel of the same
+    parameters separates the effect of simulated reputations from demographic
+    noise in the strategy dynamics.
+    """
+
+    def __init__(self, norm, k1, k2, alpha=1.0, beta=1.0, N=100, b=5.0, c=1.0,
+                 e1=0.02, e2=0.02):
+        self.norm, self.k1, self.k2, self.alpha, self.beta = norm, k1, k2, alpha, beta
+        self.N, self.b, self.c, self.e1, self.e2 = N, b, c, e1, e2
+        self.cache = {}
+
+    def payoffs(self, n):
+        n = tuple(int(x) for x in n)
+        if n not in self.cache:
+            pay, r = meanfield_payoffs(n, self, finite_N=False)
+            self.cache[n] = (pay, r)
+        return self.cache[n][0]

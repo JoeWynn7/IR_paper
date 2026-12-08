@@ -1,0 +1,110 @@
+{
+ "SJ": [
+  {
+   "f_ALLC": 0.15,
+   "f_ALLD": 0.05,
+   "f_DISC": 0.8,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.25,
+   "f_ALLD": 0.05,
+   "f_DISC": 0.7,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.05,
+   "f_ALLD": 0.05,
+   "f_DISC": 0.9,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.2,
+   "f_ALLD": 0.4,
+   "f_DISC": 0.4,
+   "kind": "cooperative only under selected"
+  },
+  {
+   "f_ALLC": 0.5,
+   "f_ALLD": 0.25,
+   "f_DISC": 0.25,
+   "kind": "cooperative only under selected"
+  },
+  {
+   "f_ALLC": 0.05,
+   "f_ALLD": 0.35,
+   "f_DISC": 0.6,
+   "kind": "cooperative only under selected"
+  },
+  {
+   "f_ALLC": 0.2,
+   "f_ALLD": 0.75,
+   "f_DISC": 0.05,
+   "kind": "ALLD under both"
+  },
+  {
+   "f_ALLC": 0.4,
+   "f_ALLD": 0.55,
+   "f_DISC": 0.05,
+   "kind": "ALLD under both"
+  }
+ ],
+ "SC": [
+  {
+   "f_ALLC": 0.3,
+   "f_ALLD": 0.2,
+   "f_DISC": 0.5,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.05,
+   "f_ALLD": 0.05,
+   "f_DISC": 0.9,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.7,
+   "f_ALLD": 0.05,
+   "f_DISC": 0.25,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.1,
+   "f_ALLD": 0.7,
+   "f_DISC": 0.2,
+   "kind": "cooperative only under selected"
+  },
+  {
+   "f_ALLC": 0.05,
+   "f_ALLD": 0.7,
+   "f_DISC": 0.25,
+   "kind": "cooperative only under selected"
+  },
+  {
+   "f_ALLC": 0.15,
+   "f_ALLD": 0.65,
+   "f_DISC": 0.2,
+   "kind": "cooperative only under selected"
+  }
+ ],
+ "SH": [
+  {
+   "f_ALLC": 0.15,
+   "f_ALLD": 0.2,
+   "f_DISC": 0.65,
+   "kind": "cooperative only under selected"
+  },
+  {
+   "f_ALLC": 0.3,
+   "f_ALLD": 0.45,
+   "f_DISC": 0.25,
+   "kind": "cooperative only under selected"
+  },
+  {
+   "f_ALLC": 0.05,
+   "f_ALLD": 0.05,
+   "f_DISC": 0.9,
+   "kind": "cooperative only under selected"
+  }
+ ]
+}

@@ -45,10 +45,20 @@ def case_name(norm, k1, k2, alpha, beta):
     return None
 
 
-def out_dir(norm, k1, k2, alpha, beta, N, omega):
-    d = HERE / "results" / f"{norm}_k1-{k1}_k2-{k2}_a-{alpha:g}_b-{beta:g}_N-{N}_w-{omega:g}"
+def out_dir(norm, k1, k2, alpha, beta, N, omega, rule="local"):
+    d = HERE / "results" / f"{norm}_k1-{k1}_k2-{k2}_a-{alpha:g}_b-{beta:g}_N-{N}_w-{omega:g}_{rule}"
     d.mkdir(parents=True, exist_ok=True)
     return d
+
+
+def counts_from_cdz(f, N):
+    """(ALLC, ALLD, DISC) frequencies -> integer counts summing to N."""
+    n_c, n_d = round(f[0] * N), round(f[1] * N)
+    return (n_c, n_d, N - n_c - n_d)
+
+
+def default_starts():
+    return [(c, d, z) for d, c, z in INIT_POINTS_DCZ]
 
 
 def to_counts(dcz, N):
@@ -59,29 +69,64 @@ def to_counts(dcz, N):
 
 # ----------------------------------------------------------------------------
 def run_trajectories(model, omega, folder, replicates=3, max_updates=2_000_000,
-                     stop_when_alld_extinct=True):
+                     stop_when_alld_extinct=True, rule="local", label="simulated payoffs",
+                     tag="", starts=None):
+    """Trajectories from the 8 initial points; `model` is a ReputationModel
+    (simulated payoffs) or a MeanFieldPayoffs (mean-field payoffs)."""
     rows, summary = [], []
     t0 = time.time()
-    for ip, dcz in enumerate(INIT_POINTS_DCZ, start=1):
-        n0 = to_counts(dcz, model.N)
+    starts = starts or default_starts()
+    for ip, f0 in enumerate(starts, start=1):
+        n0 = counts_from_cdz(f0, model.N)
         for rep in range(replicates):
             traj, reason = E.evolve(model, n0, omega=omega, max_updates=max_updates,
                                     stop_when_alld_extinct=stop_when_alld_extinct,
-                                    seed=1000 * ip + rep)
+                                    seed=1000 * ip + rep, rule=rule)
             df = pd.DataFrame(traj, columns=["update", "n_ALLC", "n_ALLD", "n_DISC"])
-            df["init"], df["replicate"] = ip, rep
+            df["init"], df["replicate"], df["payoffs"] = ip, rep, label
             rows.append(df)
             end = traj[-1, 1:]
             summary.append(dict(init=ip, replicate=rep, start_ALLC=n0[0], start_ALLD=n0[1],
                                 start_DISC=n0[2], end_ALLC=end[0], end_ALLD=end[1],
                                 end_DISC=end[2], updates=int(traj[-1, 0]), stop=reason))
-            print(f"init {ip} rep {rep}: {n0} -> {tuple(int(x) for x in end)} ({reason}, "
+            print(f"[{label}] init {ip} rep {rep}: {n0} -> {tuple(int(x) for x in end)} ({reason}, "
                   f"{int(traj[-1, 0])} updates; {time.time() - t0:.0f} s, "
                   f"{len(model.cache)} compositions)", flush=True)
-    pd.concat(rows, ignore_index=True).to_csv(folder / "trajectories.csv", index=False)
-    pd.DataFrame(summary).to_csv(folder / "trajectory_summary.csv", index=False)
-    save_cache(model, folder)
+    pd.concat(rows, ignore_index=True).to_csv(folder / f"trajectories{tag}.csv", index=False)
+    pd.DataFrame(summary).to_csv(folder / f"trajectory_summary{tag}.csv", index=False)
+    if hasattr(model, "simulate"):          # simulated reputations: keep the payoff table
+        save_cache(model, folder)
     return pd.DataFrame(summary)
+
+
+def outcome(f_allc, f_alld, f_disc):
+    if f_alld > 0.5:
+        return "ALLD"
+    if f_alld < 0.01:
+        return "ALLC-DISC edge"
+    return "other"
+
+
+def compare_outcomes(folder, N, case, starts=None):
+    """Outcome of each trajectory (both payoff types) next to the deterministic one."""
+    starts = [np.array(counts_from_cdz(p, N)) / N for p in (starts or default_starts())]
+    det = meanfield_trajectories(case, starts)
+    rows = []
+    for tag, label in [("_meanfield", "mean-field payoffs"), ("", "simulated payoffs")]:
+        f = folder / f"trajectories{tag}.csv"
+        if not f.exists():
+            continue
+        traj = pd.read_csv(f)
+        for (ip, rep), g in traj.groupby(["init", "replicate"]):
+            last = g.iloc[-1]
+            end = np.array([last["n_ALLC"], last["n_ALLD"], last["n_DISC"]], float) / N
+            rows.append(dict(payoffs=label, init=ip, replicate=rep,
+                             end_f_ALLC=end[0], end_f_ALLD=end[1], end_f_DISC=end[2],
+                             outcome=outcome(*end), deterministic=outcome(*det[ip - 1][-1])))
+    df = pd.DataFrame(rows)
+    df["agree"] = df.outcome == df.deterministic
+    df.to_csv(folder / "outcome_comparison.csv", index=False)
+    return df
 
 
 def save_cache(model, folder):
@@ -171,6 +216,109 @@ def meanfield_trajectories(case, starts, t_max=20000.0):
     return out
 
 
+def _draw_simplex(ax, traj, N, mf, eq, col, legend_label, starts=None):
+    tri = np.array([[0, 0], [1, 0], [0.5, np.sqrt(3) / 2], [0, 0]])
+    ax.plot(tri[:, 0], tri[:, 1], color="0.2", lw=0.8)
+    for (x, y), lab, ha, va in [((0, 0), "ALLD", "right", "top"), ((1, 0), "ALLC", "left", "top"),
+                                ((0.5, np.sqrt(3) / 2), "DISC", "center", "bottom")]:
+        ax.text(x, y + (0.02 if va == "bottom" else -0.02), lab, ha=ha, va=va)
+    mf_col = "0.35"
+    for path in mf:
+        x, y = simplex_xy(path[:, 0], path[:, 1], path[:, 2])
+        ax.plot(x, y, color=mf_col, lw=1.0, ls=(0, (3, 2)), zorder=2)
+    for _, g in traj.groupby(["init", "replicate"]):
+        x, y = simplex_xy(g["n_ALLC"] / N, g["n_ALLD"] / N, g["n_DISC"] / N)
+        ax.plot(x, y, color=col, lw=0.8, alpha=0.55, zorder=3)
+        ax.plot(x[-1], y[-1], "o", ms=2.5, color=col, zorder=4)
+    for p in (starts or default_starts()):
+        x, y = simplex_xy(*(np.array(counts_from_cdz(p, N)) / N))
+        ax.plot(x, y, "x", ms=5, mew=1.2, color="k", zorder=5)
+    for _, r in eq.iterrows():
+        x, y = simplex_xy(r["f_ALLC"], r["f_ALLD"], r["f_DISC"])
+        ax.plot(x, y, "o", ms=6, mew=1.0, mec="k", mfc="k" if bool(r["marker_filled"]) else "white",
+                zorder=6)
+    ax.set_xlim(-0.08, 1.08)
+    ax.set_ylim(-0.08, 0.95)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    ax.plot([], [], color=col, lw=1.2, label=legend_label)
+    ax.plot([], [], color=mf_col, lw=1.0, ls=(0, (3, 2)), label="Replicator dynamics")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=1, handlelength=1.8)
+
+
+def make_comparison_figure(folder, norm, k1, k2, alpha, beta, N, starts=None):
+    """a: finite-N chain with mean-field payoffs; b: with simulated reputations."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    case = case_name(norm, k1, k2, alpha, beta)
+    start_f = [np.array(counts_from_cdz(p, N)) / N for p in (starts or default_starts())]
+    mf = meanfield_trajectories(case, start_f)
+    eq = pd.read_csv(MF_DIR / "equilibria.csv")
+    eq = eq[eq["case"] == case]
+    names = {"SC": "Scoring", "SH": "Shunning", "SJ": "Stern judging", "SS": "Simple standing"}
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.6))
+    for ax, tag, label, col, letter, title in [
+            (axes[0], "_meanfield", f"N = {N}, mean-field payoffs", "#c26a00", "a",
+             "Mean-field payoffs"),
+            (axes[1], "", f"N = {N}, simulated reputations", "#1f5fa8", "b",
+             "Simulated private reputations")]:
+        traj = pd.read_csv(folder / f"trajectories{tag}.csv")
+        _draw_simplex(ax, traj, N, mf, eq, col, label, starts)
+        ax.set_title(title, loc="left")
+        ax.text(-0.04, 1.02, letter, transform=ax.transAxes, fontweight="bold", va="bottom")
+    fig.suptitle(f"{names[norm]}, $(k_1,k_2)=({k1},{k2})$", x=0.02, ha="left")
+    fig.savefig(folder / "figure.pdf", bbox_inches="tight")
+    return fig
+
+
+def choose_initial_points(norm, step=0.05, margin=0.1, n_each=(3, 3, 2)):
+    """Starting points for one norm, chosen from the deterministic basins of Fig. 3b-c.
+
+    Every grid point (frequencies in multiples of `step`, each >= step) is
+    classified by where the replicator trajectory from it ends, under
+    symmetric one-step inertia and under the selected depth pair. A point is
+    kept only if every grid point within `margin` (max-norm in frequencies)
+    has the same outcome in both conditions, so that it lies well inside its
+    basins. Picked, spread out by farthest-point sampling:
+      - cooperative under both depth pairs (n_each[0]),
+      - cooperative only under the selected depth pair (n_each[1]),
+      - ALLD under both (n_each[2]).
+    Returns (list of (ALLC, ALLD, DISC) frequencies, table of all grid points).
+    """
+    m = int(round(1 / step))
+    grid = np.array([(i, j, m - i - j) for i in range(1, m) for j in range(1, m - i)
+                     if m - i - j >= 1], float) / m
+    outcomes = {}
+    for case in (f"one_step_{norm}", f"multi_step_{norm}"):
+        ends = meanfield_trajectories(case, list(grid))
+        outcomes[case] = np.array([outcome(*e[-1]) for e in ends])
+    o1, o2 = outcomes[f"one_step_{norm}"], outcomes[f"multi_step_{norm}"]
+    robust = np.ones(len(grid), bool)
+    for a in range(len(grid)):
+        near = np.max(np.abs(grid - grid[a]), axis=1) <= margin + 1e-9
+        robust[a] = np.all(o1[near] == o1[a]) and np.all(o2[near] == o2[a])
+    coop = "ALLC-DISC edge"
+    groups = [(o1 == coop) & (o2 == coop), (o1 != coop) & (o2 == coop),
+              (o1 == "ALLD") & (o2 == "ALLD")]
+    names = ["cooperative under both", "cooperative only under selected", "ALLD under both"]
+    chosen, kind = [], []
+    for g, k, name in zip(groups, n_each, names):
+        cand = grid[g & robust]
+        picks = []
+        if len(cand):
+            centre = cand.mean(0)
+            picks.append(cand[np.argmin(np.linalg.norm(cand - centre, axis=1))])
+            while len(picks) < min(k, len(cand)):
+                d = np.min([np.linalg.norm(cand - p, axis=1) for p in picks], axis=0)
+                picks.append(cand[np.argmax(d)])
+        chosen += [tuple(np.round(p, 4)) for p in picks]
+        kind += [name] * len(picks)
+    table = pd.DataFrame(grid, columns=["f_ALLC", "f_ALLD", "f_DISC"])
+    table["one_step"], table["selected"], table["robust"] = o1, o2, robust
+    return chosen, kind, table
+
+
 def make_figure(folder, norm, k1, k2, alpha, beta, N, omega, edge=None):
     import glob as _glob, os, pathlib
     import matplotlib
@@ -256,17 +404,33 @@ def main():
     ap.add_argument("--N", type=int, default=100)
     ap.add_argument("--omega", type=float, default=1.0)
     ap.add_argument("--replicates", type=int, default=3)
+    ap.add_argument("--rule", default="local", choices=["local", "fermi"])
+    ap.add_argument("--starts", default=str(HERE / "results" / "validation" / "initial_points.json"),
+                    help="JSON with starting points per norm (from choose_initial_points); "
+                         "falls back to the 8 points of the original notebook")
     ap.add_argument("--edge", action="store_true", help="also run the ALLC-DISC edge test")
     a = ap.parse_args()
     model = E.ReputationModel(a.norm, a.k1, a.k2, a.alpha, a.beta, N=a.N)
-    folder = out_dir(a.norm, a.k1, a.k2, a.alpha, a.beta, a.N, a.omega)
+    folder = out_dir(a.norm, a.k1, a.k2, a.alpha, a.beta, a.N, a.omega, a.rule)
     json.dump(vars(a) | dict(burnin_sweeps=model.burnin_sweeps,
                              sample_sweeps=model.sample_sweeps, e1=model.e1, e2=model.e2,
                              b=model.b, c=model.c, base_seed=model.base_seed),
               open(folder / "config.json", "w"), indent=2)
-    run_trajectories(model, a.omega, folder, replicates=a.replicates)
-    edge = run_edge_test(model, folder) if a.edge else None
-    make_figure(folder, a.norm, a.k1, a.k2, a.alpha, a.beta, a.N, a.omega, edge)
+    starts = None
+    if Path(a.starts).exists():
+        table = json.load(open(a.starts)).get(a.norm)
+        if table:
+            starts = [(s["f_ALLC"], s["f_ALLD"], s["f_DISC"]) for s in table]
+    mfp = E.MeanFieldPayoffs(a.norm, a.k1, a.k2, a.alpha, a.beta, N=a.N)
+    run_trajectories(mfp, a.omega, folder, replicates=a.replicates, rule=a.rule,
+                     label="mean-field payoffs", tag="_meanfield", starts=starts)
+    run_trajectories(model, a.omega, folder, replicates=a.replicates, rule=a.rule, starts=starts)
+    case = case_name(a.norm, a.k1, a.k2, a.alpha, a.beta)
+    if case:
+        print(compare_outcomes(folder, a.N, case, starts).groupby("payoffs")["agree"].agg(["sum", "count"]))
+        make_comparison_figure(folder, a.norm, a.k1, a.k2, a.alpha, a.beta, a.N, starts)
+    if a.edge:
+        run_edge_test(model, folder)
 
 
 if __name__ == "__main__":
