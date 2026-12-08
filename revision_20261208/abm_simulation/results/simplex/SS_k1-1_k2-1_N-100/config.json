@@ -1,0 +1,69 @@
+{
+ "norm": "SS",
+ "k1": 1,
+ "k2": 1,
+ "alpha": 1.0,
+ "beta": 1.0,
+ "N": 100,
+ "e1": 0.02,
+ "e2": 0.02,
+ "b": 5.0,
+ "c": 1.0,
+ "update_rule": "pairwise comparison (Fermi), beta on payoffs accumulated over N-1 partners",
+ "beta_total": 1.0,
+ "replicates": 3,
+ "max_updates": 300000,
+ "burnin_sweeps": 100,
+ "sample_sweeps": 300,
+ "base_seed": 20261208,
+ "starts": [
+  {
+   "f_ALLC": 0.275,
+   "f_ALLD": 0.25,
+   "f_DISC": 0.475,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.825,
+   "f_ALLD": 0.025,
+   "f_DISC": 0.15,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.025,
+   "f_ALLD": 0.025,
+   "f_DISC": 0.95,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.025,
+   "f_ALLD": 0.7,
+   "f_DISC": 0.275,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.55,
+   "f_ALLD": 0.025,
+   "f_DISC": 0.425,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.325,
+   "f_ALLD": 0.625,
+   "f_DISC": 0.05,
+   "kind": "defective under both"
+  },
+  {
+   "f_ALLC": 0.825,
+   "f_ALLD": 0.15,
+   "f_DISC": 0.025,
+   "kind": "defective under both"
+  },
+  {
+   "f_ALLC": 0.025,
+   "f_ALLD": 0.95,
+   "f_DISC": 0.025,
+   "kind": "defective under both"
+  }
+ ]
+}

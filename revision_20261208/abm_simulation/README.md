@@ -4,9 +4,10 @@ Files:
 
 - `abm_engine.py` — the model (numba).
 - `validate_engine.py` — checks of the reputation layer against the mean field (run first).
-- `run_condition.py` — strategy trajectories, outcome comparison and figure for **one** condition at a time; `choose_initial_points` picks the starting points from the Fig. 3 basins.
-- `results/validation/` — output of `validate_engine.py`, the basin grids and the chosen starting points (`initial_points.json`).
-- `results/<condition>/` — output of `run_condition.py`.
+- `run_simplex.py` — **the supplementary simplex figure** (Fig. 3b–c counterparts): one condition per call (`--norm SJ --k1 4 --k2 3`), then `--figure` draws all eight panels into `results/simplex/figure_simplex.pdf`; `run_edge` runs from the ALLC–DISC edge (Simple Standing).
+- `run_condition.py` — the earlier check with the local update process (exact replicator limit, noisy paths); kept for the Stern Judging comparison in `results/SJ_*_local/`.
+- `results/validation/` — output of `validate_engine.py`, basin maps of every verified grid point (`basins_<case>.npz`), starting points (`initial_points_simplex.json`; `initial_points.json` for the local-update runs).
+- `results/simplex/<condition>/` — output of `run_simplex.py` (`trajectories.csv`, `trajectory_summary.csv`, `composition_payoffs.csv`, `config.json`); `results/simplex/edge/` — edge runs.
 
 ## What the simulation is
 
@@ -54,3 +55,13 @@ The three middle starts go to ALLD under (1,1) and to the ALLC–DISC edge under
 - SC: no robust starting point goes to ALLD under both depth pairs (the ALLD basin of SC is small); choose_initial_points returns 6 points.
 - SH: the deterministic trajectories from most grid points under (1,1) do not reach a vertex or the edge before the integrator's stopping criterion (classified "other"); this must be resolved before SH is run.
 - SS: to be redone with this design (the first version, with the Fermi rule and an edge test that ignored the finite-N effects above, was removed).
+
+## Supplementary simplex figure (`run_simplex.py`, `results/simplex/`)
+
+**Update rule.** Pairwise imitation with the Fermi rule, selection strength β = 1 applied to the payoff accumulated over the N − 1 interactions with all other individuals, as in Kawakatsu et al. (PNAS 2024, Methods "Strategy updating"). In terms of the per-interaction payoffs of the Methods this is β = N − 1 = 99: selection is strong, so trajectories follow the direction of the selection gradient with little drift, which makes them smooth. The price is that the deterministic limit of this process, dx_i/dt = x_i Σ_j x_j tanh[β(N−1)(Π_i − Π_j)/2], has the same rest points as the replicator equation but different paths and slightly different basin boundaries. On the verified Fig. 3 grid the two flows give the same outcome (ALLD extinct or not) at 90–92% of the grid points for SC and SH and at 97–99% for SJ and SS (`results/validation/basins_<case>.npz`). Starting points were therefore taken only where both flows, under both depth pairs, agree on the outcome with a margin of 0.05 in frequency (0.03 where no point qualifies at 0.05). Each run goes to fixation; no mutation.
+
+**Agreement with the replicator outcome** (8 starts × 3 runs per condition, N = 100, simulated private reputations): SC (1,1) 24/24, SC (2,0) 24/24, SH (1,1) 23/24, SH (3,0) 24/24, SJ (1,1) 24/24, SJ (4,3) 24/24, SS (1,1) 24/24, SS (1,2) 24/24. The exception: one run of SH (1,1) from (ALLC, ALLD, DISC) = (0.02, 0.15, 0.83), where ALLD (15 individuals) went extinct.
+
+**End points along the ALLC–DISC edge.** Once ALLD is extinct the population moves along the ALLC–DISC edge, where Π_DISC − Π_ALLC is 0.6–3.6 × 10⁻³ under (1,1) and 4 × 10⁻⁷ (SJ (4,3)), 2 × 10⁻⁶ (SH (3,0)) and 6 × 10⁻⁵ (SC (2,0)) under the selected pairs (mean field). Under the selected pairs the edge is practically neutral, so runs that reach it with many ALLC can fix at ALLC (SC (2,0): 2 runs, SH (3,0): 3, SJ (4,3): 4); all of these are cooperative outcomes.
+
+**Simple Standing (1,2).** The replicator dynamics have a stable mixture on the ALLC–DISC edge at f_ALLC ≈ 0.2, but every cooperative run ends at DISC. Two reasons: (i) under strong selection ALLC, which has the lowest payoff while ALLD is present, is eliminated before ALLD, and without mutation it cannot return; (ii) the edge mixture is too weak to hold in a population of 100: runs started on the edge itself, (ALLC, DISC) = (60, 40) and (2, 98), all fixed at DISC under both (1,1) and (1,2) (`results/simplex/edge/`). The payoff difference along the edge is of order 10⁻³, and with 300 sampled sweeps the simulated payoffs carry a noise of similar size (`results/simplex/edge/SS_k1-1_k2-2_N-100/composition_payoffs.csv`). Resolving this mixture needs a larger population and longer sampling (a run at N = 300 with 1,000 sampled sweeps takes about 10 s per composition, roughly an hour per condition; not done).

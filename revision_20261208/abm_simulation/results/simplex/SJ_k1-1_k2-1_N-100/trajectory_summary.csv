@@ -1,0 +1,25 @@
+init,replicate,kind,start_ALLC,start_ALLD,start_DISC,end_ALLC,end_ALLD,end_DISC,updates,stop,replicator,pairwise_flow,simulated,agree
+1,0,cooperative under both,28,8,64,0,0,100,495,fixation,cooperative,cooperative,cooperative,True
+1,1,cooperative under both,28,8,64,0,0,100,2396,fixation,cooperative,cooperative,cooperative,True
+1,2,cooperative under both,28,8,64,0,0,100,384,fixation,cooperative,cooperative,cooperative,True
+2,0,cooperative under both,75,2,23,0,0,100,6338,fixation,cooperative,cooperative,cooperative,True
+2,1,cooperative under both,75,2,23,0,0,100,4010,fixation,cooperative,cooperative,cooperative,True
+2,2,cooperative under both,75,2,23,0,0,100,5331,fixation,cooperative,cooperative,cooperative,True
+3,0,cooperative under both,2,2,96,0,0,100,202,fixation,cooperative,cooperative,cooperative,True
+3,1,cooperative under both,2,2,96,0,0,100,1134,fixation,cooperative,cooperative,cooperative,True
+3,2,cooperative under both,2,2,96,0,0,100,113,fixation,cooperative,cooperative,cooperative,True
+4,0,cooperative only under the selected pair,25,35,40,0,100,0,734,fixation,defective,defective,defective,True
+4,1,cooperative only under the selected pair,25,35,40,0,100,0,737,fixation,defective,defective,defective,True
+4,2,cooperative only under the selected pair,25,35,40,0,100,0,454,fixation,defective,defective,defective,True
+5,0,cooperative only under the selected pair,65,18,17,0,100,0,556,fixation,defective,defective,defective,True
+5,1,cooperative only under the selected pair,65,18,17,0,100,0,651,fixation,defective,defective,defective,True
+5,2,cooperative only under the selected pair,65,18,17,0,100,0,685,fixation,defective,defective,defective,True
+6,0,cooperative only under the selected pair,2,65,33,0,100,0,438,fixation,defective,defective,defective,True
+6,1,cooperative only under the selected pair,2,65,33,0,100,0,466,fixation,defective,defective,defective,True
+6,2,cooperative only under the selected pair,2,65,33,0,100,0,293,fixation,defective,defective,defective,True
+7,0,defective under both,30,62,8,0,100,0,473,fixation,defective,defective,defective,True
+7,1,defective under both,30,62,8,0,100,0,424,fixation,defective,defective,defective,True
+7,2,defective under both,30,62,8,0,100,0,431,fixation,defective,defective,defective,True
+8,0,defective under both,82,15,3,0,100,0,701,fixation,defective,defective,defective,True
+8,1,defective under both,82,15,3,0,100,0,722,fixation,defective,defective,defective,True
+8,2,defective under both,82,15,3,0,100,0,737,fixation,defective,defective,defective,True
