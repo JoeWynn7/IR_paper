@@ -1,0 +1,21 @@
+{
+  "norm": "SS",
+  "k1": 1,
+  "k2": 2,
+  "alpha": 1.0,
+  "beta": 1.0,
+  "N": 100,
+  "omega": 1.0,
+  "replicates": 3,
+  "edge": true,
+  "burnin_sweeps": 100,
+  "sample_sweeps": 300,
+  "e1": 0.02,
+  "e2": 0.02,
+  "b": 5.0,
+  "c": 1.0,
+  "base_seed": 20261208,
+  "edge_replicates": 8,
+  "edge_burnin_sweeps": 200,
+  "edge_sample_sweeps": 2000
+}
