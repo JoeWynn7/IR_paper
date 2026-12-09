@@ -43,8 +43,25 @@ def _first_dir(candidates, required):
 FIG3 = _first_dir([HERE.parent / "figure3", HERE.parent / "Figure3"], "data")
 MF_DIR = _first_dir([HERE.parents[1] / "verified" / "figure3_ed2-ed5_ed9" / "data" / "simplex_dynamics",
                      FIG3 / "data" / "simplex_dynamics"], "equilibria.csv")
-ENGINE = _first_dir([os.environ.get("IRSIM_ENGINE"), HERE.parents[1] / "verified" / "engine",
-                     FIG3, HERE.parent, HERE], "irsim.py")
+
+
+def _engine_dir():
+    """Folder of the verified engine (irsim.py + irsim.c). irsim.py recompiles libirsim.so with `cc` when
+    the library is missing or older than irsim.c, so a folder whose library is already built and up to
+    date is preferred: a copied irsim.c is newer than the library and would trigger a compilation.
+    The environment variable IRSIM_ENGINE overrides the search."""
+    if os.environ.get("IRSIM_ENGINE"):
+        return _first_dir([os.environ["IRSIM_ENGINE"]], "irsim.py")
+    cands = [HERE.parents[1] / "verified" / "engine", FIG3, HERE.parent, HERE]
+    for c in cands:
+        lib, src = c / "libirsim.so", c / "irsim.c"
+        if (c / "irsim.py").is_file() and lib.is_file() and src.is_file() \
+                and lib.stat().st_mtime >= src.stat().st_mtime:
+            return c.resolve()
+    return _first_dir(cands, "irsim.py")
+
+
+ENGINE = _engine_dir()
 
 # initial points of the original notebook, given as (ALLD, ALLC, DISC)
 INIT_POINTS_DCZ = [(0.55, 0.15, 0.30), (0.40, 0.40, 0.20), (0.30, 0.60, 0.10),
