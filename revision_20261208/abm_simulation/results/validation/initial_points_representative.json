@@ -1,0 +1,226 @@
+{
+ "SC": [
+  {
+   "f_ALLC": 0.3167,
+   "f_ALLD": 0.5333,
+   "f_DISC": 0.15,
+   "kind": "cooperative only under the selected pair"
+  },
+  {
+   "f_ALLC": 0.5333,
+   "f_ALLD": 0.35,
+   "f_DISC": 0.1167,
+   "kind": "cooperative only under the selected pair"
+  },
+  {
+   "f_ALLC": 0.1167,
+   "f_ALLD": 0.6833,
+   "f_DISC": 0.2,
+   "kind": "cooperative only under the selected pair"
+  },
+  {
+   "f_ALLC": 0.35,
+   "f_ALLD": 0.1333,
+   "f_DISC": 0.5167,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.5833,
+   "f_ALLD": 0.1333,
+   "f_DISC": 0.2833,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.1333,
+   "f_ALLD": 0.15,
+   "f_DISC": 0.7167,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.3667,
+   "f_ALLD": 0.3,
+   "f_DISC": 0.3333,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.15,
+   "f_ALLD": 0.3833,
+   "f_DISC": 0.4667,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.2167,
+   "f_ALLD": 0.75,
+   "f_DISC": 0.0333,
+   "kind": "defective under both"
+  },
+  {
+   "f_ALLC": 0.1,
+   "f_ALLD": 0.8667,
+   "f_DISC": 0.0333,
+   "kind": "defective under both"
+  }
+ ],
+ "SH": [
+  {
+   "f_ALLC": 0.3667,
+   "f_ALLD": 0.1833,
+   "f_DISC": 0.45,
+   "kind": "cooperative only under the selected pair"
+  },
+  {
+   "f_ALLC": 0.15,
+   "f_ALLD": 0.1667,
+   "f_DISC": 0.6833,
+   "kind": "cooperative only under the selected pair"
+  },
+  {
+   "f_ALLC": 0.55,
+   "f_ALLD": 0.2167,
+   "f_DISC": 0.2333,
+   "kind": "cooperative only under the selected pair"
+  },
+  {
+   "f_ALLC": 0.3,
+   "f_ALLD": 0.4333,
+   "f_DISC": 0.2667,
+   "kind": "cooperative only under the selected pair"
+  },
+  {
+   "f_ALLC": 0.15,
+   "f_ALLD": 0.3667,
+   "f_DISC": 0.4833,
+   "kind": "cooperative only under the selected pair"
+  },
+  {
+   "f_ALLC": 0.7167,
+   "f_ALLD": 0.0333,
+   "f_DISC": 0.25,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.1167,
+   "f_ALLD": 0.7333,
+   "f_DISC": 0.15,
+   "kind": "defective under both"
+  },
+  {
+   "f_ALLC": 0.7333,
+   "f_ALLD": 0.2167,
+   "f_DISC": 0.05,
+   "kind": "defective under both"
+  },
+  {
+   "f_ALLC": 0.3833,
+   "f_ALLD": 0.55,
+   "f_DISC": 0.0667,
+   "kind": "defective under both"
+  }
+ ],
+ "SJ": [
+  {
+   "f_ALLC": 0.3333,
+   "f_ALLD": 0.3167,
+   "f_DISC": 0.35,
+   "kind": "cooperative only under the selected pair"
+  },
+  {
+   "f_ALLC": 0.5333,
+   "f_ALLD": 0.2333,
+   "f_DISC": 0.2333,
+   "kind": "cooperative only under the selected pair"
+  },
+  {
+   "f_ALLC": 0.15,
+   "f_ALLD": 0.5,
+   "f_DISC": 0.35,
+   "kind": "cooperative only under the selected pair"
+  },
+  {
+   "f_ALLC": 0.15,
+   "f_ALLD": 0.3,
+   "f_DISC": 0.55,
+   "kind": "cooperative only under the selected pair"
+  },
+  {
+   "f_ALLC": 0.1833,
+   "f_ALLD": 0.0833,
+   "f_DISC": 0.7333,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.55,
+   "f_ALLD": 0.0667,
+   "f_DISC": 0.3833,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.3833,
+   "f_ALLD": 0.5333,
+   "f_DISC": 0.0833,
+   "kind": "defective under both"
+  },
+  {
+   "f_ALLC": 0.6833,
+   "f_ALLD": 0.2667,
+   "f_DISC": 0.05,
+   "kind": "defective under both"
+  },
+  {
+   "f_ALLC": 0.1333,
+   "f_ALLD": 0.75,
+   "f_DISC": 0.1167,
+   "kind": "defective under both"
+  }
+ ],
+ "SS": [
+  {
+   "f_ALLC": 0.3667,
+   "f_ALLD": 0.15,
+   "f_DISC": 0.4833,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.6,
+   "f_ALLD": 0.1333,
+   "f_DISC": 0.2667,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.15,
+   "f_ALLD": 0.1333,
+   "f_DISC": 0.7167,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.15,
+   "f_ALLD": 0.5167,
+   "f_DISC": 0.3333,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.3667,
+   "f_ALLD": 0.3333,
+   "f_DISC": 0.3,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.15,
+   "f_ALLD": 0.3333,
+   "f_DISC": 0.5167,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.2,
+   "f_ALLD": 0.7167,
+   "f_DISC": 0.0833,
+   "kind": "defective under both"
+  },
+  {
+   "f_ALLC": 0.5833,
+   "f_ALLD": 0.35,
+   "f_DISC": 0.0667,
+   "kind": "defective under both"
+  }
+ ]
+}

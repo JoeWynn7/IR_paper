@@ -1,25 +1,31 @@
-init,replicate,kind,start_ALLC,start_ALLD,start_DISC,end_ALLC,end_ALLD,end_DISC,updates,stop,replicator,pairwise_flow,simulated,agree
-1,0,cooperative under both,35,18,47,0,0,100,3360,fixation,cooperative,cooperative,cooperative,True
-1,1,cooperative under both,35,18,47,0,0,100,3412,fixation,cooperative,cooperative,cooperative,True
-1,2,cooperative under both,35,18,47,0,0,100,1498,fixation,cooperative,cooperative,cooperative,True
-2,0,cooperative under both,2,2,96,0,0,100,2375,fixation,cooperative,cooperative,cooperative,True
-2,1,cooperative under both,2,2,96,0,0,100,1898,fixation,cooperative,cooperative,cooperative,True
-2,2,cooperative under both,2,2,96,0,0,100,1352,fixation,cooperative,cooperative,cooperative,True
-3,0,cooperative under both,80,2,18,0,0,100,7237,fixation,cooperative,cooperative,cooperative,True
-3,1,cooperative under both,80,2,18,0,0,100,5503,fixation,cooperative,cooperative,cooperative,True
-3,2,cooperative under both,80,2,18,0,0,100,1844,fixation,cooperative,cooperative,cooperative,True
-4,0,cooperative only under the selected pair,12,65,23,0,100,0,675,fixation,defective,defective,defective,True
-4,1,cooperative only under the selected pair,12,65,23,0,100,0,2392,fixation,defective,defective,defective,True
-4,2,cooperative only under the selected pair,12,65,23,0,100,0,879,fixation,defective,defective,defective,True
-5,0,cooperative only under the selected pair,35,48,17,0,100,0,1731,fixation,defective,defective,defective,True
-5,1,cooperative only under the selected pair,35,48,17,0,100,0,554,fixation,defective,defective,defective,True
-5,2,cooperative only under the selected pair,35,48,17,0,100,0,13727,fixation,defective,defective,defective,True
-6,0,cooperative only under the selected pair,2,82,16,0,100,0,466,fixation,defective,defective,defective,True
-6,1,cooperative only under the selected pair,2,82,16,0,100,0,2837,fixation,defective,defective,defective,True
-6,2,cooperative only under the selected pair,2,82,16,0,100,0,3939,fixation,defective,defective,defective,True
-7,0,defective under both,12,85,3,0,100,0,318,fixation,defective,defective,defective,True
-7,1,defective under both,12,85,3,0,100,0,376,fixation,defective,defective,defective,True
-7,2,defective under both,12,85,3,0,100,0,369,fixation,defective,defective,defective,True
-8,0,defective under both,25,72,3,0,100,0,370,fixation,defective,defective,defective,True
-8,1,defective under both,25,72,3,0,100,0,450,fixation,defective,defective,defective,True
-8,2,defective under both,25,72,3,0,100,0,297,fixation,defective,defective,defective,True
+init,replicate,kind,start_ALLC,start_ALLD,start_DISC,end_ALLC,end_ALLD,end_DISC,updates,stop,replicator,final_ALLC,final_ALLD,final_DISC,final_intended_cooperation,simulated,agree
+1,0,cooperative only under the selected pair,32,53,15,0,91,9,445,ALLC_extinct,defective,0.0,0.9987919064441548,0.0012080935558452584,9.760302686959093e-07,defective,True
+1,1,cooperative only under the selected pair,32,53,15,0,88,12,437,ALLC_extinct,defective,0.0,0.9987731663961548,0.0012268336038452597,9.911719774880742e-07,defective,True
+1,2,cooperative only under the selected pair,32,53,15,0,97,3,467,ALLC_extinct,defective,0.0,0.9987862339746334,0.0012137660253666112,9.806135437364762e-07,defective,True
+2,0,cooperative only under the selected pair,53,35,12,0,93,7,464,ALLC_extinct,defective,0.0,0.9987469081802514,0.001253091819748612,1.0123883399684164e-06,defective,True
+2,1,cooperative only under the selected pair,53,35,12,0,93,7,629,ALLC_extinct,defective,0.0,0.9987469081802514,0.001253091819748612,1.0123883399684164e-06,defective,True
+2,2,cooperative only under the selected pair,53,35,12,0,98,2,604,ALLC_extinct,defective,0.0,0.9987163648338594,0.0012836351661406381,1.0370671519644537e-06,defective,True
+3,0,cooperative only under the selected pair,12,68,20,0,93,7,268,ALLC_extinct,defective,0.0,0.9987469081802514,0.001253091819748612,1.0123883399684164e-06,defective,True
+3,1,cooperative only under the selected pair,12,68,20,0,87,13,654,ALLC_extinct,defective,0.0,0.9987533561106573,0.0012466438893427361,1.0071784719332954e-06,defective,True
+3,2,cooperative only under the selected pair,12,68,20,0,89,11,443,ALLC_extinct,defective,0.0,0.9988008101643165,0.0011991898356834244,9.688361970608793e-07,defective,True
+4,0,cooperative under both,35,13,52,35,0,65,327,ALLD_extinct,cooperative,0.0002452187094426342,0.0,0.9997547812905574,0.9962801498017335,cooperative,True
+4,1,cooperative under both,35,13,52,35,0,65,317,ALLD_extinct,cooperative,0.0002452187094426342,0.0,0.9997547812905574,0.9962801498017335,cooperative,True
+4,2,cooperative under both,35,13,52,36,0,64,422,ALLD_extinct,cooperative,0.00023188896913404848,0.0,0.9997681110308659,0.996280090786646,cooperative,True
+5,0,cooperative under both,58,13,29,64,0,36,204,ALLD_extinct,cooperative,0.00024572621496370893,0.0,0.9997542737850363,0.9962801520486195,cooperative,True
+5,1,cooperative under both,58,13,29,44,0,56,558,ALLD_extinct,cooperative,0.00022976259096666986,0.0,0.9997702374090334,0.9962800813724525,cooperative,True
+5,2,cooperative under both,58,13,29,54,0,46,492,ALLD_extinct,cooperative,0.00023006484842041306,0.0,0.9997699351515796,0.9962800827106488,cooperative,True
+6,0,cooperative under both,13,15,72,16,0,84,531,ALLD_extinct,cooperative,0.00023678385192106097,0.0,0.999763216148079,0.9962801124579149,cooperative,True
+6,1,cooperative under both,13,15,72,16,0,84,379,ALLD_extinct,cooperative,0.00023678385192106097,0.0,0.999763216148079,0.9962801124579149,cooperative,True
+6,2,cooperative under both,13,15,72,17,0,83,221,ALLD_extinct,cooperative,0.00022983216891439906,0.0,0.9997701678310856,0.9962800816804976,cooperative,True
+7,0,cooperative under both,37,30,33,44,0,56,315,ALLD_extinct,cooperative,0.00022976259096666986,0.0,0.9997702374090334,0.9962800813724525,cooperative,True
+7,1,cooperative under both,37,30,33,60,0,40,644,ALLD_extinct,cooperative,0.00023229359630726787,0.0,0.9997677064036928,0.9962800925780664,cooperative,True
+7,2,cooperative under both,37,30,33,41,0,59,809,ALLD_extinct,cooperative,0.00023562182607311726,0.0,0.9997643781739269,0.9962801073132451,cooperative,True
+8,0,cooperative under both,15,38,47,48,0,52,689,ALLD_extinct,cooperative,0.0002447899749877615,0.0,0.9997552100250123,0.9962801479035915,cooperative,True
+8,1,cooperative under both,15,38,47,49,0,51,501,ALLD_extinct,cooperative,0.00023045720848388748,0.0,0.9997695427915161,0.9962800844477594,cooperative,True
+8,2,cooperative under both,15,38,47,50,0,50,447,ALLD_extinct,cooperative,0.0002339614983169646,0.0,0.999766038501683,0.9962800999624246,cooperative,True
+9,0,defective under both,22,75,3,0,99,1,603,ALLC_extinct,defective,0.0,0.9988067540805545,0.0011932459194454854,9.640336079172175e-07,defective,True
+9,1,defective under both,22,75,3,14,86,0,97,DISC_extinct,defective,1.6928916559101778e-170,1.0,0.0,1.6928916559101778e-170,defective,True
+9,2,defective under both,22,75,3,0,99,1,455,ALLC_extinct,defective,0.0,0.9988067540805545,0.0011932459194454854,9.640336079172175e-07,defective,True
+10,0,defective under both,10,87,3,1,99,0,435,DISC_extinct,defective,1.055290619009029e-171,1.0,0.0,1.055290619009029e-171,defective,True
+10,1,defective under both,10,87,3,0,99,1,438,ALLC_extinct,defective,0.0,0.9988067540805545,0.0011932459194454854,9.640336079172175e-07,defective,True
+10,2,defective under both,10,87,3,0,99,1,146,ALLC_extinct,defective,0.0,0.9988067540805545,0.0011932459194454854,9.640336079172175e-07,defective,True

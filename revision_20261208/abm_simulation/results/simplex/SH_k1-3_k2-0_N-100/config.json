@@ -3,66 +3,73 @@
  "k1": 3,
  "k2": 0,
  "alpha": 1.0,
- "beta": 1.0,
+ "beta_readout": 1.0,
  "N": 100,
  "e1": 0.02,
  "e2": 0.02,
  "b": 5.0,
  "c": 1.0,
- "update_rule": "pairwise comparison (Fermi), beta on payoffs accumulated over N-1 partners",
- "beta_total": 1.0,
+ "update_rule": "pairwise imitation, Fermi rule on per-interaction payoffs",
+ "selection_strength": 10.0,
+ "stop": "first extinction (edge reached) or fixation; edge continued by the deterministic replicator flow",
  "replicates": 3,
- "max_updates": 300000,
+ "max_updates": 2000000,
  "burnin_sweeps": 100,
  "sample_sweeps": 300,
- "base_seed": 20261208,
+ "base_seed": 20261209,
  "starts": [
   {
-   "f_ALLC": 0.5,
-   "f_ALLD": 0.025,
-   "f_DISC": 0.475,
-   "kind": "cooperative under both"
-  },
-  {
-   "f_ALLC": 0.025,
-   "f_ALLD": 0.025,
-   "f_DISC": 0.95,
-   "kind": "cooperative under both"
-  },
-  {
-   "f_ALLC": 0.775,
-   "f_ALLD": 0.025,
-   "f_DISC": 0.2,
-   "kind": "cooperative under both"
-  },
-  {
-   "f_ALLC": 0.3,
-   "f_ALLD": 0.3,
-   "f_DISC": 0.4,
+   "f_ALLC": 0.3667,
+   "f_ALLD": 0.1833,
+   "f_DISC": 0.45,
    "kind": "cooperative only under the selected pair"
   },
   {
-   "f_ALLC": 0.75,
-   "f_ALLD": 0.125,
-   "f_DISC": 0.125,
+   "f_ALLC": 0.15,
+   "f_ALLD": 0.1667,
+   "f_DISC": 0.6833,
    "kind": "cooperative only under the selected pair"
   },
   {
-   "f_ALLC": 0.025,
-   "f_ALLD": 0.15,
-   "f_DISC": 0.825,
+   "f_ALLC": 0.55,
+   "f_ALLD": 0.2167,
+   "f_DISC": 0.2333,
    "kind": "cooperative only under the selected pair"
   },
   {
    "f_ALLC": 0.3,
-   "f_ALLD": 0.65,
+   "f_ALLD": 0.4333,
+   "f_DISC": 0.2667,
+   "kind": "cooperative only under the selected pair"
+  },
+  {
+   "f_ALLC": 0.15,
+   "f_ALLD": 0.3667,
+   "f_DISC": 0.4833,
+   "kind": "cooperative only under the selected pair"
+  },
+  {
+   "f_ALLC": 0.7167,
+   "f_ALLD": 0.0333,
+   "f_DISC": 0.25,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.1167,
+   "f_ALLD": 0.7333,
+   "f_DISC": 0.15,
+   "kind": "defective under both"
+  },
+  {
+   "f_ALLC": 0.7333,
+   "f_ALLD": 0.2167,
    "f_DISC": 0.05,
    "kind": "defective under both"
   },
   {
-   "f_ALLC": 0.775,
-   "f_ALLD": 0.2,
-   "f_DISC": 0.025,
+   "f_ALLC": 0.3833,
+   "f_ALLD": 0.55,
+   "f_DISC": 0.0667,
    "kind": "defective under both"
   }
  ]

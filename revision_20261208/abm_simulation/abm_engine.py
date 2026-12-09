@@ -274,7 +274,7 @@ def switch_probability(dpi, omega, rule, dpi_max):
 
 
 def evolve(model, n0, omega=1.0, max_updates=2_000_000, stop_when_alld_extinct=True,
-           seed=0, rule="local"):
+           seed=0, rule="local", stop_at_edge=False):
     """One trajectory of the pairwise-comparison process (mutation rate 0).
 
     In each update a learner of strategy i (prob. n_i/N) meets a role model of
@@ -284,7 +284,8 @@ def evolve(model, n0, omega=1.0, max_updates=2_000_000, stop_when_alld_extinct=T
     geometric holding time, so `update` counts all elementary updates.
     Stops at fixation, when ALLD goes extinct (optional; afterwards the
     population moves only along the nearly neutral ALLC-DISC edge), or after
-    `max_updates` updates.
+    `max_updates` updates. With stop_at_edge=True it stops as soon as any
+    strategy is extinct (the population is then confined to an edge).
     """
     rng = np.random.default_rng(seed)
     N = model.N
@@ -300,6 +301,9 @@ def evolve(model, n0, omega=1.0, max_updates=2_000_000, stop_when_alld_extinct=T
             break
         if stop_when_alld_extinct and n[ALLD] == 0:
             reason = "ALLD_extinct"
+            break
+        if stop_at_edge and len(present) == 2:
+            reason = ["ALLC", "ALLD", "DISC"][int(np.flatnonzero(n == 0)[0])] + "_extinct"
             break
         pi = model.payoffs(n)
         moves, rates = [], []

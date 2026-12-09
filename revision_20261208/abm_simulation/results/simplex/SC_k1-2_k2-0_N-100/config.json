@@ -3,66 +3,79 @@
  "k1": 2,
  "k2": 0,
  "alpha": 1.0,
- "beta": 1.0,
+ "beta_readout": 1.0,
  "N": 100,
  "e1": 0.02,
  "e2": 0.02,
  "b": 5.0,
  "c": 1.0,
- "update_rule": "pairwise comparison (Fermi), beta on payoffs accumulated over N-1 partners",
- "beta_total": 1.0,
+ "update_rule": "pairwise imitation, Fermi rule on per-interaction payoffs",
+ "selection_strength": 10.0,
+ "stop": "first extinction (edge reached) or fixation; edge continued by the deterministic replicator flow",
  "replicates": 3,
- "max_updates": 300000,
+ "max_updates": 2000000,
  "burnin_sweeps": 100,
  "sample_sweeps": 300,
- "base_seed": 20261208,
+ "base_seed": 20261209,
  "starts": [
   {
-   "f_ALLC": 0.35,
-   "f_ALLD": 0.175,
-   "f_DISC": 0.475,
-   "kind": "cooperative under both"
-  },
-  {
-   "f_ALLC": 0.025,
-   "f_ALLD": 0.025,
-   "f_DISC": 0.95,
-   "kind": "cooperative under both"
-  },
-  {
-   "f_ALLC": 0.8,
-   "f_ALLD": 0.025,
-   "f_DISC": 0.175,
-   "kind": "cooperative under both"
-  },
-  {
-   "f_ALLC": 0.125,
-   "f_ALLD": 0.65,
-   "f_DISC": 0.225,
-   "kind": "cooperative only under the selected pair"
-  },
-  {
-   "f_ALLC": 0.35,
-   "f_ALLD": 0.475,
-   "f_DISC": 0.175,
-   "kind": "cooperative only under the selected pair"
-  },
-  {
-   "f_ALLC": 0.025,
-   "f_ALLD": 0.825,
+   "f_ALLC": 0.3167,
+   "f_ALLD": 0.5333,
    "f_DISC": 0.15,
    "kind": "cooperative only under the selected pair"
   },
   {
-   "f_ALLC": 0.125,
-   "f_ALLD": 0.85,
-   "f_DISC": 0.025,
+   "f_ALLC": 0.5333,
+   "f_ALLD": 0.35,
+   "f_DISC": 0.1167,
+   "kind": "cooperative only under the selected pair"
+  },
+  {
+   "f_ALLC": 0.1167,
+   "f_ALLD": 0.6833,
+   "f_DISC": 0.2,
+   "kind": "cooperative only under the selected pair"
+  },
+  {
+   "f_ALLC": 0.35,
+   "f_ALLD": 0.1333,
+   "f_DISC": 0.5167,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.5833,
+   "f_ALLD": 0.1333,
+   "f_DISC": 0.2833,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.1333,
+   "f_ALLD": 0.15,
+   "f_DISC": 0.7167,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.3667,
+   "f_ALLD": 0.3,
+   "f_DISC": 0.3333,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.15,
+   "f_ALLD": 0.3833,
+   "f_DISC": 0.4667,
+   "kind": "cooperative under both"
+  },
+  {
+   "f_ALLC": 0.2167,
+   "f_ALLD": 0.75,
+   "f_DISC": 0.0333,
    "kind": "defective under both"
   },
   {
-   "f_ALLC": 0.25,
-   "f_ALLD": 0.725,
-   "f_DISC": 0.025,
+   "f_ALLC": 0.1,
+   "f_ALLD": 0.8667,
+   "f_DISC": 0.0333,
    "kind": "defective under both"
   }
  ]
