@@ -1,0 +1,11 @@
+# Figure 3 and ED Fig. 3 with cooperative basins
+
+`Figure3_Simplex_Dynamics_shaded.ipynb` is a copy of `verified/figure3_ed2-ed5_ed9/Figure3_Simplex_Dynamics.ipynb` (corrected reputation solver; fields, equilibria and checks unchanged) with three additions:
+
+1. **Cooperative basins (shading).** For every point of a triangular lattice of spacing 1/60, the replicator trajectory is integrated with the verified engine (`verified/engine/irsim.run`; reputations relaxed from all-good at each composition, exact evaluation near reputation folds). A point is in the cooperative basin if the final realized cooperation is ≥ 0.01, the attractor-based definition of VERIFICATION_REPORT §4. Results cached in `data/basins/<case>.npz`. Lattice fractions in the cooperative basin agree with the reported ω_C (e.g. one-step / selected: SC 0.585 / 0.867, SH 0.094 / 0.691, SJ 0.241 / 0.704, SS 0.701 / 0.752).
+2. **Edge flow reversals.** Open circles where the flow on an edge changes direction at a jump of the all-good reputation branch (`data/edge_reversals.csv`: one-step SC, SH, SJ and SH (3,0) on the ALLD–DISC edge at f_DISC = 0.895, 0.971, 0.775, 0.510; tolerance-only SH at 0.910). They are not roots of the payoff difference, so `equilibria.csv` omits them, but they bound the cooperative basin; the earlier figure showed them.
+3. **Labels.** Intended cooperation (`intended_cooperation` in `equilibria.csv`, Eq. S-cooperation) at the stable cooperative equilibria, as in the manuscript figure.
+
+`data/simplex_dynamics/` is a copy of the verified data; the notebook reads it and writes only into this folder (`RECOMPUTE` must stay False: recompute fields in `verified/`). Run the code cells in order from this folder; outputs go to `figures/figure3/` (12 panels + `Figure3_combined`) and `figures/ed3_simplex/` (8 panels + `ED3_simplex_combined`), PDF and SVG.
+
+Differences from the manuscript Fig. 3 (drawn with the earlier, non-converging solver and hand-drawn shading): ALLD–DISC edge points of SS (1,1), SJ (4,3), SS (1,2) at f_DISC = 0.239, 0.282, 0.206 instead of 0.365, 0.501, 0.362; corrected streamlines in the SJ and SS panels; the SC instantaneous equilibrium set drawn as a dashed segment instead of separate points; computed rather than hand-drawn shading. See `../abm_simulation/README.md` for the independent agent-based check of these thresholds.

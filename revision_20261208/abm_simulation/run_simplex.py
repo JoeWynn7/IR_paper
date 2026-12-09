@@ -268,10 +268,14 @@ def draw_panel(ax, norm, k1, k2, N=N_POP):
         ax.add_patch(Circle((p0[0][0], p0[1][0]), radius=.022, facecolor="white", edgecolor=col, lw=.9,
                             zorder=8, clip_on=False))
     # cooperative stable equilibrium: label its intended cooperation (as in Fig. 3)
+    # label: intended cooperation simulated with private reputations at that state (N = 100;
+    # results/validation/simulated_intended_cooperation.csv), not the mean-field value
+    sim = pd.read_csv(VAL / "simulated_intended_cooperation.csv")
     st = eq[(eq["marker_filled"]) & (eq["intended_cooperation"] > 0.5)]
     for _, e in st.iterrows():
         p0 = np.array([v[0] for v in xy([e["f_ALLC"], e["f_ALLD"], e["f_DISC"]])])
-        ax.annotate(pct(e["intended_cooperation"]), xy=p0 + np.array([.03, .0]), xytext=p0 + np.array([.2, -.06]),
+        row = sim[(sim["case"] == f"{reg}_{norm}") & (sim["n_ALLC"] == round(e["f_ALLC"] * N))]
+        ax.annotate(pct(float(row["simulated_intended_mean"].iloc[0])), xy=p0 + np.array([.03, .0]), xytext=p0 + np.array([.2, -.06]),
                     color=col, fontsize=7, ha="left", va="center", zorder=9,
                     arrowprops=dict(arrowstyle="->", color=col, lw=.8, shrinkA=0, shrinkB=1))
     ax.set_xlim(-.14, 1.14)
