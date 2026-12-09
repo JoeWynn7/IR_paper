@@ -93,7 +93,7 @@ def compute_basins(M=60):
 def replicator_outcome(norm, k1, k2, f0):
     """Outcome of the replicator trajectory from f0 (verified engine)."""
     irsim = _irsim()
-    res, _ = irsim.run(irsim.params(norm, k1, k2, 1.0, 1.0), np.atleast_2d(f0))
+    res, _ = irsim.run(irsim.params(norm, k1, k2, 1.0, 1.0), np.atleast_2d(f0), dt=0.05)
     return np.where(res[0][:, 6] >= COOP_CUT, "cooperative", "defective"), res[0]
 
 
@@ -212,9 +212,17 @@ def run(norm, k1, k2, starts, replicates=3, N=N_POP, beta=BETA, max_updates=2_00
 # ----------------------------------------------------------------------------
 # Figure
 # ----------------------------------------------------------------------------
-ROW = {"one_step": dict(col="#0077BB", shade="#d6e6f2"), "multi_step": dict(col="#D55E00", shade="#f8dfcf")}
+ROW = {"one_step": dict(col="#0077BB", shade="#D6E6F2"), "multi_step": dict(col="#D55E00", shade="#F8DFCF")}
 GREY = "#7a7a7a"
 H = np.sqrt(3) / 2
+FIG3 = HERE.parent / "figure3"                      # basins and edge reversals of the Fig. 3 notebook
+MM = 1 / 25.4
+PANEL = (68 * MM, 64 * MM)                          # panel size of Fig. 3
+STYLE = {'font.family': 'sans-serif', 'font.sans-serif': ['Arial', 'Helvetica', 'DejaVu Sans'],
+         'mathtext.fontset': 'custom', 'mathtext.rm': 'Arial', 'mathtext.it': 'Arial:italic',
+         'mathtext.bf': 'Arial:bold', 'font.size': 7.5, 'axes.titlesize': 8.0, 'legend.fontsize': 7.0,
+         'lines.linewidth': 0.6, 'axes.linewidth': 0.6, 'savefig.dpi': 600,
+         'pdf.fonttype': 42, 'ps.fonttype': 42, 'svg.fonttype': 'none'}
 
 
 def xy(f):
@@ -226,19 +234,63 @@ def pct(v):
     return ">99.99%" if v > 0.9999 else f"{100 * v:.2f}%"
 
 
-def draw_panel(ax, norm, k1, k2, N=N_POP):
-    import matplotlib.tri as mtri
+def simulate_intended(norm, k1, k2, f_allc=0.0, N=N_POP, replicates=10, burnin_sweeps=300, sample_sweeps=1000,
+                      base_seed=20261208):
+    """Intended cooperation at an ALLC-DISC composition, from the agent-based reputation layer.
+
+    Each replicate simulates the private records of N individuals from all-good (Supplementary Note 6
+    events), discards burnin_sweeps and averages over sample_sweeps. Two read-outs per sweep:
+      from payoffs: the population mean payoff is (b - c) times the mean help rate, and the help rate is
+                    (1 - e1) times intended cooperation, so I = mean payoff / ((b - c)(1 - e1));
+      from images:  I = x_ALLC + x_DISC * (mean over DISC observers o and targets j of the image of j
+                    held by o), with o = j included (Supplementary Note 6.2).
+    Returns a DataFrame with one row per replicate.
+    """
+    n = np.array([round(f_allc * N), 0, 0]); n[2] = N - n[0]
+    m = E.ReputationModel(norm, k1, k2, 1.0, 1.0, N=N, burnin_sweeps=burnin_sweeps, sample_sweeps=sample_sweeps,
+                          base_seed=base_seed)
+    x = n / N
+    rows = []
+    for r in range(replicates):
+        pay, rep = m.simulate(tuple(n), replicate=r)
+        pbar = np.nansum(np.where(x > 0, x * pay, 0.0), axis=1)
+        img = np.nansum(np.where(x > 0, x * rep, 0.0), axis=1)            # mean image over targets
+        rows.append(dict(replicate=r, n_ALLC=int(n[0]), n_DISC=int(n[2]),
+                         intended_from_payoffs=float(np.mean(pbar) / ((m.b - m.c) * (1 - m.e1))),
+                         intended_from_images=float(x[0] + x[2] * np.mean(img))))
+    return pd.DataFrame(rows)
+
+
+def _basin_layer(ax, case, color):
+    """Cooperative basin as in Fig. 3 (lattice classes refined at the boundary; figure3/basin_shading.py)."""
+    import sys
+    sys.path.insert(0, str(FIG3))
+    import basin_shading as BS
+    with np.load(FIG3 / "data" / "basins" / f"{case}.npz") as s:
+        lat, fin = s["lattice"], s["final"]
+    M = int(round(1 / np.diff(np.unique(lat[:, 0]))[0]))
+    c = fin[:, 6] * (1 - E1) >= 0.01
+    edge = lat.min(1) < 1e-12
+    c[edge] = c[~edge][np.argmin(((lat[edge][:, None, :] - lat[~edge][None]) ** 2).sum(-1), axis=1)]
+    ref = FIG3 / "data" / "basins_refined" / f"{case}.npz"
+    if ref.is_file():
+        with np.load(ref) as r:
+            BS.draw_basin(ax, lat, c, M, r["edges"], r["points"], color, zorder=0)
+    else:                                            # Fig. 3 notebook not run with refinement yet
+        import matplotlib.tri as mtri
+        X, Y = xy(lat)
+        ax.tricontourf(mtri.Triangulation(X, Y), c.astype(float), levels=[.5, 1.5], colors=[color], zorder=0)
+
+
+def draw_panel(ax, norm, k1, k2, N=N_POP, labels=None):
+    """One simplex: Fig. 3 basin, simulated runs (stopped when the first strategy goes extinct; coloured by
+    the outcome after the deterministic edge dynamics), starts, equilibria. labels: optional dict
+    {f_ALLC of the stable cooperative state: intended cooperation} printed at that state."""
     from matplotlib.patches import Circle
     reg = regime(k1, k2, norm)
+    case = f"{reg}_{norm}"
     col = ROW[reg]["col"]
-    d = np.load(BASINS)
-    X, Y = xy(d["lattice"])
-    coop = (d[f"{reg}_{norm}"][:, 6] >= COOP_CUT).astype(float)
-    ax.tricontourf(mtri.Triangulation(X, Y), coop, levels=[0.5, 1.5], colors=[ROW[reg]["shade"]], zorder=0)
-    ax.plot([0, 1, .5, 0], [0, 0, H, 0], color="#2F2F2F", lw=.75, zorder=6)
-    ax.text(0, -.05, "ALLD", ha="center", va="top")
-    ax.text(1, -.05, "ALLC", ha="center", va="top")
-    ax.text(.5, H + .04, "DISC", ha="center", va="bottom")
+    _basin_layer(ax, case, ROW[reg]["shade"])
     fd = folder(norm, k1, k2, N)
     traj = pd.read_csv(fd / "trajectories.csv")
     summ = pd.read_csv(fd / "trajectory_summary.csv").set_index(["init", "replicate"])
@@ -246,77 +298,68 @@ def draw_panel(ax, norm, k1, k2, N=N_POP):
         coop_run = summ.loc[(a, r), "simulated"] == "cooperative"
         x, y = xy(g[["n_ALLC", "n_ALLD", "n_DISC"]].to_numpy() / N)
         ax.plot(x, y, color=col if coop_run else GREY, lw=.8, alpha=.85, zorder=3, solid_joinstyle="round")
-        e0 = g[["n_ALLC", "n_ALLD", "n_DISC"]].to_numpy()[-1] / N
-        e1_ = summ.loc[(a, r), ["final_ALLC", "final_ALLD", "final_DISC"]].to_numpy(float)
-        if np.abs(e1_ - e0).max() > 1e-3:
-            xe, ye = xy(np.array([e0, e1_]))
-            ax.plot(xe, ye, color=col if coop_run else GREY, lw=1.1, ls=(0, (2, 1.5)), zorder=6.5)
     for _, s in summ.reset_index().drop_duplicates("init").iterrows():
         x, y = xy(np.array([s["start_ALLC"], s["start_ALLD"], s["start_DISC"]]) / N)
-        ax.plot(x, y, marker="x", ms=4.5, mew=1.1, color="k", zorder=7, ls="")
+        ax.plot(x, y, marker="x", ms=4.0, mew=1.0, color="k", zorder=7, ls="")
+    # frame above every run, so runs that end on an edge all end under the black line
+    ax.plot([0, 1, .5, 0], [0, 0, H, 0], color="#2F2F2F", lw=.75, zorder=6, solid_capstyle="round")
+    ax.text(.08, -.08, "ALLD", ha="right", va="top", fontsize=7.5, color="#111111")
+    ax.text(.92, -.08, "ALLC", ha="left", va="top", fontsize=7.5, color="#111111")
+    ax.text(.5, H + .045, "DISC", ha="center", va="bottom", fontsize=7.5, color="#111111")
     eq = pd.read_csv(RC.MF_DIR / "equilibria.csv")
-    eq = eq[eq["case"] == f"{reg}_{norm}"]
-    for _, e in eq.iterrows():
+    eq = eq[eq["case"] == case]
+    rv = pd.read_csv(FIG3 / "data" / "edge_reversals.csv")
+    rv = rv[rv["case"] == case].assign(marker_filled=lambda d: ~d["repelling"])
+    for _, e in pd.concat([eq[["f_ALLC", "f_ALLD", "f_DISC", "marker_filled"]],
+                           rv[["f_ALLC", "f_ALLD", "f_DISC", "marker_filled"]]]).iterrows():
         p0 = xy([e["f_ALLC"], e["f_ALLD"], e["f_DISC"]])
-        ax.add_patch(Circle((p0[0][0], p0[1][0]), radius=.022, facecolor=col if e["marker_filled"] else "white",
+        ax.add_patch(Circle((p0[0][0], p0[1][0]), radius=.019, facecolor=col if e["marker_filled"] else "white",
                             edgecolor=col, lw=.9, zorder=8, clip_on=False))
-    # flow reversals at a jump of the all-good reputation branch on the ALLD-DISC edge (not roots, so
-    # absent from equilibria.csv; they bound the cooperative basin and act as unstable points of the edge flow)
-    rv = pd.read_csv(VAL / "alld_disc_edge_reversals.csv")
-    for _, e in rv[(rv["case"] == f"{reg}_{norm}") & (rv["type"] == "jump")].iterrows():
-        p0 = xy([e["f_ALLC"], e["f_ALLD"], e["f_DISC"]])
-        ax.add_patch(Circle((p0[0][0], p0[1][0]), radius=.022, facecolor="white", edgecolor=col, lw=.9,
-                            zorder=8, clip_on=False))
-    # cooperative stable equilibrium: label its intended cooperation (as in Fig. 3)
-    # label: intended cooperation simulated with private reputations at that state (N = 100;
-    # results/validation/simulated_intended_cooperation.csv), not the mean-field value
-    sim = pd.read_csv(VAL / "simulated_intended_cooperation.csv")
-    st = eq[(eq["marker_filled"]) & (eq["intended_cooperation"] > 0.5)]
-    for _, e in st.iterrows():
-        p0 = np.array([v[0] for v in xy([e["f_ALLC"], e["f_ALLD"], e["f_DISC"]])])
-        row = sim[(sim["case"] == f"{reg}_{norm}") & (sim["n_ALLC"] == round(e["f_ALLC"] * N))]
-        ax.annotate(pct(float(row["simulated_intended_mean"].iloc[0])), xy=p0 + np.array([.03, .0]), xytext=p0 + np.array([.2, -.06]),
-                    color=col, fontsize=7, ha="left", va="center", zorder=9,
-                    arrowprops=dict(arrowstyle="->", color=col, lw=.8, shrinkA=0, shrinkB=1))
-    ax.set_xlim(-.14, 1.14)
-    ax.set_ylim(-.12, H + .12)
-    ax.set_aspect("equal")
+    if labels:
+        for f_allc, value in labels.items():
+            e = eq[(eq["marker_filled"]) & (np.abs(eq["f_ALLC"] - f_allc) < 0.02) & (eq["f_ALLD"] < 1e-9)].iloc[0]
+            p0 = np.array([v[0] for v in xy([e["f_ALLC"], e["f_ALLD"], e["f_DISC"]])])
+            ax.annotate(pct(value), xy=p0 + np.array([.03, 0.]), xytext=p0 + np.array([.2, -.06]), color=col,
+                        fontsize=7, ha="left", va="center", zorder=9,
+                        arrowprops=dict(arrowstyle="->", color=col, lw=.8, shrinkA=0, shrinkB=1))
+    ax.set(xlim=(-.18, 1.18), ylim=(-.12, H + .14), aspect="equal")
     ax.axis("off")
 
 
-def figure_all(path=None):
-    import matplotlib
+def figure_all(path=None, labels=None):
+    """2 x 4 figure (rows: (1,1), selected depths; columns SC, SH, SJ, SS) with Fig. 3 panel size and fonts.
+    labels: optional {case: {f_ALLC: intended cooperation}}."""
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
     from matplotlib.patches import Patch
-    fig, axes = plt.subplots(2, 4, figsize=(7.2, 4.3))
+    plt.rcParams.update(STYLE)
+    fig, axes = plt.subplots(2, 4, figsize=(4 * PANEL[0], 2 * PANEL[1] + 12 * MM))
     for c, norm in enumerate(NORMS):
         for r, (k1, k2) in enumerate([(1, 1), RC.SELECTED[norm]]):
             ax = axes[r, c]
             if (folder(norm, k1, k2) / "trajectory_summary.csv").exists():
-                draw_panel(ax, norm, k1, k2)
+                draw_panel(ax, norm, k1, k2, labels=(labels or {}).get(f"{regime(k1, k2, norm)}_{norm}"))
             else:
                 ax.axis("off")
             if r == 0:
-                ax.set_title(NAMES[norm], fontsize=8, pad=10, loc="center")
+                ax.set_title(NAMES[norm].replace("judging", "Judging").replace("standing", "Standing"),
+                             fontsize=8, pad=6)
             else:
-                ax.text(.5, -.2, f"$(k_1,k_2)=({k1},{k2})$", transform=ax.transAxes, ha="center", fontsize=7)
-    for r, (lab, reg) in enumerate([("Symmetric inertia", "one_step"), ("Asymmetric inertia", "multi_step")]):
-        axes[r, 0].text(-.12, .5, lab, rotation=90, transform=axes[r, 0].transAxes, ha="center", va="center",
-                        fontsize=8, color=ROW[reg]["col"])
-        axes[r, 0].text(-.2, 1.05, "ab"[r], transform=axes[r, 0].transAxes, fontweight="bold", fontsize=10)
+                ax.text(.5, -.04, f"$(k_1,k_2)=({k1},{k2})$", transform=ax.transAxes, ha="center", va="top",
+                        fontsize=7.5)
+    for r, lab in enumerate(["Full one-step inertia", "Selected multi-step inertia"]):
+        axes[r, 0].text(-.08, .5, lab, rotation=90, transform=axes[r, 0].transAxes, ha="center", va="center",
+                        fontsize=8)
     handles = [Patch(facecolor=ROW["one_step"]["shade"], label="Cooperative basin (replicator dynamics)"),
-               Line2D([], [], color=ROW["one_step"]["col"], lw=1.2, label="Simulation, cooperative outcome (row colour)"),
-               Line2D([], [], color=ROW["one_step"]["col"], lw=1.2, ls=(0, (2, 1.5)),
-                      label="Deterministic flow along the edge reached"),
+               Line2D([], [], color=ROW["one_step"]["col"], lw=1.2, label="Simulation, cooperative outcome"),
                Line2D([], [], color=GREY, lw=1.2, label="Simulation, defective outcome"),
                Line2D([], [], ls="", marker="x", color="k", label="Initial composition"),
                Line2D([], [], ls="", marker="o", mfc="k", mec="k", label="Stable equilibrium"),
                Line2D([], [], ls="", marker="o", mfc="white", mec="k", label="Unstable equilibrium")]
-    fig.legend(handles=handles, loc="lower center", ncol=4, frameon=False, fontsize=6.5, bbox_to_anchor=(.5, -.03))
-    fig.subplots_adjust(left=.05, right=.99, top=.93, bottom=.16, wspace=.12, hspace=.22)
+    fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, fontsize=7, bbox_to_anchor=(.5, 0.0))
+    fig.subplots_adjust(left=.04, right=.995, top=.95, bottom=.12, wspace=.02, hspace=.1)
     if path:
-        fig.savefig(path, bbox_inches="tight")
+        fig.savefig(path, bbox_inches="tight", pad_inches=.08, facecolor="white")
     return fig
 
 
