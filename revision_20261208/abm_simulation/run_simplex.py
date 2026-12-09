@@ -50,7 +50,7 @@ import run_condition as RC
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "results" / "simplex"
 VAL = HERE / "results" / "validation"
-ENGINE = HERE.parents[1] / "verified" / "engine"
+ENGINE = RC.ENGINE                                  # folder of irsim.py (see run_condition._first_dir)
 NAMES = {"SC": "Scoring", "SH": "Shunning", "SJ": "Stern judging", "SS": "Simple standing"}
 NORMS = ("SC", "SH", "SJ", "SS")
 N_POP = 100
@@ -215,7 +215,7 @@ def run(norm, k1, k2, starts, replicates=3, N=N_POP, beta=BETA, max_updates=2_00
 ROW = {"one_step": dict(col="#0077BB", shade="#D6E6F2"), "multi_step": dict(col="#D55E00", shade="#F8DFCF")}
 GREY = "#7a7a7a"
 H = np.sqrt(3) / 2
-FIG3 = HERE.parent / "figure3"                      # basins and edge reversals of the Fig. 3 notebook
+FIG3 = RC.FIG3                                      # basins and edge reversals of the Fig. 3 notebook
 MM = 1 / 25.4
 PANEL = (68 * MM, 64 * MM)                          # panel size of Fig. 3
 STYLE = {'font.family': 'sans-serif', 'font.sans-serif': ['Arial', 'Helvetica', 'DejaVu Sans'],

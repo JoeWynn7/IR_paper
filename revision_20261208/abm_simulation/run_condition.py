@@ -18,6 +18,7 @@ Mean-field trajectories are integrated on the verified replicator field in
 
 import argparse
 import json
+import os
 import time
 from pathlib import Path
 
@@ -27,7 +28,23 @@ import pandas as pd
 import abm_engine as E
 
 HERE = Path(__file__).resolve().parent
-MF_DIR = HERE.parents[1] / "verified" / "figure3_ed2-ed5_ed9" / "data" / "simplex_dynamics"
+
+
+def _first_dir(candidates, required):
+    """First candidate folder that holds `required`; works for the repository layout
+    (revision_20261208/{abm_simulation,figure3}, verified/...) and for a local copy where
+    abm_simulation/ and figure3/ (or Figure3/) sit side by side without verified/."""
+    for c in candidates:
+        if c is not None and (Path(c) / required).exists():
+            return Path(c).resolve()
+    raise FileNotFoundError(f"{required} not found in any of: " + ", ".join(str(c) for c in candidates if c))
+
+
+FIG3 = _first_dir([HERE.parent / "figure3", HERE.parent / "Figure3"], "data")
+MF_DIR = _first_dir([HERE.parents[1] / "verified" / "figure3_ed2-ed5_ed9" / "data" / "simplex_dynamics",
+                     FIG3 / "data" / "simplex_dynamics"], "equilibria.csv")
+ENGINE = _first_dir([os.environ.get("IRSIM_ENGINE"), HERE.parents[1] / "verified" / "engine",
+                     FIG3, HERE.parent, HERE], "irsim.py")
 
 # initial points of the original notebook, given as (ALLD, ALLC, DISC)
 INIT_POINTS_DCZ = [(0.55, 0.15, 0.30), (0.40, 0.40, 0.20), (0.30, 0.60, 0.10),
