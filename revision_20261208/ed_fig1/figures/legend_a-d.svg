@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="67.826875pt" height="64.482734pt" viewBox="0 0 67.826875 64.482734" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-10T05:58:30.484761</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 64.482734 
+L 67.826875 64.482734 
+L 67.826875 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="legend_1">
+   <g id="text_1">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="4.24" y="9.558906" transform="rotate(-0 4.24 9.558906)">Mean field (bars)</text>
+   </g>
+   <g id="patch_2">
+    <path d="M 4.24 21.809453 
+L 12.64 21.809453 
+L 12.64 16.909453 
+L 4.24 16.909453 
+z
+" style="fill: #4f6d8a"/>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="16.84" y="21.809453" transform="rotate(-0 16.84 21.809453)">DISC</text>
+   </g>
+   <g id="patch_3">
+    <path d="M 4.24 34.06 
+L 12.64 34.06 
+L 12.64 29.16 
+L 4.24 29.16 
+z
+" style="fill: #a9bccd"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="16.84" y="34.06" transform="rotate(-0 16.84 34.06)">ALLC</text>
+   </g>
+   <g id="patch_4">
+    <path d="M 4.24 46.310547 
+L 12.64 46.310547 
+L 12.64 41.410547 
+L 4.24 41.410547 
+z
+" style="fill: #b8ada4"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="16.84" y="46.310547" transform="rotate(-0 16.84 46.310547)">ALLD</text>
+   </g>
+   <g id="line2d_1">
+    <defs>
+     <path id="m721f75b173" d="M 0 2.2 
+C 0.583447 2.2 1.143076 1.968194 1.555635 1.555635 
+C 1.968194 1.143076 2.2 0.583447 2.2 0 
+C 2.2 -0.583447 1.968194 -1.143076 1.555635 -1.555635 
+C 1.143076 -1.968194 0.583447 -2.2 0 -2.2 
+C -0.583447 -2.2 -1.143076 -1.968194 -1.555635 -1.555635 
+C -1.968194 -1.143076 -2.2 -0.583447 -2.2 0 
+C -2.2 0.583447 -1.968194 1.143076 -1.555635 1.555635 
+C -1.143076 1.968194 -0.583447 2.2 0 2.2 
+z
+" style="stroke: #111111; stroke-width: 0.8"/>
+    </defs>
+    <g>
+     <use xlink:href="#m721f75b173" x="8.44" y="56.111094" style="fill: #ffffff; stroke: #111111; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: start" x="16.84" y="58.561094" transform="rotate(-0 16.84 58.561094)">Simulation</text>
+   </g>
+  </g>
+ </g>
+</svg>
