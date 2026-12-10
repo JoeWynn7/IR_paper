@@ -1,0 +1,31 @@
+A. Summary = mean of the 30 replicates
+   conditions 196, replicates per condition 30-30, max |summary - mean(raw)| = 3.3e-16
+   separation = (g_DISC + g_ALLC)/2 - g_ALLD in every replicate: max deviation 4.4e-16
+   all conditions pass the drift criterion: True
+
+B. Panels a-d: 12 conditions x 30 replicates simulated again with the verified simulator
+   360 replicates in 237 s; seeds identical: True; max |new - saved| over g, separation, disagreement = 1.1e-16
+
+C. Independent simulator (abm_engine.ReputationModel), N = 150, 10 replicates x 1000 sampled sweeps
+norm  k1  k2  g_ALLC  g_ALLD  g_DISC  max_diff
+  SC   0   0  0.9609  0.0199  0.4774    0.0002
+  SC   1   1  0.9969  0.0008  0.4650    0.0001
+  SC   2   0  0.9999  0.0587  0.9571    0.0004
+  SH   0   0  0.0479  0.0200  0.0215    0.0003
+  SH   1   1  0.0009  0.0008  0.0008    0.0000
+  SH   3   0  0.9865  0.0776  0.9806    0.0001
+  SJ   0   0  0.5027  0.4971  0.5091    0.0004
+  SJ   1   1  0.5044  0.4949  0.5094    0.0008
+  SJ   4   3  0.9720  0.1050  0.9999    0.0005
+  SS   0   0  0.9665  0.2994  0.8529    0.0002
+  SS   1   1  0.9977  0.1761  0.9850    0.0001
+  SS   1   2  0.9966  0.0751  0.9885    0.0001
+   max |independent - saved| = 0.0008
+
+D. Independent mean-field solver vs verified engine (irsim), equal frequencies, all 196 conditions
+   max |independent - irsim|: from all-good 1.9e-13, from all-bad 1.8e-13
+   data/meanfield_reputations.csv (the bars of a-d) vs independent solver: max 1.9e-13
+
+E. Panels e-h: threshold sensitivity recomputed from the summary
+   200 cells (mean and interval rules): 200 reproduced, 0 differ
+   default criteria select SC (2,0), SH (3,0), SJ (4,3), SS (1,2): True
