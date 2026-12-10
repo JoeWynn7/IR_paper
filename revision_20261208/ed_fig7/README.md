@@ -6,10 +6,12 @@ frequencies, e1 = e2 = 0.02, alpha = beta = 1, verified engine (`irsim.c`, `irsi
 Reliability of an assessment = probability that it points to the right type: a negative assessment concerns ALLD,
 a positive assessment concerns ALLC or DISC (Bayes over the three equally frequent strategies).
 
-- a: both reliabilities at accurate reputations (ALLC, DISC regarded as good; ALLD as bad), selected pairs on top.
-- b: the same as a plane with the diagonal; filled = accurate reputations, open = stationary state of the selected pair.
-- c–f: every allocation at the selected total depth; bars = loss 1 − Δr with the assessments of the selected pair
-  (cooperators regarded as bad + ALLD regarded as good); line = loss at the stationary state of each allocation.
+- a: the norms (assessment of helping or refusing a recipient regarded as good or bad); shaded cells are the
+  prescriptions that mislead: blue, a cooperative individual is condemned; brown, ALLD is approved.
+- b: both reliabilities at accurate reputations (ALLC, DISC regarded as good; ALLD as bad), selected pairs on top.
+- c–f: every allocation at the selected total depth; bars = stationary reputations of that allocation (verified
+  engine, all-good start) as the two parts of 1 − Δr: [1 − (r_ALLC + r_DISC)/2] (cooperators regarded as bad) +
+  r_ALLD (ALLD regarded as good).
 
 | norm | negative reliable | positive reliable | less reliable | selected |
 |---|---|---|---|---|

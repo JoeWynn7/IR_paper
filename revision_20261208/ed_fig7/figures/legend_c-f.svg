@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="87.605156pt" height="94.594766pt" viewBox="0 0 87.605156 94.594766" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="79.7575pt" height="61.687656pt" viewBox="0 0 79.7575 61.687656" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-10T07:56:19.985309</dc:date>
+    <dc:date>2026-12-10T08:08:45.825034</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,67 +21,53 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 94.594766 
-L 87.605156 94.594766 
-L 87.605156 0 
+   <path d="M 0 61.687656 
+L 79.7575 61.687656 
+L 79.7575 0 
 L 0 0 
 z
 " style="fill: #ffffff"/>
   </g>
   <g id="legend_1">
    <g id="text_1">
-    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(4.24 10.25959)">Assessments of the</text>
-    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(4.24 18.661504)">selected pair (bars)</text>
+    <!-- Loss $1-\Delta r$ -->
+    <g transform="translate(4.24 9.558906)">
+     <text>
+      <tspan x="0" y="-0.890625" style="font-size: 7px; font-family: 'DejaVu Sans'">L</tspan>
+      <tspan x="3.899902" y="-0.890625" style="font-size: 7px; font-family: 'DejaVu Sans'">o</tspan>
+      <tspan x="8.182617" y="-0.890625" style="font-size: 7px; font-family: 'DejaVu Sans'">s</tspan>
+      <tspan x="11.82959" y="-0.890625" style="font-size: 7px; font-family: 'DejaVu Sans'">s</tspan>
+      <tspan x="15.476562" y="-0.890625" style="font-size: 7px; font-family: 'DejaVu Sans'"> </tspan>
+      <tspan x="17.70166" y="-0.890625" style="font-size: 7px; font-family: 'cmr10'">1</tspan>
+      <tspan x="29.439656" y="-0.890625" style="font-size: 7px; font-family: 'cmr10'">¢</tspan>
+      <tspan x="22.601664" y="-0.890625" style="font-size: 7px; font-family: 'cmsy10'">¡</tspan>
+      <tspan x="35.270711" y="-0.890625" style="font-size: 7px; font-family: 'cmmi10'">r</tspan>
+     </text>
+    </g>
    </g>
    <g id="patch_2">
-    <path d="M 4.24 38.404922 
-L 14.04 38.404922 
-L 14.04 33.504922 
-L 4.24 33.504922 
+    <path d="M 4.24 28.601641 
+L 14.04 28.601641 
+L 14.04 23.701641 
+L 4.24 23.701641 
 z
 " style="fill: #a9bccd"/>
    </g>
    <g id="text_2">
-    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(18.24 33.362871)">Cooperators</text>
-    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(18.24 41.764785)">regarded as bad</text>
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(18.24 23.55959)">Cooperators</text>
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(18.24 31.961504)">regarded as bad</text>
    </g>
    <g id="patch_3">
-    <path d="M 4.24 61.508477 
-L 14.04 61.508477 
-L 14.04 56.608477 
-L 4.24 56.608477 
+    <path d="M 4.24 51.705195 
+L 14.04 51.705195 
+L 14.04 46.805195 
+L 4.24 46.805195 
 z
 " style="fill: #b8ada4"/>
    </g>
    <g id="text_3">
-    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(18.24 56.466699)">ALLD regarded</text>
-    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(18.24 64.868613)">as good</text>
-   </g>
-   <g id="line2d_1">
-    <path d="M 4.24 82.162305 
-L 9.14 82.162305 
-L 14.04 82.162305 
-" style="fill: none; stroke: #1f1f1f; stroke-linecap: square"/>
-    <defs>
-     <path id="mf49f33de95" d="M 0 1.6 
-C 0.424325 1.6 0.831328 1.431414 1.131371 1.131371 
-C 1.431414 0.831328 1.6 0.424325 1.6 0 
-C 1.6 -0.424325 1.431414 -0.831328 1.131371 -1.131371 
-C 0.831328 -1.431414 0.424325 -1.6 0 -1.6 
-C -0.424325 -1.6 -0.831328 -1.431414 -1.131371 -1.131371 
-C -1.431414 -0.831328 -1.6 -0.424325 -1.6 0 
-C -1.6 0.424325 -1.431414 0.831328 -1.131371 1.131371 
-C -0.831328 1.431414 -0.424325 1.6 0 1.6 
-z
-" style="stroke: #1f1f1f; stroke-width: 0.8"/>
-    </defs>
-    <g>
-     <use xlink:href="#mf49f33de95" x="9.14" y="82.162305" style="fill: #ffffff; stroke: #1f1f1f; stroke-width: 0.8"/>
-    </g>
-   </g>
-   <g id="text_4">
-    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(18.24 79.570527)">Stationary state of</text>
-    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(18.24 87.972441)">each allocation</text>
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(18.24 46.663418)">ALLD regarded</text>
+    <text style="font-size: 7px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif" transform="translate(18.24 55.065332)">as good</text>
    </g>
   </g>
  </g>
