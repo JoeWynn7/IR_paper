@@ -25,7 +25,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 VERIFIED = (HERE / '..' / '..' / 'verified').resolve()
-sys.path.insert(0, str(VERIFIED / 'engine'))
+sys.path.insert(0, str(HERE if (HERE / 'irsim.py').is_file() else VERIFIED / 'engine'))   # local copy first
 import irsim  # noqa: E402
 
 nb = json.load(open(HERE / 'Figure3_Simplex_Dynamics_shaded.ipynb'))
@@ -46,7 +46,8 @@ def cooperative(final, par):
 
 
 # ---------------------------------------------------------------- A
-total = pd.read_csv(VERIFIED / 'figure4_ed6' / 'data' / 'figure4' / 'total_depth_results.csv')
+_ref = HERE / 'data' / 'verified_reference' / 'total_depth_results.csv'   # copy of verified/figure4_ed6/data/figure4/
+total = pd.read_csv(_ref if _ref.is_file() else VERIFIED / 'figure4_ed6' / 'data' / 'figure4' / 'total_depth_results.csv')
 F512 = irsim.halton_shifted(512, 2026)
 sel = {'SC': (2, 0), 'SH': (3, 0), 'SJ': (4, 3), 'SS': (1, 2)}
 for case in CASES:
