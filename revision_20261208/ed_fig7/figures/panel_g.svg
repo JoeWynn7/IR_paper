@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="53.710709pt" height="79.591024pt" viewBox="0 0 53.710709 79.591024" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="68.785512pt" height="53.398898pt" viewBox="0 0 68.785512 53.398898" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-11T06:27:00.535082</dc:date>
+    <dc:date>2026-12-11T06:50:58.273388</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,141 +21,124 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 79.591024 
-L 53.710709 79.591024 
-L 53.710709 0 
+   <path d="M 0 53.398898 
+L 68.785512 53.398898 
+L 68.785512 0 
 L 0 0 
 z
 " style="fill: #ffffff"/>
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 3.94 75.651024 
-L 52.270709 75.651024 
-L 52.270709 1.44 
-L 3.94 1.44 
+    <path d="M 1.44 49.458898 
+L 67.345512 49.458898 
+L 67.345512 1.44 
+L 1.44 1.44 
 z
 " style="fill: #ffffff"/>
    </g>
    <g id="patch_3">
-    <path d="M 8.471004 75.651024 
-L 17.533012 75.651024 
-L 17.533012 33.395535 
-L 8.471004 33.395535 
+    <path d="M 1.44 14.945315 
+L 38.96636 14.945315 
+L 38.96636 5.941772 
+L 1.44 5.941772 
 z
-" clip-path="url(#p163eb00388)" style="fill: #d9d9d9"/>
+" clip-path="url(#pbdece41a61)" style="fill: #d9d9d9"/>
    </g>
    <g id="patch_4">
-    <path d="M 23.57435 75.651024 
-L 32.636358 75.651024 
-L 32.636358 17.332172 
-L 23.57435 17.332172 
+    <path d="M 1.44 29.95122 
+L 53.231952 29.95122 
+L 53.231952 20.947677 
+L 1.44 20.947677 
 z
-" clip-path="url(#p163eb00388)" style="fill: #d9d9d9"/>
+" clip-path="url(#pbdece41a61)" style="fill: #d9d9d9"/>
    </g>
    <g id="patch_5">
-    <path d="M 38.677697 75.651024 
-L 47.739705 75.651024 
-L 47.739705 8.629995 
-L 38.677697 8.629995 
+    <path d="M 1.44 44.957126 
+L 60.960203 44.957126 
+L 60.960203 35.953583 
+L 1.44 35.953583 
 z
-" clip-path="url(#p163eb00388)" style="fill: #d9d9d9"/>
+" clip-path="url(#pbdece41a61)" style="fill: #d9d9d9"/>
    </g>
    <g id="patch_6">
-    <path d="M 8.471004 33.395535 
-L 17.533012 33.395535 
-L 17.533012 1.44 
-L 8.471004 1.44 
+    <path d="M 38.96636 14.945315 
+L 67.345512 14.945315 
+L 67.345512 5.941772 
+L 38.96636 5.941772 
 z
-" clip-path="url(#p163eb00388)" style="fill: #7c9cb8"/>
+" clip-path="url(#pbdece41a61)" style="fill: #7c9cb8"/>
    </g>
    <g id="patch_7">
-    <path d="M 23.57435 17.332172 
-L 32.636358 17.332172 
-L 32.636358 1.44 
-L 23.57435 1.44 
+    <path d="M 53.231952 29.95122 
+L 67.345512 29.95122 
+L 67.345512 20.947677 
+L 53.231952 20.947677 
 z
-" clip-path="url(#p163eb00388)" style="fill: #7c9cb8"/>
+" clip-path="url(#pbdece41a61)" style="fill: #7c9cb8"/>
    </g>
    <g id="patch_8">
-    <path d="M 38.677697 8.629995 
-L 47.739705 8.629995 
-L 47.739705 1.44 
-L 38.677697 1.44 
+    <path d="M 60.960203 44.957126 
+L 67.345512 44.957126 
+L 67.345512 35.953583 
+L 60.960203 35.953583 
 z
-" clip-path="url(#p163eb00388)" style="fill: #7c9cb8"/>
+" clip-path="url(#pbdece41a61)" style="fill: #7c9cb8"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
      <g id="line2d_1">
       <defs>
-       <path id="mb4fa017268" d="M 0 0 
+       <path id="m2f88a0d319" d="M 0 0 
 L 0 2.5 
 " style="stroke: #000000; stroke-width: 0.6"/>
       </defs>
       <g>
-       <use xlink:href="#mb4fa017268" x="13.002008" y="75.651024" style="stroke: #000000; stroke-width: 0.6"/>
+       <use xlink:href="#m2f88a0d319" x="1.44" y="49.458898" style="stroke: #000000; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
     <g id="xtick_2">
      <g id="line2d_2">
       <g>
-       <use xlink:href="#mb4fa017268" x="28.105354" y="75.651024" style="stroke: #000000; stroke-width: 0.6"/>
+       <use xlink:href="#m2f88a0d319" x="34.392756" y="49.458898" style="stroke: #000000; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
     <g id="xtick_3">
      <g id="line2d_3">
       <g>
-       <use xlink:href="#mb4fa017268" x="43.208701" y="75.651024" style="stroke: #000000; stroke-width: 0.6"/>
+       <use xlink:href="#m2f88a0d319" x="67.345512" y="49.458898" style="stroke: #000000; stroke-width: 0.6"/>
       </g>
      </g>
     </g>
    </g>
    <g id="matplotlib.axis_2">
     <g id="ytick_1">
-     <g id="line2d_4">
-      <defs>
-       <path id="mf8e2a4acd3" d="M 0 0 
-L -2.5 0 
-" style="stroke: #000000; stroke-width: 0.6"/>
-      </defs>
-      <g>
-       <use xlink:href="#mf8e2a4acd3" x="3.94" y="75.651024" style="stroke: #000000; stroke-width: 0.6"/>
-      </g>
-     </g>
+     <g id="line2d_4"/>
     </g>
     <g id="ytick_2">
-     <g id="line2d_5">
-      <g>
-       <use xlink:href="#mf8e2a4acd3" x="3.94" y="38.545512" style="stroke: #000000; stroke-width: 0.6"/>
-      </g>
-     </g>
+     <g id="line2d_5"/>
     </g>
     <g id="ytick_3">
-     <g id="line2d_6">
-      <g>
-       <use xlink:href="#mf8e2a4acd3" x="3.94" y="1.44" style="stroke: #000000; stroke-width: 0.6"/>
-      </g>
-     </g>
+     <g id="line2d_6"/>
     </g>
    </g>
    <g id="patch_9">
-    <path d="M 3.94 75.651024 
-L 3.94 1.44 
+    <path d="M 1.44 49.458898 
+L 1.44 1.44 
 " style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_10">
-    <path d="M 3.94 75.651024 
-L 52.270709 75.651024 
+    <path d="M 1.44 49.458898 
+L 67.345512 49.458898 
 " style="fill: none; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p163eb00388">
-   <rect x="3.94" y="1.44" width="48.330709" height="74.211024"/>
+  <clipPath id="pbdece41a61">
+   <rect x="1.44" y="1.44" width="65.905512" height="48.018898"/>
   </clipPath>
  </defs>
 </svg>
