@@ -1,0 +1,22 @@
+# Proposed text for Extended Data Fig. 7 (not yet inserted into the manuscript)
+
+## 1. Results, replacing the paragraph at line 214 ("The asymmetry favoured under SS reflects ...")
+
+Why does the favoured allocation differ across norms? Warning states delay the loss of good standing and therefore protect cooperative individuals against being regarded as bad, whereas recovery states delay the regaining of good standing and therefore prevent defectors from being regarded as good. The four norms produce these two errors in different proportions (Extended Data Fig. 7a,b). Without inertia, SC and SH, which assess some actions towards bad recipients negatively, lead observers to regard cooperative individuals as bad with probabilities of 0.28 and 0.97, but rarely regard ALLD as good (0.02). SS approves every act of cooperation but also approves refusals to help bad recipients, and mainly errs in the opposite direction (0.09 and 0.30). SJ combines both features, and the two errors are equally frequent (0.50). The selected depth pairs mirror these error profiles: all intermediate states lie on the warning path under SC and SH, more lie on the recovery path under SS, and both paths contain several states under SJ, which accordingly requires the largest total depth (Extended Data Fig. 7c). The same correspondence holds for norms that approve cooperation and defection towards bad recipients with intermediate probabilities. Across 2,601 such norms, the error profile without inertia predicts whether the allocation that maximizes reputational separation favours warning or recovery states in 84%, 94% and 91% of norms at total depths 3, 5 and 7, with exceptions concentrated where the two errors are nearly equally frequent (Extended Data Fig. 7d–f). Thus inertia is most effective when it is placed against the reputational errors that a norm produces.
+
+Optional sentence on the Stern Judging tilt (data/stern_judging_K7.csv):
+Under SJ, where the two errors are equally frequent, the selected pair has one more warning state than recovery state; with the reverse allocation (3,4), cooperative individuals lose good standing even from all-good initial reputations.
+
+## 2. Discussion, addition to the paragraph at line 298 (empirical asymmetry)
+
+In our model, an asymmetry in which good standing is lost more readily than it is regained (k2 > k1) is favoured only when the more frequent reputational error is that defectors are regarded as good, as under Simple Standing. Under norms that frequently condemn cooperative individuals, the opposite asymmetry is favoured.
+[Empirical references on negativity bias to be added and checked.]
+
+## 3. Methods, sentence for the mean-field analyses
+
+For Extended Data Fig. 7, stationary reputations were computed from the mean-field equations at equal strategy frequencies with all-good initial reputations, for norms with p, q ∈ {0, 0.02, ..., 1}. The best allocation at total depth K is the depth pair that maximizes Δr = (r_ALLC + r_DISC)/2 − r_ALLD.
+
+## 4. Extended Data Fig. 7 caption
+
+**Extended Data Fig. 7 | Inertia is allocated against the reputational errors that a norm produces.**
+**a**, Assessments prescribed by the four norms. Shaded prescriptions generate reputational errors: blue, an act of a cooperative individual is assessed negatively; orange, a refusal by ALLD is assessed positively. **b**, Without inertia, probability that a cooperative individual is regarded as bad, 1 − (r_ALLC + r_DISC)/2 (blue), and that ALLD is regarded as good, r_ALLD (orange). **c**, Depth pairs selected in Fig. 2, with warning states (blue), which protect against the first error, and recovery states (orange), which protect against the second. **d**, Share of the two errors in **b** that falls on cooperative individuals, for norms under which cooperation and defection towards recipients regarded as bad are assessed positively with probabilities p and q; SC, SH, SJ and SS are the corners. **e**, Allocation fraction k1/K of the depth pair that maximizes reputational separation Δr = (r_ALLC + r_DISC)/2 − r_ALLD at total depth K = 5. Black lines in **d** and **e** mark norms with equally frequent errors. **f**, Fraction of the 2,601 norms in **d** for which the more frequent error without inertia predicts whether the best allocation has more warning or more recovery states, at odd total depths. Mean-field reputations at equal strategy frequencies, starting from all-good reputations; α = β = 1, e1 = e2 = 0.02.
