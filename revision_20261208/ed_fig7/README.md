@@ -1,40 +1,26 @@
-# Extended Data Fig. 7 (replacement): inertia is placed where a norm's reputations fail
+# Extended Data Fig. 7 (replacement): which norms favour slower recovery than loss of good standing
 
-Self-contained: run `Extended_Data_Figure7.ipynb` from this folder (about a minute). Mean-field reputations at equal
+Self-contained: run `Extended_Data_Figure7.ipynb` from this folder (about two minutes). Mean-field reputations at equal
 strategy frequencies, e1 = e2 = 0.02, alpha = beta = 1, start from all good, verified engine (`irsim.c`, `irsim.py`).
+Norm family (p, q) = probabilities that helping / refusing a recipient regarded as bad is assessed positively;
+101 x 101 grid; corners SC (1,0), SH (0,0), SJ (0,1), SS (1,1).
 
-Logic: warning states (k1) guard against cooperative individuals being regarded as bad; recovery states (k2) guard
-against defectors being regarded as good. Each norm produces its own mix of the two errors, and inertia is placed
-against the larger one.
+- a: colour = share of errors without inertia that falls on cooperative individuals, F-/(F- + F+),
+  F- = 1 - (r_ALLC + r_DISC)/2, F+ = r_ALLD. Black: F- = F+. Dashed: for K = 3, 5, 7, boundary beyond which the
+  allocation maximizing Δr = (r_ALLC + r_DISC)/2 - r_ALLD has k2 > k1. Thick right edge = transect of b.
+- b: SJ -> SS (q = 1). Top: F-, F+ without inertia. Bottom: best k1/K for K = 3, 5, 7 (shaded: k2 > k1).
 
-- a: norm table; blue = a cooperative act assessed negatively, orange = ALLD's refusal assessed positively.
-- b: errors without inertia (k1 = k2 = 0): F- = 1 - (r_ALLC + r_DISC)/2, F+ = r_ALLD.
-- c: depth pairs selected in Fig. 2.
-- d: share F-/(F- + F+) for 51 x 51 norms (p, q).
-- e: k1/K of the allocation maximizing Δr = (r_ALLC + r_DISC)/2 - r_ALLD at K = 5 (stationary reputations).
-- f: share of norms in which sign(F- - F+) gives the direction of the best allocation, odd K.
-
-| Norm | r_ALLC, r_ALLD, r_DISC without inertia | F- | F+ | selected pair |
+| K | norms with k2 > k1 favoured | of which F- > F+ | max share in that region | switch on SJ->SS at p = |
 |---|---|---|---|---|
-| SC | 0.961, 0.020, 0.477 | 0.28 | 0.02 | (2,0) |
-| SH | 0.048, 0.020, 0.021 | 0.97 | 0.02 | (3,0) |
-| SJ | 0.500, 0.500, 0.500 | 0.50 | 0.50 | (4,3) |
-| SS | 0.966, 0.302, 0.850 | 0.09 | 0.30 | (1,2) |
+| 3 | 1424 / 10201 | 0 | 0.44 | 0.54 |
+| 5 | 2971 / 10201 | 259 | 0.53 | 0.26 |
+| 7 | 3623 / 10201 | 730 | 0.56 | 0.15 |
 
-Each selected pair is also the Δr-maximizing allocation at its own K.
+Four norms: share 0.93 (SC), 0.98 (SH), 0.50 (SJ), 0.23 (SS); best k1 at K = 3, 5, 7: SC 2,4,6; SH 3,4,6; SJ 2,3,4; SS 1,1,2.
 
-| K | direction agreement | predicted strictness, best is tolerance | predicted tolerance, best is strictness | corr(share, k1/K) |
-|---|---|---|---|---|
-| 1 | 0.71 | 754 | 0 | 0.19 |
-| 3 | 0.84 | 408 | 0 | 0.75 |
-| 5 | 0.94 | 82 | 67 | 0.90 |
-| 7 | 0.91 | 39 | 185 | 0.93 |
+Reading: k2 > k1 is favoured only where defectors being regarded as good is the larger (or, at K >= 5, nearly equal)
+error without inertia. The region grows with K towards the equal-error line; at small K tolerance is favoured even
+where defectors' errors dominate. SJ lies on the equal-error line and favours k1 >= k2 at every K shown.
 
-Misses lie near F- = F+ (median |F- - F+| 0.02-0.08 for misses vs 0.15-0.21 for hits). At K = 1 the single state goes
-to warning more often than predicted.
-
-Stern judging at K = 7 (`data/stern_judging_K7.csv`): (3,4) leaves ALLC at 0.17 and Δr = -0.15; (4,3) gives Δr = 0.88.
-
-Caveats: "best" = largest mean-field Δr at fixed K (a reputation statistic, like the Fig. 2 selection), not mean
-cooperation from evolutionary dynamics (Fig. 4); equal strategy frequencies; F computed at no inertia from all-good start.
-`main_text_proposal.md` holds proposed manuscript text and caption (not yet inserted).
+Caveat: "best" = largest mean-field Δr at fixed K (reputation statistic, like the Fig. 2 selection), not mean
+cooperation from evolutionary dynamics (Fig. 4). Proposed manuscript text: `main_text_proposal.md`.
