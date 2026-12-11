@@ -5,7 +5,8 @@ strategy frequencies, e1 = e2 = 0.02, alpha = beta = 1, start from all good, ver
 Norm family (p, q) = probabilities that helping / refusing a recipient regarded as bad is assessed positively;
 101 x 101 grid; corners SC (1,0), SH (0,0), SJ (0,1), SS (1,1).
 
-- a: which error is larger without inertia: F- = 1 - (r_ALLC + r_DISC)/2 (blue) or F+ = r_ALLD (orange).
+- a: share of errors without inertia on cooperators, F-/(F- + F+), F- = 1 - (r_ALLC + r_DISC)/2, F+ = r_ALLD
+  (continuous, Fig. 4 colours); black line F- = F+.
 - b-d: favoured allocation (largest Δr = (r_ALLC + r_DISC)/2 - r_ALLD) at K = 3, 5, 7: k1 > k2 (blue) or k2 > k1
   (orange). Black line = boundary of a.
 
