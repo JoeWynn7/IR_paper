@@ -5,16 +5,15 @@ strategy frequencies, e1 = e2 = 0.02, alpha = beta = 1, start from all good, ver
 Norm family (p, q) = probabilities that helping / refusing a recipient regarded as bad is assessed positively;
 101 x 101 grid; corners SC (1,0), SH (0,0), SJ (0,1), SS (1,1).
 
-- a: colour = share of errors without inertia that falls on cooperative individuals, F-/(F- + F+),
-  F- = 1 - (r_ALLC + r_DISC)/2, F+ = r_ALLD. Black: F- = F+. Dashed: for K = 3, 5, 7, boundary beyond which the
-  allocation maximizing Δr = (r_ALLC + r_DISC)/2 - r_ALLD has k2 > k1. Thick right edge = transect of b.
-- b: SJ -> SS (q = 1). Top: F-, F+ without inertia. Bottom: best k1/K for K = 3, 5, 7 (shaded: k2 > k1).
+- a: which error is larger without inertia: F- = 1 - (r_ALLC + r_DISC)/2 (blue) or F+ = r_ALLD (orange).
+- b-d: favoured allocation (largest Δr = (r_ALLC + r_DISC)/2 - r_ALLD) at K = 3, 5, 7: k1 > k2 (blue) or k2 > k1
+  (orange). Black line = boundary of a.
 
-| K | norms with k2 > k1 favoured | of which F- > F+ | max share in that region | switch on SJ->SS at p = |
+| K | norms with k2 > k1 favoured | of which F- > F+ | max share F-/(F-+F+) there | direction matches a |
 |---|---|---|---|---|
-| 3 | 1424 / 10201 | 0 | 0.44 | 0.54 |
-| 5 | 2971 / 10201 | 259 | 0.53 | 0.26 |
-| 7 | 3623 / 10201 | 730 | 0.56 | 0.15 |
+| 3 | 1424 / 10201 | 0 | 0.44 | 0.84 |
+| 5 | 2971 / 10201 | 259 | 0.53 | 0.94 |
+| 7 | 3623 / 10201 | 730 | 0.56 | 0.92 |
 
 Four norms: share 0.93 (SC), 0.98 (SH), 0.50 (SJ), 0.23 (SS); best k1 at K = 3, 5, 7: SC 2,4,6; SH 3,4,6; SJ 2,3,4; SS 1,1,2.
 
