@@ -1,25 +1,27 @@
-# Extended Data Fig. 7 (replacement): what the norms put into reputations, and where inertia is placed
+# Extended Data Fig. 7 (replacement): why each norm places inertia where it does
 
 Self-contained: run `Extended_Data_Figure7.ipynb` from this folder (under a minute). Mean-field reputations at equal
-strategy frequencies, e1 = e2 = 0.02, alpha = beta = 1, verified engine (`irsim.c`, `irsim.py`).
+strategy frequencies, e1 = e2 = 0.02, alpha = beta = 1, start from all good, verified engine (`irsim.c`, `irsim.py`).
 
-Norm family: p = P(+ | helping a recipient regarded as bad), q = P(+ | refusing a recipient regarded as bad);
-SC = (1,0), SH = (0,0), SJ = (0,1), SS = (1,1). 51 x 51 norms, total depths K = 3, 5, 7.
+- a: the four norms; shaded prescriptions mislead (blue: cooperative act condemned; brown: ALLD approved).
+- b: inputs, before inertia: E- = P(cooperator condemned), E+ = P(ALLD approved). Solid: cooperators regarded as good;
+  light: cooperators regarded as good half the time (r_ALLC = r_DISC = 0.5, r_ALLD = 0).
+- c-f: separation Δr for every allocation at K = 7. Grey: inputs of b held at accurate reputations (reputation map only).
+  Blue: stationary reputations. Shading: ALLC or DISC has stationary reputation < 0.5. Triangles: best allocation.
+- g: 2,601 norms (51 x 51 grid in p, q), K = 3, 5, 7: stationary optimum vs fixed-input prediction.
 
-- a: the four norms; shaded prescriptions mislead (blue: cooperator condemned; brown: ALLD approved).
-- b: inputs at accurate reputations, before any evolution: E- = P(cooperator condemned), E+ = P(ALLD approved).
-- c: filter prediction: allocation maximizing Δr at K = 5 with assessment probabilities held at accurate reputations.
-- d: stationary optimum: allocation maximizing Δr at the stationary reputations of each allocation.
-- e: d − c in warning states.
-
-Results (also printed by the notebook):
-
-| K | direction predicted by E+ vs E- | by the filter | filter exact | optimum has more / equal / fewer warning states |
+| Norm | E- (half) | E+ (half) | shaded k1 at K=7 | best k1 fixed inputs / stationary |
 |---|---|---|---|---|
-| 3 | 0.67 | 0.68 | 0.57 | 1120 / 1481 / 0 |
-| 5 | 0.82 | 0.86 | 0.79 | 557 / 2044 / 0 |
-| 7 | 0.88 | 0.94 | 0.90 | 252 / 2349 / 0 |
+| SC | 0.196 (0.353) | 0.020 (0.020) | 0-3 | 6 / 6 |
+| SH | 0.353 (0.745) | 0.020 (0.020) | 0-4 | 6 / 6 |
+| SJ | 0.190 (0.497) | 0.340 (0.660) | 0-3 | 3 / 4 |
+| SS | 0.033 (0.105) | 0.340 (0.660) | 0 | 2 / 2 |
 
-Four norms (filter -> optimum k1): SC 2->2, 4->4, 6->6; SH 3->3, 4->4, 6->6; SJ 1->2, 2->3, 3->4; SS 1->1, 1->1, 2->2
-(K = 3, 5, 7). Check: R(u(r*)) reproduces the engine's stationary reputations to 1e-12.
-"Optimum" here is the allocation with the largest mean-field Δr at fixed K, not the simulation-based selection of Fig. 2.
+| K | same | more warning states | fewer | direction agreement of fixed-input prediction |
+|---|---|---|---|---|
+| 3 | 1481 | 1120 | 0 | 0.68 |
+| 5 | 2044 | 557 | 0 | 0.86 |
+| 7 | 2349 | 252 | 0 | 0.94 |
+
+"Best" = largest mean-field Δr at fixed K, not the simulation-based selection rule of Fig. 2 (the SJ optimum at K = 7,
+(4,3), coincides with the selected pair). Check: R(u(r*)) reproduces the engine's stationary reputations to 1e-12.
