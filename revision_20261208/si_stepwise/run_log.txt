@@ -1,0 +1,43 @@
+===== cell 0
+----- cell 0 done (1 s)
+===== cell 1
+check 1, maps vs Markov chains (300 random cases): max difference 1.1e-14
+check 2, direct = stepwise for k1, k2 <= 1: max difference 3.3e-16
+check 3, engine vs Python relaxation (200 compositions x 8 conditions): max difference 2.2e-13
+----- cell 1 done (5 s)
+===== cell 2
+direct-reset cooperative starts equal the verified Fig. 3 counts (12 conditions)
+condition   none  symmetric  direct  stepwise
+norm                                         
+SC         0.610      0.591   0.865     0.856
+SH         0.000      0.076   0.691     0.658
+SJ         0.000      0.225   0.699     0.662
+SS         0.543      0.696   0.741     0.737
+condition   none  symmetric  direct  stepwise
+norm                                         
+SC         0.635      0.605   0.883     0.873
+SH         0.000      0.078   0.705     0.672
+SJ         0.000      0.230   0.713     0.676
+SS         0.561      0.713   0.760     0.756
+----- cell 2 done (0 s)
+===== cell 3
+panels ready (592 s); intended cooperation at the stable equilibrium nearest DISC:
+update    direct  stepwise
+norm                      
+SC      0.999940  0.999937
+SH      0.999998  0.999997
+SJ      1.000000  1.000000
+SS      0.995224  0.995182
+----- cell 3 done (592 s)
+===== cell 4
+----- cell 4 done (0 s)
+===== cell 5
+saved: ['Supplementary_Figure_stepwise_combined.pdf', 'legend_b.pdf', 'panel_a_schematic.pdf', 'panel_b_cooperative_basin.pdf', 'panel_b_mean_cooperation.pdf', 'panel_c_stepwise_SC.pdf', 'panel_c_stepwise_SH.pdf', 'panel_c_stepwise_SJ.pdf', 'panel_c_stepwise_SS.pdf']
+----- cell 5 done (6 s)
+
+----STDERR----
+findfont: Font family ['cursive'] not found. Falling back to DejaVu Sans.
+findfont: Generic family 'cursive' not found because none of the following families were found: Apple Chancery, Textile, Zapf Chancery, Sand, Script MT, Felipa, Comic Neue, Comic Sans MS, cursive
+findfont: Font family ['Arial'] not found. Falling back to DejaVu Sans.
+findfont: Font family ['Arial'] not found. Falling back to DejaVu Sans.
+findfont: Font family ['Arial'] not found. Falling back to DejaVu Sans.
