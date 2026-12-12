@@ -1,0 +1,156 @@
+% =============================================================================
+% Stepwise updating: proposed manuscript text (not yet inserted)
+% Uses the macros of Manuscript_revised_4.tex (\Rmap, \st, \dd) and keeps the existing labels
+% eq:s-stepwise-flux, eq:s-stepwise-stationary, eq:s-stepwise-weights, eq:s-stepwise-map.
+% ED number: Extended Data Fig. 8 (first cited in the robustness paragraph of the Results).
+% =============================================================================
+
+
+% -----------------------------------------------------------------------------
+% 1. MAIN TEXT, section "A model of asymmetric reputational inertia"
+%    Replace the last sentence of the reputation-map paragraph (line 137,
+%    "Supplementary Note~\ref{si:stepwise} derives the reputation map for an alternative
+%    implementation ...") by the two sentences below. Do NOT cite the Extended Data figure here:
+%    a citation at this point would make it Extended Data Fig. 1.
+% -----------------------------------------------------------------------------
+
+In our model, an assessment that supports the established standing resets the record to that standing. Other implementations are possible, for example one in which a supporting assessment undoes only one accumulated step, and we show that the two rules lead to almost identical reputation maps whenever contrary assessments are rare (Supplementary Note~\ref{si:stepwise}).
+
+
+% -----------------------------------------------------------------------------
+% 2. MAIN TEXT, Results, robustness paragraph (line 206).
+%    Insert after the sentence that cites Extended Data Fig.~\ref{ed:errors}.
+% -----------------------------------------------------------------------------
+
+The benefits also do not depend on the implementation of inertia. When a supporting assessment undoes only one accumulated step instead of resetting the record, the selected depth pairs still yield high reputational separation and low disagreement, and the cooperative basins and the cooperative equilibria change little (Extended Data Fig.~\ref{ed:stepwise}).
+
+
+% -----------------------------------------------------------------------------
+% 3. METHODS, end of the subsection "Inertial records and the reputation map"
+%    (after the paragraph that ends "These and further properties are derived in
+%    Supplementary Note~\ref{si:map}.")
+% -----------------------------------------------------------------------------
+
+\paragraph{Stepwise updating.} To test whether our results depend on how a supporting assessment acts on a record, we also consider stepwise updating, in which a positive assessment moves a warning state $\st W_m$ back to $\st W_{m-1}$ and a negative assessment moves a recovery state $\st S_n$ back to $\st S_{n-1}$, with $\st W_0=\st G$ and $\st S_0=\st B$, while all other transitions and the image probabilities of Eq.~\eqref{eq:m-readout} are unchanged. The two rules coincide when $k_1,k_2\leq1$. Stepwise updating changes only the reputation map, which is derived in Supplementary Note~\ref{si:stepwise}. For the mean-field analyses of Extended Data Fig.~\ref{ed:stepwise}, we replace $\Rmap$ by this map in Eqs.~\eqref{eq:m-selfconsistency} and~\eqref{eq:m-relaxation} and keep all other equations and numerical settings unchanged. For the individual-based simulations, only the transitions after supporting assessments are changed, and the protocol is that of Extended Data Fig.~\ref{ed:selection} (30 independent runs with $N=150$ and equal strategy numbers).
+
+
+% -----------------------------------------------------------------------------
+% 4. SUPPLEMENTARY INFORMATION: replaces the whole subsection
+%    \subsection{An alternative implementation with stepwise updating}\label{si:stepwise}
+% -----------------------------------------------------------------------------
+
+\subsection{An alternative implementation with stepwise updating}
+\label{si:stepwise}
+
+In the direct-reset rule, a single assessment that supports the established standing erases all contrary evidence accumulated in a warning or recovery state. Here we consider an alternative implementation of the same idea, in which supporting evidence removes contrary evidence one step at a time. The states $\st G,\st W_1,\ldots,\st W_{k_1},\st B,\st S_1,\ldots,\st S_{k_2}$ and the image probabilities of Eq.~\eqref{eq:s-readout} are unchanged, and only the transitions after supporting assessments differ.
+
+\paragraph{Transitions.} Write $\st W_0\equiv\st G$ and $\st S_0\equiv\st B$. Under stepwise updating, a recorded assessment changes the state as follows:
+\begin{equation}
+\begin{aligned}
+&\text{negative:} && \st W_m\to\st W_{m+1}\ (0\leq m<k_1), && \st W_{k_1}\to\st B, && \st S_n\to\st S_{n-1}\ (1\leq n\leq k_2), && \st B\to\st B,\\
+&\text{positive:} && \st S_n\to\st S_{n+1}\ (0\leq n<k_2), && \st S_{k_2}\to\st G, && \st W_m\to\st W_{m-1}\ (1\leq m\leq k_1), && \st G\to\st G.
+\end{aligned}
+\label{eq:s-stepwise-transitions}
+\end{equation}
+Contrary assessments therefore still have to outnumber supporting ones by $k_1+1$ (or $k_2+1$) before the standing changes, but they no longer have to be consecutive. If the assessments entering the record are independent and positive with probability $u$, the record is a Markov chain $\widetilde T(u)$ with these transitions. As before, $v=1-u$.
+
+\begin{proposition}[Stationary distribution under stepwise updating]\label{prop:stepwise}
+For $0<u<1$, the chain $\widetilde T(u)$ is irreducible and aperiodic, and its unique stationary distribution is
+\begin{equation}
+\widetilde\pi_{\st W_m}=\frac{A_m(u)}{\widetilde Z(u)},\quad 0\leq m\leq k_1,\qquad
+\widetilde\pi_{\st S_n}=\frac{B_n(u)}{\widetilde Z(u)},\quad 0\leq n\leq k_2,
+\label{eq:s-stepwise-stationary}
+\end{equation}
+with the polynomial weights
+\begin{equation}
+\begin{aligned}
+A_m(u)&=u^{k_2+1}\sum_{j=0}^{k_1-m}u^{j}v^{k_1-j},\\
+B_n(u)&=v^{k_1+1}\sum_{j=0}^{k_2-n}v^{j}u^{k_2-j},\\
+\widetilde Z(u)&=\sum_{m=0}^{k_1}A_m(u)+\sum_{n=0}^{k_2}B_n(u)
+=u^{k_2+1}\sum_{j=0}^{k_1}(k_1+1-j)\,u^{j}v^{k_1-j}+v^{k_1+1}\sum_{j=0}^{k_2}(k_2+1-j)\,v^{j}u^{k_2-j}.
+\end{aligned}
+\label{eq:s-stepwise-weights}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\textit{Step 1 (existence and uniqueness).} From any state, $\max(k_1+1,k_2)$ consecutive negative assessments lead to B, and from B, $k_2+1$ consecutive positive assessments lead to G. Every warning state is reached from G by negative assessments and every recovery state from B by positive ones. For $0<u<1$ these sequences have positive probability, so the chain is irreducible. It is aperiodic because G returns to itself with probability $u>0$. A finite, irreducible and aperiodic chain has a unique stationary distribution, with all probabilities positive.
+
+\textit{Step 2 (constant net flux).} Order the states around a cycle, $\st W_0,\st W_1,\ldots,\st W_{k_1},\st S_0,\st S_1,\ldots,\st S_{k_2}$ and back to $\st W_0$. By Eq.~\eqref{eq:s-stepwise-transitions}, every transition other than a self-loop connects neighbouring states on this cycle. The edge from $\st W_{k_1}$ to $\st S_0=\st B$ is used only in the forward direction (by negative assessments), and so is the edge from $\st S_{k_2}$ to $\st W_0=\st G$ (by positive assessments). Let $J_e$ denote the net stationary probability flux across edge $e$ in the forward direction of the cycle. Stationarity of a state requires that the net flux entering it from its predecessor equals the net flux leaving it to its successor, because self-loops carry no net flux. Hence all $J_e$ are equal to a common value $J$. Writing these fluxes out gives
+\begin{equation}
+\begin{aligned}
+v\,\widetilde\pi_{\st W_m}-u\,\widetilde\pi_{\st W_{m+1}}&=J,&&0\leq m<k_1,\\
+u\,\widetilde\pi_{\st S_n}-v\,\widetilde\pi_{\st S_{n+1}}&=J,&&0\leq n<k_2,\\
+v\,\widetilde\pi_{\st W_{k_1}}&=u\,\widetilde\pi_{\st S_{k_2}}=J.
+\end{aligned}
+\label{eq:s-stepwise-flux}
+\end{equation}
+The last line states that, as under direct reset, the flux from good to bad standing balances the flux from bad to good standing. Since all stationary probabilities are positive, $J>0$.
+
+\textit{Step 3 (backward recursion).} Along the warning path, the last line of Eq.~\eqref{eq:s-stepwise-flux} gives $\widetilde\pi_{\st W_{k_1}}=J/v$, and the first line gives $\widetilde\pi_{\st W_m}=(J+u\,\widetilde\pi_{\st W_{m+1}})/v$. By induction from $m=k_1$ downwards,
+\begin{equation}
+\widetilde\pi_{\st W_m}=\frac{J}{v}\sum_{j=0}^{k_1-m}\Bigl(\frac{u}{v}\Bigr)^{j},\qquad 0\leq m\leq k_1.
+\label{eq:s-stepwise-W}
+\end{equation}
+Indeed, if Eq.~\eqref{eq:s-stepwise-W} holds for $m+1$, then $(J+u\,\widetilde\pi_{\st W_{m+1}})/v=(J/v)\bigl[1+(u/v)\sum_{j=0}^{k_1-m-1}(u/v)^j\bigr]$, which is Eq.~\eqref{eq:s-stepwise-W} for $m$. In the same way, along the recovery path,
+\begin{equation}
+\widetilde\pi_{\st S_n}=\frac{J}{u}\sum_{j=0}^{k_2-n}\Bigl(\frac{v}{u}\Bigr)^{j},\qquad 0\leq n\leq k_2.
+\label{eq:s-stepwise-S}
+\end{equation}
+
+\textit{Step 4 (normalization).} Multiplying Eqs.~\eqref{eq:s-stepwise-W} and~\eqref{eq:s-stepwise-S} by $u^{k_2+1}v^{k_1+1}/J$ gives the weights $A_m$ and $B_n$ of Eq.~\eqref{eq:s-stepwise-weights}, which contain no division by $u$ or $v$. Hence $\widetilde\pi_{\st W_m}=A_m/\widetilde Z$ and $\widetilde\pi_{\st S_n}=B_n/\widetilde Z$, with $\widetilde Z$ fixed by $\sum_\ell\widetilde\pi_\ell=1$, and $J=u^{k_2+1}v^{k_1+1}/\widetilde Z$. Exchanging the order of summation, $\sum_{m=0}^{k_1}\sum_{j=0}^{k_1-m}u^jv^{k_1-j}=\sum_{j=0}^{k_1}(k_1+1-j)\,u^jv^{k_1-j}$, and similarly for the recovery path, which gives the last expression in Eq.~\eqref{eq:s-stepwise-weights}.
+\end{proof}
+
+For $u\neq v$ the inner sums have the closed forms
+\begin{equation}
+\sum_{j=0}^{k_1-m}u^{j}v^{k_1-j}=v^{m}\,\frac{v^{k_1-m+1}-u^{k_1-m+1}}{v-u},\qquad
+\sum_{j=0}^{k_2-n}v^{j}u^{k_2-j}=u^{n}\,\frac{u^{k_2-n+1}-v^{k_2-n+1}}{u-v},
+\end{equation}
+and at $u=v=1/2$ they equal $(k_1-m+1)\,2^{-k_1}$ and $(k_2-n+1)\,2^{-k_2}$. The polynomial form of Eq.~\eqref{eq:s-stepwise-weights} avoids this case distinction and is used in all computations.
+
+\paragraph{Reputation map.} Averaging the image probabilities of Eq.~\eqref{eq:s-readout} over the stationary distribution, with $\sigma(\st W_0)=1$ and $\sigma(\st S_0)=0$, gives the reputation map for stepwise updating,
+\begin{equation}
+\widetilde{\mathscr R}(u)=
+\frac{\displaystyle\sum_{m=0}^{k_1}\alpha^m A_m(u)+\sum_{n=1}^{k_2}\bigl(1-\beta^n\bigr)B_n(u)}{\displaystyle\sum_{m=0}^{k_1}A_m(u)+\sum_{n=0}^{k_2}B_n(u)}.
+\label{eq:s-stepwise-map}
+\end{equation}
+At $u=0$ only $B_0=1$ is nonzero and at $u=1$ only $A_0=1$, so the polynomial expression extends continuously to $\widetilde{\mathscr R}(0)=0$ and $\widetilde{\mathscr R}(1)=1$. The population equations, the stationary reputations and the analysis of independent behavioural mutants apply to stepwise updating by replacing $\Rmap$ with $\widetilde{\mathscr R}$.
+
+\begin{proposition}[Relation to direct reset]\label{prop:stepwise-relation}
+The stepwise map is related to the direct-reset map $\Rmap$ of Eq.~\eqref{eq:s-map} as follows.
+\begin{enumerate}
+\item[(i)] If $k_1\leq1$ and $k_2\leq1$, then $\widetilde T(u)=T(u)$ and $\widetilde{\mathscr R}=\Rmap$.
+\item[(ii)] If $k_1=k_2=0$, then $\widetilde{\mathscr R}(u)=u$. In contrast to direct reset, $\alpha=\beta=0$ does not in general give $\widetilde{\mathscr R}(u)=u$ when $k_1\geq2$ or $k_2\geq2$.
+\item[(iii)] At full strengths, $\alpha=\beta=1$, the two maps agree to leading order when contrary assessments are rare:
+\begin{equation}
+\widetilde{\mathscr R}(u)=(k_1+1)\,u^{k_2+1}\bigl[1+O(u)\bigr]=\Rmap(u)\bigl[1+O(u)\bigr]\quad(u\to0),
+\end{equation}
+\begin{equation}
+1-\widetilde{\mathscr R}(u)=(k_2+1)\,v^{k_1+1}\bigl[1+O(v)\bigr]=\bigl[1-\Rmap(u)\bigr]\bigl[1+O(v)\bigr]\quad(u\to1).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) With at most one warning and one recovery state, the only positive transition out of the warning path is $\st W_1\to\st W_0=\st G$ and the only negative transition out of the recovery path is $\st S_1\to\st S_0=\st B$, which are the direct-reset transitions. All other transitions are the same under both rules.
+
+(ii) For $k_1=k_2=0$ the chain has the states G and B only, and Eq.~\eqref{eq:s-stepwise-map} gives $A_0/(A_0+B_0)=u/(u+v)=u$. For $\alpha=\beta=0$, a record yields a good image only in G. Under direct reset, a positive assessment always returns a warning state to G, so the image coincides with the last assessment. Under stepwise updating with $k_1\geq2$, a positive assessment can move the record from $\st W_2$ to $\st W_1$, whose image is bad. For example, $(k_1,k_2)=(2,0)$ gives $\widetilde{\mathscr R}(0.3)=0.253$.
+
+(iii) At $\alpha=\beta=1$ the recovery states yield bad images and the warning states good ones, so the numerator of Eq.~\eqref{eq:s-stepwise-map} is $\sum_mA_m$. As $u\to0$, the term $j=0$ dominates each $A_m$, so $\sum_mA_m=(k_1+1)\,u^{k_2+1}\,[1+O(u)]$, whereas $\widetilde Z=B_0+O(u)=1+O(u)$, because the term $j=k_2$ of $B_0$ equals $v^{k_1+1}v^{k_2}$. Under direct reset, Eq.~\eqref{eq:s-map} gives at $\alpha=\beta=1$ a numerator $u^{k_2+1}\sum_{m=0}^{k_1}v^m=(k_1+1)\,u^{k_2+1}[1+O(u)]$ and $Z=1+O(u)$. The case $u\to1$ follows in the same way, with $1-\widetilde{\mathscr R}=\sum_nB_n/\widetilde Z$ and $1-\Rmap=v^{k_1+1}\sum_{n=0}^{k_2}u^n/Z$.
+\end{proof}
+
+Part (iii) explains why the two rules lead to similar results at the selected depth pairs. When contrary assessments are rare, as for cooperative individuals and for defectors in a population that is mostly in good standing, contrary assessments almost never arrive interleaved with supporting ones, so it hardly matters whether a supporting assessment resets the record or undoes one step. In both cases, a cooperative individual loses good standing with a probability of order $v^{k_1+1}$ and a defector gains it with a probability of order $u^{k_2+1}$, and only the higher-order terms differ. The two rules differ more when contrary assessments are frequent. Stepwise updating then retains part of the accumulated contrary evidence after a supporting assessment, so that misjudged cooperative individuals remain in warning states for longer and defectors that have been assessed positively remain in recovery states for longer.
+
+Extended Data Fig.~\ref{ed:stepwise} compares the two rules at the selected depth pairs. At equal strategy frequencies, stepwise updating slightly reduces reputational separation and increases disagreement, by less than 0.02 in both statistics (individual-based simulations), and both selection criteria, $\Delta g\geq0.8$ and $\bar d\leq0.1$, remain satisfied under all four norms. The fraction of initial compositions in the cooperative basin decreases by at most 0.037, and intended cooperation at the stable equilibrium closest to pure DISC changes by less than $10^{-4}$. All other numerical results in this Supplementary Information concern the direct-reset rule.
+
+
+% -----------------------------------------------------------------------------
+% 5. EXTENDED DATA FIGURE 8 caption (label ed:stepwise)
+% -----------------------------------------------------------------------------
+
+% \caption{\textbf{Stepwise updating preserves the effects of asymmetric inertia.}
+% \textbf{a}, Stepwise updating. As in the main model, consecutive negative assessments move a record from G through the warning states to B, and consecutive positive assessments move it from B through the recovery states to G. A supporting assessment, however, undoes only one accumulated step instead of returning the record to G or B.
+% \textbf{b}, Reputational separation $\Delta g$ and mean observer disagreement $\bar d$ at equal strategy frequencies, and fraction of 512 area-uniform initial compositions in the cooperative basin, for the selected depth pairs under direct reset (orange, main model) and stepwise updating (teal). $\Delta g$ and $\bar d$ are means of 30 individual-based simulations ($N=150$; standard deviations below 0.002).
+% \textbf{c}, Strategy dynamics with stepwise updating at the selected depth pairs under SC, SH, SJ and SS. Shading marks the cooperative basin, filled and open circles mark stable and unstable equilibria, and percentages give intended cooperation at the stable equilibrium closest to pure DISC.
+% Without inertia and at one-step depths the two rules are identical. Parameter values are $b/c=5$, $e_1=e_2=0.02$ and $\alpha=\beta=1$; the selected depth pairs are $(2,0)$, $(3,0)$, $(4,3)$ and $(1,2)$ for SC, SH, SJ and SS.}
+% \label{ed:stepwise}
