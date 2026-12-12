@@ -23,13 +23,13 @@ Supplementary Information concern the direct-reset rule.
 
 ## Caption
 **Extended Data Fig. 8 | Stepwise updating preserves the effects of asymmetric inertia.**
-**a**, Direct reset (main model) and stepwise updating of an inertial record. **b,c**, Reputational separation
-$\Delta g$ (**b**) and mean observer disagreement $\bar d$ (**c**) at equal strategy frequencies for the selected
-depth pairs under direct reset (orange) and stepwise updating (teal). Bars show mean-field values and circles the
-means of 30 individual-based simulations ($N=150$; standard deviations below 0.002). Dashed lines mark the selection
-criteria $\Delta g\geq0.8$ and $\bar d\leq0.1$. **d**, Fraction of 512 area-uniform initial compositions in the
-cooperative basin. **e**, Strategy dynamics with stepwise updating at the selected depth pairs. Shading marks the
-cooperative basin, filled and open circles mark stable and unstable equilibria, and percentages give intended
-cooperation at the stable equilibrium closest to pure DISC. Without inertia and at one-step depths the two rules are
-identical. Parameter values are $b/c=5$, $e_1=e_2=0.02$ and $\alpha=\beta=1$; the selected depth pairs are
-$(2,0)$, $(3,0)$, $(4,3)$ and $(1,2)$ for SC, SH, SJ and SS.
+**a**, Direct reset (main model) and stepwise updating of an inertial record. **b**, Reputational separation
+$\Delta g$ against mean observer disagreement $\bar d$ at equal strategy frequencies for the selected depth pairs,
+under direct reset (orange) and stepwise updating (teal; arrows). Points are means of 30 individual-based
+simulations ($N=150$; standard deviations below 0.002), and the shaded area marks the criteria used to select the
+depth pairs, $\Delta g\geq0.8$ and $\bar d\leq0.1$ (Fig. 2). **c**, Fraction of 512 area-uniform initial
+compositions in the cooperative basin. **d**, Strategy dynamics with stepwise updating at the selected depth pairs.
+Shading marks the cooperative basin, filled and open circles mark stable and unstable equilibria, and percentages
+give intended cooperation at the stable equilibrium closest to pure DISC. Without inertia and at one-step depths the
+two rules are identical. Parameter values are $b/c=5$, $e_1=e_2=0.02$ and $\alpha=\beta=1$; the selected depth
+pairs are $(2,0)$, $(3,0)$, $(4,3)$ and $(1,2)$ for SC, SH, SJ and SS.

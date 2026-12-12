@@ -29,11 +29,12 @@ compiled on first use into `libirsim_step.so`; on macOS install the Xcode comman
 
 ## Panels
 
-- a: left empty for the model schematic.
-- b, c: separation Δg and disagreement d̄ at equal frequencies (bars: mean field; circles: simulations, 30 runs,
-  N = 150); dashed lines: selection criteria Δg >= 0.8, d̄ <= 0.1.
-- d: cooperative basin ω_C over 512 starts.
-- e: strategy dynamics with stepwise updating at the selected pairs.
+- a: left empty (two slots wide) for the model schematic.
+- b: separation Δg against disagreement d̄ at equal frequencies (simulation means, 30 runs, N = 150), arrows from
+  direct reset to stepwise; shaded: selection criteria of Fig. 2 (Δg >= 0.8 holds throughout the range shown,
+  d̄ <= 0.1). Mean-field values: data/meanfield_reputations.csv (within 0.002 of the simulations).
+- c: cooperative basin ω_C over 512 starts.
+- d: strategy dynamics with stepwise updating at the selected pairs.
 
 | Norm | Δg direct / stepwise (sim) | d̄ direct / stepwise (sim) | ω_C direct / stepwise | ρ̄ direct / stepwise |
 |---|---|---|---|---|
