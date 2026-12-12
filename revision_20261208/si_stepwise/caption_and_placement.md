@@ -21,15 +21,17 @@ assessments are no longer cleared by a single supporting one, but both selection
 all four norms, and the cooperative basins and equilibria change little. All other numerical results in this
 Supplementary Information concern the direct-reset rule.
 
-## Caption
+## Caption (matches the assembled figure ED_Figx.pdf of 2026-12-12)
 **Extended Data Fig. 8 | Stepwise updating preserves the effects of asymmetric inertia.**
-**a**, Direct reset (main model) and stepwise updating of an inertial record. **b**, Reputational separation
-$\Delta g$ and mean observer disagreement $\bar d$ at equal strategy frequencies for the selected depth pairs under
-direct reset (orange) and stepwise updating (teal). Points are means of 30 individual-based simulations ($N=150$;
-standard deviations below 0.002). Both rules satisfy the criteria used to select the depth pairs ($\Delta g\geq0.8$
-and $\bar d\leq0.1$; Fig. 2) under all four norms. **c**, Fraction of 512 area-uniform initial compositions in the
-cooperative basin. **d**, Strategy dynamics with stepwise updating at the selected depth pairs. Shading marks the
-cooperative basin, filled and open circles mark stable and unstable equilibria, and percentages give intended
-cooperation at the stable equilibrium closest to pure DISC. Without inertia and at one-step depths the two rules are
-identical. Parameter values are $b/c=5$, $e_1=e_2=0.02$ and $\alpha=\beta=1$; the selected depth pairs are
-$(2,0)$, $(3,0)$, $(4,3)$ and $(1,2)$ for SC, SH, SJ and SS.
+**a**, Stepwise updating. As in the main model, consecutive negative assessments move a record from G through the
+warning states to B, and consecutive positive assessments move it from B through the recovery states to G. A
+supporting assessment, however, undoes only one accumulated step instead of returning the record to G or B.
+**b**, Reputational separation $\Delta g$ and mean observer disagreement $\bar d$ at equal strategy frequencies, and
+fraction of 512 area-uniform initial compositions in the cooperative basin $\omega_C$, for the selected depth pairs
+under direct reset (orange, main model) and stepwise updating (teal). $\Delta g$ and $\bar d$ are means of 30
+individual-based simulations ($N=150$; standard deviations below 0.002). **c**, Strategy dynamics with stepwise
+updating at the selected depth pairs under SC, SH, SJ and SS. Shading marks the cooperative basin, filled and open
+circles mark stable and unstable equilibria, and percentages give intended cooperation at the stable equilibrium
+closest to pure DISC. Without inertia and at one-step depths the two rules are identical. Parameter values are
+$b/c=5$, $e_1=e_2=0.02$ and $\alpha=\beta=1$; the selected depth pairs are $(2,0)$, $(3,0)$, $(4,3)$ and $(1,2)$ for
+SC, SH, SJ and SS.
