@@ -21,19 +21,47 @@ SJ         0.000      0.230   0.713     0.676
 SS         0.561      0.713   0.760     0.756
 ----- cell 2 done (0 s)
 ===== cell 3
-panels ready (592 s); intended cooperation at the stable equilibrium nearest DISC:
+panels ready (0 s); intended cooperation at the stable equilibrium nearest DISC:
 update    direct  stepwise
 norm                      
 SC      0.999940  0.999937
 SH      0.999998  0.999997
 SJ      1.000000  1.000000
 SS      0.995224  0.995182
------ cell 3 done (592 s)
+----- cell 3 done (0 s)
 ===== cell 4
------ cell 4 done (0 s)
+Direct-reset transitions and exact finite-observer disagreement checks passed.
+SC 46 s
+SH 92 s
+SJ 137 s
+SS 181 s
+direct-reset simulations reproduce the verified Extended Data Fig. 1 replicates (4 pairs x 30 runs)
+norm   update  r_ALLC  r_ALLD  r_DISC  separation  disagreement
+  SC   direct  0.9999  0.0588  0.9580      0.9202        0.0638
+  SC stepwise  0.9999  0.0584  0.9495      0.9163        0.0687
+  SH   direct  0.9869  0.0776  0.9811      0.9063        0.0687
+  SH stepwise  0.9780  0.0766  0.9662      0.8955        0.0833
+  SJ   direct  0.9736  0.1072  0.9999      0.8796        0.0810
+  SJ stepwise  0.9549  0.1109  0.9998      0.8665        0.0946
+  SS   direct  0.9966  0.0773  0.9885      0.9153        0.0574
+  SS stepwise  0.9966  0.0874  0.9876      0.9047        0.0636
+              separation         disagreement          g_ALLC          g_ALLD          g_DISC        
+                    mean     std         mean     std    mean     std    mean     std    mean     std
+norm update                                                                                          
+SC   direct       0.9195  0.0009       0.0644  0.0007  0.9999  0.0000  0.0591  0.0008  0.9573  0.0008
+     stepwise     0.9159  0.0007       0.0692  0.0005  0.9999  0.0000  0.0583  0.0007  0.9485  0.0007
+SH   direct       0.9059  0.0008       0.0694  0.0006  0.9864  0.0004  0.0776  0.0008  0.9806  0.0004
+     stepwise     0.8945  0.0010       0.0845  0.0008  0.9771  0.0005  0.0767  0.0009  0.9652  0.0007
+SJ   direct       0.8806  0.0015       0.0812  0.0009  0.9715  0.0008  0.1050  0.0014  0.9999  0.0000
+     stepwise     0.8666  0.0015       0.0956  0.0010  0.9516  0.0009  0.1091  0.0012  0.9998  0.0001
+SS   direct       0.9174  0.0009       0.0562  0.0006  0.9965  0.0002  0.0751  0.0008  0.9886  0.0004
+     stepwise     0.9069  0.0011       0.0624  0.0008  0.9967  0.0002  0.0852  0.0010  0.9876  0.0005
+----- cell 4 done (181 s)
 ===== cell 5
-saved: ['Supplementary_Figure_stepwise_combined.pdf', 'legend_b.pdf', 'panel_a_schematic.pdf', 'panel_b_cooperative_basin.pdf', 'panel_b_mean_cooperation.pdf', 'panel_c_stepwise_SC.pdf', 'panel_c_stepwise_SH.pdf', 'panel_c_stepwise_SJ.pdf', 'panel_c_stepwise_SS.pdf']
------ cell 5 done (6 s)
+----- cell 5 done (0 s)
+===== cell 6
+saved: ['Extended_Data_Figure_stepwise_combined.pdf', 'legend.pdf', 'panel_b_separation.pdf', 'panel_c_disagreement.pdf', 'panel_d_basin.pdf', 'panel_e_stepwise_SC.pdf', 'panel_e_stepwise_SH.pdf', 'panel_e_stepwise_SJ.pdf', 'panel_e_stepwise_SS.pdf']
+----- cell 6 done (5 s)
 
 ----STDERR----
 findfont: Font family ['cursive'] not found. Falling back to DejaVu Sans.
